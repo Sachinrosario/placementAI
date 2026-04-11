@@ -56,13 +56,15 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(31,111,80
 button{border:0;cursor:pointer;transition:transform 180ms,box-shadow 180ms,opacity 180ms;}
 button:hover:not(:disabled){transform:translateY(-1px);}
 button:disabled{cursor:not-allowed;opacity:.55;}
-.btn-p,.btn-s,.btn-g,.btn-d,.btn-w{border-radius:999px;padding:11px 18px;font-weight:800;}
+.btn-p,.btn-s,.btn-g,.btn-d,.btn-e,.btn-w{border-radius:999px;padding:11px 18px;font-weight:800;}
 .btn-p{background:linear-gradient(135deg,var(--brand),#2b8a63);color:#fff;box-shadow:0 16px 24px rgba(31,111,80,.18);}
 .btn-p:hover:not(:disabled){box-shadow:0 20px 32px rgba(31,111,80,.25);}
 .btn-s{background:rgba(31,41,51,.06);color:var(--ink);}
 .btn-g{background:transparent;color:var(--brand);border:1px solid rgba(31,111,80,.18);}
 .btn-d{background:transparent;color:#b13030;border:1px solid rgba(177,48,48,.2);padding:10px 14px;font-size:.84rem;}
 .btn-d:hover:not(:disabled){background:var(--sr);}
+.btn-e{background:rgba(37,99,235,.08);color:#1d4ed8;border:1px solid rgba(37,99,235,.2);padding:10px 14px;font-size:.84rem;}
+.btn-e:hover:not(:disabled){background:rgba(37,99,235,.14);}
 .btn-w{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:.82rem;padding:9px 16px;display:inline-flex;align-items:center;gap:6px;}
 .btn-w:hover:not(:disabled){box-shadow:0 8px 20px rgba(37,99,235,.28);}
 .sec-note,.sec-text{margin:16px 0 0;font-size:.94rem;line-height:1.7;color:var(--muted);}
@@ -100,14 +102,14 @@ button:disabled{cursor:not-allowed;opacity:.55;}
 .preview-sf.on{display:block;animation:riseIn .3s ease;}
 .preview-sf h4{font-size:.88rem;font-weight:800;color:var(--brand-d);text-transform:uppercase;letter-spacing:.1em;margin:0 0 14px;}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
-.pgrid label{font-size:.84rem;}
-.pgrid label span{font-size:.78rem;}
+.pgrid label,.pgrid2 label{font-size:.84rem;}
+.pgrid label span,.pgrid2 label span{font-size:.78rem;}
 .pfull{grid-column:1/-1;}
 .import-strip{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
 
 /* BOARD */
 .board-list{margin-top:18px;display:grid;gap:12px;}
-.irow{display:grid;grid-template-columns:120px minmax(260px,1.8fr) minmax(220px,1.2fr) auto;gap:16px;align-items:start;padding:18px;border-radius:var(--rl);border:1px solid rgba(31,41,51,.1);background:var(--panel-s);transition:box-shadow 200ms;}
+.irow{display:grid;grid-template-columns:120px minmax(200px,1.6fr) minmax(180px,1fr) auto;gap:14px;align-items:start;padding:18px;border-radius:var(--rl);border:1px solid rgba(31,41,51,.1);background:var(--panel-s);transition:box-shadow 200ms;}
 .irow:hover{box-shadow:0 8px 24px rgba(31,41,51,.08);}
 .irow.exp{background:rgba(244,238,236,.92);filter:grayscale(.72);}
 .istatus{display:grid;gap:8px;}
@@ -117,16 +119,21 @@ button:disabled{cursor:not-allowed;opacity:.55;}
 .sub,.muted{color:var(--muted);}
 .sub{font-size:.94rem;line-height:1.6;margin:8px 0 0;}
 .iskills,.imeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-.imi{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.74);border:1px solid rgba(31,41,51,.08);min-width:96px;}
+.imi{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.74);border:1px solid rgba(31,41,51,.08);min-width:90px;}
 .imi strong{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);}
-.imi span{font-size:.9rem;}
-.iacts{display:grid;gap:10px;min-width:140px;}
+.imi span{font-size:.88rem;}
+.iacts{display:grid;gap:8px;min-width:130px;}
 .pill-live,.pill-exp{display:inline-flex;align-items:center;width:fit-content;padding:8px 12px;border-radius:999px;font-size:.78rem;font-weight:800;}
 .pill-live{background:var(--sg);color:var(--brand-d);}
 .pill-exp{background:rgba(160,168,174,.16);color:#5d6770;}
 .jlink{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;}
 .tag{font-size:.78rem;padding:8px 11px;border-radius:999px;border:1px solid rgba(217,119,69,.12);background:rgba(255,247,239,.9);color:#8d4f27;display:inline-flex;align-items:center;}
 .tag.sk{background:rgba(231,245,237,.9);color:var(--brand-d);border-color:rgba(31,111,80,.12);}
+
+/* TABS */
+.tab-bar{display:flex;gap:6px;margin-bottom:18px;background:rgba(31,41,51,.06);padding:6px;border-radius:16px;}
+.tab-btn{flex:1;padding:10px 16px;border:none;border-radius:12px;font-weight:700;font-size:.88rem;cursor:pointer;background:transparent;color:var(--muted);transition:all 180ms;}
+.tab-btn.active{background:#fff;color:var(--brand-d);box-shadow:0 2px 8px rgba(31,41,51,.1);}
 
 /* STUDENT PROFILE */
 .profile-card{background:rgba(255,255,255,.72);border:1px solid rgba(31,111,80,.18);border-radius:var(--rl);margin-bottom:18px;overflow:hidden;}
@@ -140,9 +147,14 @@ button:disabled{cursor:not-allowed;opacity:.55;}
 .profile-body{display:none;padding:18px;border-top:1px solid var(--line);}
 .profile-body.open{display:block;animation:riseIn .25s ease;}
 .pgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
-.pgrid2 label{font-size:.84rem;}
-.pgrid2 label span{font-size:.78rem;}
 .pgrid2 .pfull{grid-column:1/-1;}
+
+/* CV UPLOAD BOX */
+.cv-upload-box{border:2px dashed rgba(31,111,80,.3);border-radius:14px;padding:18px;background:rgba(223,242,230,.2);margin-bottom:14px;}
+.cv-upload-box p{margin:0 0 10px;font-size:.88rem;color:var(--muted);font-weight:600;}
+.cv-upload-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.cv-upload-row input{width:auto;flex:1;min-width:0;padding:10px 12px;font-size:.84rem;}
+.cv-status{margin-top:8px;font-size:.82rem;font-weight:700;min-height:16px;}
 
 /* SEARCH */
 .search-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 110px auto;gap:14px;margin-top:18px;align-items:end;}
@@ -153,11 +165,10 @@ button:disabled{cursor:not-allowed;opacity:.55;}
 .jcard{padding:20px;display:grid;gap:12px;position:relative;overflow:hidden;transition:box-shadow 200ms,transform 200ms;}
 .jcard:hover{box-shadow:0 10px 28px rgba(31,41,51,.1);transform:translateY(-2px);}
 .jcard::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--brand),var(--accent));opacity:.92;}
+.jcard.internship::before{background:linear-gradient(180deg,#7c3aed,#a855f7);}
 .jcard h3{font-size:1.04rem;line-height:1.3;}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px;}
 .jacts{display:flex;flex-wrap:wrap;gap:10px;}
-
-/* MATCH BADGE */
 .mbadge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.04em;width:fit-content;}
 .mbadge.strong{background:var(--sg);color:var(--brand-d);border:1px solid rgba(31,111,80,.2);}
 .mbadge.good{background:var(--sa);color:#7a4e13;border:1px solid rgba(217,119,69,.25);}
@@ -165,15 +176,15 @@ button:disabled{cursor:not-allowed;opacity:.55;}
 .match-detail{font-size:.78rem;color:var(--muted);line-height:1.5;}
 .match-detail strong{color:var(--brand-d);}
 
-/* PREP */
+/* PREP WORKSPACE */
 .sel-job{margin-top:18px;padding:18px;line-height:1.7;font-size:.92rem;}
 .empty-st{background:rgba(255,255,255,.58);border-style:dashed;}
 .prep-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
 .out-stack{margin-top:18px;display:grid;gap:16px;}
 .out-card{padding:18px;}
-.gen-out{white-space:pre-wrap;line-height:1.75;margin-top:14px;min-height:160px;max-height:480px;overflow:auto;font-size:.9rem;}
+.gen-out{white-space:pre-wrap;line-height:1.75;margin-top:14px;min-height:160px;max-height:520px;overflow:auto;font-size:.9rem;border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(255,255,255,.6);}
 .empty-out{color:var(--muted);}
-.dl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.dl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
 
 /* MODAL */
 .modal{position:fixed;inset:0;display:none;z-index:40;}
@@ -200,17 +211,18 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
 <body>
 <div class="shell">
 
+<!-- HERO -->
 <header class="hero">
   <div class="hero-copy">
     <div class="badge"><div class="badge-dot">🎓</div>Surana College Peenya · Bengaluru</div>
     <p class="kicker">Placement Cell · 2026 Edition</p>
     <h1>Placement Dashboard</h1>
-    <p class="hero-text">Internal drives, AI-powered job matching by degree and skills, ATS-ready cover letters and resumes — all browser-side, no backend.</p>
+    <p class="hero-text">Internal drives, AI-powered job &amp; internship matching, ATS cover letters and resumes — all browser-side, no backend.</p>
     <div class="chips">
       <span class="chip">GitHub Pages ready</span>
       <span class="chip">Multi-AI Supported</span>
-      <span class="chip">Skill-score matching</span>
-      <span class="chip">Word download</span>
+      <span class="chip">CV Upload &amp; Extract</span>
+      <span class="chip">Jobs &amp; Internships</span>
     </div>
   </div>
   <aside class="cfg-card">
@@ -218,7 +230,7 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
     <form id="cfg-form" class="cfg-form">
       <label><span>AI Provider</span>
         <select id="ai-provider">
-          <option value="google">Google Gemini (3.1 Flash)</option>
+          <option value="google">Google Gemini (2.5 Flash)</option>
           <option value="openai">OpenAI GPT (4o-mini)</option>
           <option value="anthropic">Anthropic Claude (3.5 Haiku)</option>
         </select>
@@ -240,14 +252,16 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
   </aside>
 </header>
 
+<!-- DASHBOARD -->
 <main class="dash">
 
+  <!-- MODULE 1: INTERNAL BOARD -->
   <section class="panel wide">
     <div class="sec-hd">
       <div><p class="kicker">Module 1</p><h2>Internal Job Board</h2></div>
       <div class="stats-row" id="board-stats"><span class="stat-chip">Loading…</span></div>
     </div>
-    <p class="sec-text">Live drives shown below. Expired listings grey out automatically. Paste or upload any announcement — AI extracts all fields. Admin only.</p>
+    <p class="sec-text">Live drives shown below. Expired listings grey out automatically. Admin: paste or upload any announcement — AI extracts all fields.</p>
 
     <div class="admin-gate">
       <div id="locked-view" class="locked-view">
@@ -259,6 +273,7 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
         </div>
         <p id="pw-err" class="tiny" style="color:#b13030;display:none;">Incorrect password.</p>
       </div>
+
       <div id="admin-panel" style="display:none;">
         <div class="unlocked-hd">
           <h3>🛠 Admin Panel <span class="admin-badge">🔓 Unlocked</span></h3>
@@ -279,8 +294,9 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
           <p id="file-note" class="tiny">For PDFs: open → Ctrl+A → copy → paste above.</p>
           <button type="button" class="ext-btn" id="ext-btn">✨ Extract fields with AI</button>
         </div>
+
         <div class="preview-sf" id="preview-sf">
-          <h4>✅ Step 2 — Review &amp; edit, then post</h4>
+          <h4 id="preview-title">✅ Step 2 — Review &amp; edit, then post</h4>
           <div id="ext-msg" class="sb ok" style="margin:0 0 16px;"></div>
           <div class="pgrid">
             <label><span>Job title *</span><input type="text" id="pv-title" placeholder="e.g. Junior Accounts Executive"></label>
@@ -298,11 +314,15 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
           </div>
           <div class="btn-row" style="margin-top:14px;">
             <button type="button" class="btn-p" id="post-btn">📌 Post to Board</button>
-            <button type="button" class="btn-s" id="clear-pv-btn">Clear</button>
+            <button type="button" class="btn-s" id="clear-pv-btn">Cancel</button>
           </div>
         </div>
+
         <div class="import-strip">
-          <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;"><span>Import JSON</span><input type="file" id="import-file" accept=".json,application/json" style="width:auto;padding:7px 10px;font-size:.82rem;"></label>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+            <span>Import JSON</span>
+            <input type="file" id="import-file" accept=".json,application/json" style="width:auto;padding:7px 10px;font-size:.82rem;">
+          </label>
           <button type="button" class="btn-s" id="sample-btn">Load sample data</button>
         </div>
       </div>
@@ -312,12 +332,14 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
     <div id="board-grid" class="board-list"></div>
   </section>
 
+  <!-- MODULE 2: AI JOB SEARCH & INTERNSHIPS -->
   <section class="panel">
     <div class="sec-hd">
-      <div><p class="kicker">Module 2</p><h2>AI Job Search &amp; Match</h2></div>
+      <div><p class="kicker">Module 2</p><h2>AI Search &amp; Match</h2></div>
     </div>
-    <p class="sec-text">Fill your profile once. Every result is scored against your degree and skills using a structured rubric — see your match %, matched skills, and gaps before applying.</p>
+    <p class="sec-text">Upload your CV or fill your profile. Results are scored and sorted by match % — see matched skills and gaps before applying.</p>
 
+    <!-- STUDENT PROFILE -->
     <div class="profile-card">
       <button type="button" class="profile-toggle" id="profile-toggle">
         <div class="pt-inner">👤 My Student Profile
@@ -326,24 +348,40 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
         <span class="pt-chev" id="pt-chev">▾</span>
       </button>
       <div class="profile-body" id="profile-body">
+
+        <!-- CV UPLOAD -->
+        <div class="cv-upload-box">
+          <p>📄 Upload CV to auto-fill profile (PDF or Word .docx)</p>
+          <div class="cv-upload-row">
+            <input type="file" id="cv-file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <button type="button" class="btn-p" id="extract-cv-btn" style="white-space:nowrap;">✨ Extract from CV</button>
+          </div>
+          <p class="cv-status" id="cv-status"></p>
+          <p class="tiny" style="margin-top:6px;">Tip: For scanned PDFs use copy-paste below instead. AI will fill all fields automatically.</p>
+        </div>
+
         <div class="pgrid2">
           <label><span>Full name</span><input type="text" id="sp-name" placeholder="e.g. Priya Sharma"></label>
           <label><span>Degree</span>
-            <select id="sp-deg"><option value="">Select degree</option>
+            <select id="sp-deg">
+              <option value="">Select degree</option>
               <option value="BA">BA</option><option value="BSc">BSc</option>
               <option value="BCom">BCom</option><option value="BCA">BCA</option><option value="BBA">BBA</option>
             </select>
           </label>
           <label><span>Year</span>
-            <select id="sp-year"><option value="1st year">1st Year</option><option value="2nd year">2nd Year</option>
-              <option value="3rd year">3rd Year</option><option value="graduate">Graduate / Passout</option>
+            <select id="sp-year">
+              <option value="1st year">1st Year</option>
+              <option value="2nd year">2nd Year</option>
+              <option value="3rd year">3rd Year</option>
+              <option value="graduate">Graduate / Passout</option>
             </select>
           </label>
           <label><span>CGPA / Percentage</span><input type="text" id="sp-cgpa" placeholder="e.g. 7.8 or 76%"></label>
           <label><span>Skills (comma-separated)</span><input type="text" id="sp-skills" placeholder="Python, Excel, Communication, Tally"></label>
           <label><span>Preferred location</span><input type="text" id="sp-loc" placeholder="Bengaluru, Remote, Any"></label>
           <label class="pfull"><span>Projects / Experience / Internships</span>
-            <textarea id="sp-exp" rows="3" placeholder="e.g. Built an inventory system in Python. Interned at ABC firm for 3 months — data entry and Excel reporting."></textarea>
+            <textarea id="sp-exp" rows="3" placeholder="e.g. Built an inventory system in Python. Interned at ABC firm for 3 months."></textarea>
           </label>
           <label class="pfull"><span>Career objective (one sentence)</span>
             <input type="text" id="sp-obj" placeholder="Seeking a data analyst role to apply my Python and Excel skills.">
@@ -354,9 +392,17 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
       </div>
     </div>
 
+    <!-- JOBS / INTERNSHIPS TABS -->
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" id="tab-jobs" onclick="switchTab('jobs')">💼 Jobs</button>
+      <button type="button" class="tab-btn" id="tab-intern" onclick="switchTab('intern')">🎓 Internships</button>
+    </div>
+
+    <!-- SEARCH FORM -->
     <form id="search-form" class="search-form">
       <label><span>Degree filter</span>
-        <select id="deg-sel"><option value="" selected>All degrees</option>
+        <select id="deg-sel">
+          <option value="" selected>All degrees</option>
           <option value="BA">BA</option><option value="BSc">BSc</option>
           <option value="BCom">BCom</option><option value="BCA">BCA</option><option value="BBA">BBA</option>
         </select>
@@ -366,47 +412,53 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
       <label class="cbrow"><input id="remote-chk" type="checkbox"><span>Remote</span></label>
       <button type="submit" class="btn-p">Search</button>
     </form>
-    <div id="search-status" class="sb n">Fill your profile above, then search to see scored results.</div>
+    <div id="search-status" class="sb n">Fill your profile above, then search to see scored results sorted by match %.</div>
     <div id="live-grid" class="jgrid"></div>
   </section>
 
+  <!-- PREP WORKSPACE -->
   <section class="panel">
     <div class="sec-hd">
       <div><p class="kicker">Preparation workspace</p><h2>Cover Letter · Resume · Interview Guide</h2></div>
     </div>
     <div id="job-summary" class="sel-job empty-st">Select a job and click <strong>Apply &amp; Prepare</strong> to generate ATS-ready documents.</div>
+
     <div class="prep-acts">
       <button id="regen-cover" class="btn-s" disabled>↺ Regenerate cover letter</button>
       <button id="gen-resume" class="btn-s" disabled>Generate resume</button>
       <button id="gen-guide" class="btn-p" disabled>Generate interview guide</button>
     </div>
+
     <div class="out-stack">
 
       <article class="out-card">
-        <div class="out-hd"><h3>ATS Cover Letter</h3>
-          <div class="dl-row">
-            <button class="btn-g" id="copy-cover" disabled>Copy</button>
-            <button class="btn-w" id="dl-cover" disabled>⬇ Word (.doc)</button>
-          </div>
+        <div class="out-hd"><h3>ATS Cover Letter</h3></div>
+        <div id="cover-out" class="gen-out empty-out">ATS-optimised cover letter will appear here after clicking Apply &amp; Prepare.</div>
+        <div class="dl-row">
+          <button class="btn-g" id="copy-cover" disabled>Copy</button>
+          <button class="btn-w" id="dl-cover" disabled>⬇ Word (.doc)</button>
+          <button class="btn-w" id="dl-cover-txt" disabled style="background:linear-gradient(135deg,#059669,#047857);">⬇ Text (.txt)</button>
         </div>
-        <div id="cover-out" class="gen-out empty-out">ATS-optimised cover letter (JD keywords mirrored) will appear here.</div>
       </article>
 
       <article class="out-card">
-        <div class="out-hd"><h3>Tailored Resume</h3>
-          <div class="dl-row">
-            <button class="btn-g" id="copy-resume" disabled>Copy</button>
-            <button class="btn-w" id="dl-resume" disabled>⬇ Word (.doc)</button>
-          </div>
+        <div class="out-hd"><h3>Tailored Resume</h3></div>
+        <div id="resume-out" class="gen-out empty-out">Tailored ATS resume will appear here after clicking Generate resume.</div>
+        <div class="dl-row">
+          <button class="btn-g" id="copy-resume" disabled>Copy</button>
+          <button class="btn-w" id="dl-resume" disabled>⬇ Word (.doc)</button>
+          <button class="btn-w" id="dl-resume-txt" disabled style="background:linear-gradient(135deg,#059669,#047857);">⬇ Text (.txt)</button>
         </div>
-        <div id="resume-out" class="gen-out empty-out">Tailored ATS resume (built from your profile + JD keywords) will appear here.</div>
       </article>
 
       <article class="out-card">
-        <div class="out-hd"><h3>Interview Guide</h3>
-          <button class="btn-g" id="copy-guide" disabled>Copy</button>
-        </div>
+        <div class="out-hd"><h3>Interview Guide</h3></div>
         <div id="guide-out" class="gen-out empty-out">Role-specific interview guide will appear here.</div>
+        <div class="dl-row">
+          <button class="btn-g" id="copy-guide" disabled>Copy</button>
+          <button class="btn-w" id="dl-guide" disabled>⬇ Word (.doc)</button>
+          <button class="btn-w" id="dl-guide-txt" disabled style="background:linear-gradient(135deg,#059669,#047857);">⬇ Text (.txt)</button>
+        </div>
       </article>
 
     </div>
@@ -415,6 +467,7 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
 </main>
 </div>
 
+<!-- MODAL -->
 <div id="modal" class="modal" role="dialog">
   <div class="modal-bg" data-close="1"></div>
   <div class="modal-box">
@@ -424,374 +477,383 @@ code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
 </div>
 <template id="etmpl"><article class="empty-card"><p></p></article></template>
 
+<!-- SAMPLE DATA -->
 <script id="sample-data" type="application/json">
 [
-  {"id":"scp-001","title":"Junior Web Support Associate","job_description":"Assist client teams with website updates, CMS publishing, HTML and CSS issue checks, asset uploads, and QA support. Entry-level role with mentoring and clear growth path.","criteria":"BCA / BSc graduates | Basic HTML and CSS | 2025 passout preferred","location":"Bengaluru (On-site)","package_ctc":"4.2 LPA","required_skills":["HTML","CSS","QA","CMS"],"application_link":"https://example.com/apply/web-support","contact_number":"+91 91234 56789","end_date":"2026-09-30"},
-  {"id":"scp-002","title":"Graduate Trainee – Operations","job_description":"Support placement operations, coordinate candidate records, schedule interviews, and assist with onboarding communication. MS Office and strong communication required.","criteria":"BA / BBA / BCom graduates | Excel and communication | 2025 passout","location":"Chennai","package_ctc":"3.8 LPA","required_skills":["Excel","Communication","Coordination","Documentation"],"application_link":"https://example.com/apply/ops-trainee","contact_number":"+91 98765 43210","end_date":"2026-10-15"},
-  {"id":"scp-003","title":"Accounts Assistant – Fresher Drive","job_description":"Reconciliation, invoice tracking, vendor follow-ups, ledger maintenance, and month-end reporting alongside the finance team.","criteria":"BCom graduates | Tally familiarity | Attention to detail","location":"Coimbatore","package_ctc":"3.4 LPA","required_skills":["Accounting","Tally","Reconciliation","Reporting"],"application_link":"https://example.com/apply/accounts-asst","contact_number":"+91 99887 77665","end_date":"2025-07-01"}
+  {"id":"scp-001","title":"Junior Web Support Associate","job_description":"Assist client teams with website updates, CMS publishing, HTML and CSS issue checks, asset uploads, and QA support. Entry-level role with mentoring and clear growth path.","criteria":"BCA / BSc graduates | Basic HTML and CSS | 2026 passout preferred","location":"Bengaluru (On-site)","package_ctc":"4.2 LPA","required_skills":["HTML","CSS","QA","CMS"],"application_link":"https://example.com/apply/web-support","contact_number":"+91 91234 56789","end_date":"2026-09-30"},
+  {"id":"scp-002","title":"Graduate Trainee – Operations","job_description":"Support placement operations, coordinate candidate records, schedule interviews, and assist with onboarding communication. MS Office and strong communication required.","criteria":"BA / BBA / BCom graduates | Excel and communication | 2026 passout","location":"Chennai","package_ctc":"3.8 LPA","required_skills":["Excel","Communication","Coordination","Documentation"],"application_link":"https://example.com/apply/ops-trainee","contact_number":"+91 98765 43210","end_date":"2026-10-15"},
+  {"id":"scp-003","title":"Accounts Assistant – Fresher Drive","job_description":"Reconciliation, invoice tracking, vendor follow-ups, ledger maintenance, and month-end reporting alongside the finance team.","criteria":"BCom graduates | Tally familiarity | Attention to detail","location":"Coimbatore","package_ctc":"3.4 LPA","required_skills":["Accounting","Tally","Reconciliation","Reporting"],"application_link":"https://example.com/apply/accounts-asst","contact_number":"+91 99887 77665","end_date":"2026-07-30"}
 ]
 </script>
 
 <script>
-/* ═══════════════════════════════════════════════════════════
-   CONFIGURATION 
-═══════════════════════════════════════════════════════════ */
-const ADMIN_PW    = "SuranaPlace@2026";
+/* ═══════════════════════════════ CONFIG ═══════════════════════════════ */
+const ADMIN_PW = "SuranaPlace@2026";
 
-/* ═══════════════════════════════════════════════════════════
-   UNIVERSAL AI GATEWAY (Multi-Provider)
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ AI GATEWAY ═══════════════════════════ */
 const AI_CONFIG = {
-    google: {
-        endpoint: (key) => `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key=${key}`,
-        headers: () => ({ 'Content-Type': 'application/json' }),
-        body: (prompt) => JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-        parse: (data) => data.candidates[0].content.parts[0].text
-    },
-    openai: {
-        endpoint: () => `https://api.openai.com/v1/chat/completions`,
-        headers: (key) => ({ 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` }),
-        body: (prompt) => JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }] }),
-        parse: (data) => data.choices[0].message.content
-    },
-    anthropic: {
-        endpoint: () => `https://api.anthropic.com/v1/messages`,
-        headers: (key) => ({ 
-            'Content-Type': 'application/json', 
-            'x-api-key': key, 
-            'anthropic-version': '2023-06-01',
-            'anthropic-dangerously-allow-browser': 'true' // Required for client-side Anthropic calls
-        }),
-        body: (prompt) => JSON.stringify({ model: "claude-3-haiku-20240307", max_tokens: 1500, messages: [{ role: "user", content: prompt }] }),
-        parse: (data) => data.content[0].text
-    }
+  google:{
+    endpoint:(k)=>`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${k}`,
+    headers:()=>({'Content-Type':'application/json'}),
+    body:(p)=>JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{maxOutputTokens:2048,temperature:0.7}}),
+    parse:(d)=>d.candidates[0].content.parts[0].text
+  },
+  openai:{
+    endpoint:()=>`https://api.openai.com/v1/chat/completions`,
+    headers:(k)=>({'Content-Type':'application/json','Authorization':`Bearer ${k}`}),
+    body:(p)=>JSON.stringify({model:"gpt-4o-mini",messages:[{role:"user",content:p}]}),
+    parse:(d)=>d.choices[0].message.content
+  },
+  anthropic:{
+    endpoint:()=>`https://api.anthropic.com/v1/messages`,
+    headers:(k)=>({'Content-Type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerously-allow-browser':'true'}),
+    body:(p)=>JSON.stringify({model:"claude-3-haiku-20240307",max_tokens:2048,messages:[{role:"user",content:p}]}),
+    parse:(d)=>d.content[0].text
+  }
 };
 
-async function callAI(prompt, customKey = null, customProvider = null) {
-    const provider = customProvider || cfg().provider || "google";
-    const key = customKey || cfg().apiKey;
-    if (!key) throw new Error("No API key configured.");
-    
-    const conf = AI_CONFIG[provider];
-    const res = await fetch(conf.endpoint(key), {
-        method: "POST",
-        headers: conf.headers(key),
-        body: conf.body(prompt)
-    });
-    
-    if (!res.ok) {
-        const err = await res.json().catch(()=>({}));
-        throw new Error(err.error?.message || `${provider.toUpperCase()} API Error (${res.status})`);
-    }
-    const data = await res.json();
-    return conf.parse(data);
+async function callAI(prompt,customKey=null,customProvider=null){
+  const provider=customProvider||cfg().provider||"google";
+  const key=customKey||cfg().apiKey;
+  if(!key) throw new Error("No API key configured.");
+  const c=AI_CONFIG[provider];
+  const res=await fetch(c.endpoint(key),{method:"POST",headers:c.headers(key),body:c.body(prompt)});
+  if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error?.message||`${provider} API Error (${res.status})`);}
+  return c.parse(await res.json());
 }
 
-/* ═══════════════════════════════════════════════════════════
-   DEGREE → DOMAIN MAPPING
-═══════════════════════════════════════════════════════════ */
-const DEG_DOMAIN = {
-  BA:   ["content","writing","communication","customer","operations","media","outreach","admin","coordination","hr","education","english","journalism","social"],
-  BSc:  ["data","analytics","quality","research","science","environment","lab","biology","chemistry","monitoring","analysis","testing","audit","scientific"],
-  BCom: ["accounting","finance","banking","audit","taxation","accounts","gst","tally","ledger","reconciliation","commerce","financial","payroll","invoice"],
-  BCA:  ["software","developer","web","frontend","backend","qa","testing","programming","it","tech","javascript","html","css","python","java","database","sql","react","code"],
-  BBA:  ["management","marketing","sales","business","operations","strategy","coordinator","retail","brand","campaign","advertising","crm","procurement","supply"]
+/* ═══════════════════════════════ DEGREE DOMAIN MAP ═══════════════════ */
+const DEG_DOMAIN={
+  BA:["content","writing","communication","customer","operations","media","outreach","admin","coordination","hr","education","english","journalism","social"],
+  BSc:["data","analytics","quality","research","science","environment","lab","biology","chemistry","monitoring","analysis","testing","audit","scientific"],
+  BCom:["accounting","finance","banking","audit","taxation","accounts","gst","tally","ledger","reconciliation","commerce","financial","payroll","invoice"],
+  BCA:["software","developer","web","frontend","backend","qa","testing","programming","it","tech","javascript","html","css","python","java","database","sql","react","code"],
+  BBA:["management","marketing","sales","business","operations","strategy","coordinator","retail","brand","campaign","advertising","crm","procurement","supply"]
 };
 
-/* Skill keywords we detect in JD text for gap analysis */
-const SKILL_WORDS = [
-  "communication","excel","html","css","javascript","sql","reporting","coordination",
-  "analysis","testing","marketing","accounting","python","tally","canva","powerpoint",
-  "research","writing","presentation","java","react","data entry","ms office","gst",
-  "reconciliation","documentation","photoshop","figma","content","crm","sap"
+const SKILL_WORDS=["communication","excel","html","css","javascript","sql","reporting","coordination","analysis","testing","marketing","accounting","python","tally","canva","powerpoint","research","writing","presentation","java","react","data entry","ms office","gst","reconciliation","documentation","photoshop","figma","content","crm","sap"];
+
+/* ═══════════════════════════════ DEMO DATA ═══════════════════════════ */
+const DEMO_JOBS=[
+  {id:"d-ba-1",type:"job",deg:"BA",role:"Content Writing Associate",company:"Campus Narrative Media",location:"Remote",ctc:"3.3 LPA",posted:"2 days ago",jd:"Write student-focused blogs, social content, campaign copy, and event summaries. Collaborate with design and marketing teams. Strong written English, content coordination, and research skills required."},
+  {id:"d-ba-2",type:"job",deg:"BA",role:"Customer Success Trainee",company:"BridgePath Services",location:"Chennai",ctc:"3.8 LPA",posted:"5 hrs ago",jd:"Handle inbound queries, document issue resolutions, support service delivery metrics. Strong communication, MS Office, and coordination skills needed."},
+  {id:"d-bsc-1",type:"job",deg:"BSc",role:"Quality Analyst Trainee",company:"NorthArc Process Labs",location:"Bengaluru",ctc:"4.1 LPA",posted:"1 day ago",jd:"Review process output, capture quality metrics, identify exceptions, create audit summaries. Analytical thinking, data validation, Excel, and structured reporting essential."},
+  {id:"d-bsc-2",type:"job",deg:"BSc",role:"Research Support Associate",company:"Insight Grove",location:"Hyderabad",ctc:"3.9 LPA",posted:"3 days ago",jd:"Data gathering, validation, spreadsheet analysis, and presentation support for market research. Scientific methodology, attention to detail, Python or Excel proficiency preferred."},
+  {id:"d-bcom-1",type:"job",deg:"BCom",role:"Accounts Executive – Fresher",company:"LedgerSpring Pvt Ltd",location:"Coimbatore",ctc:"3.5 LPA",posted:"6 hrs ago",jd:"Invoice processing, ledger reconciliation, vendor payouts, GST filing, and finance reporting. Tally ERP, Excel, and strong accounting principles required."},
+  {id:"d-bcom-2",type:"job",deg:"BCom",role:"Banking Operations Associate",company:"Trustline Financial Services",location:"Pune",ctc:"4.0 LPA",posted:"2 days ago",jd:"KYC document reviews, transaction workflows, reconciliation, and internal operations reporting. Compliance awareness, MS Office, and banking fundamentals preferred."},
+  {id:"d-bca-1",type:"job",deg:"BCA",role:"Frontend Support Engineer",company:"LaunchCraft Labs",location:"Remote",ctc:"4.8 LPA",posted:"3 hrs ago",jd:"Frontend issue triage, bug reproduction, HTML, CSS, JavaScript component updates, QA documentation. Browser debugging and structured written communication required."},
+  {id:"d-bca-2",type:"job",deg:"BCA",role:"Junior QA Analyst",company:"Pixel Harbor Systems",location:"Noida",ctc:"4.2 LPA",posted:"1 day ago",jd:"Test case creation, browser-based quality checks, issue logging, and partnering with developers for product validation. SQL, testing tools, and logical reasoning required."},
+  {id:"d-bba-1",type:"job",deg:"BBA",role:"Management Trainee",company:"AxisPoint Retail",location:"Mumbai",ctc:"4.4 LPA",posted:"8 hrs ago",jd:"Rotate across operations, reporting, and vendor coordination. Build management dashboards, support process reviews, and cross-functional communication. MS Office and business acumen required."},
+  {id:"d-bba-2",type:"job",deg:"BBA",role:"Marketing Coordinator",company:"Storyline Commerce",location:"Remote / Hybrid",ctc:"4.0 LPA",posted:"2 days ago",jd:"Campaign calendars, vendor follow-ups, social media scheduling, content coordination, and performance reporting. Canva, written communication, and basic marketing analytics valued."}
 ];
 
-/* Demo job pool — 2 per degree */
-const DEMO_JOBS = [
-  {id:"d-ba-1",deg:"BA",role:"Content Writing Associate",company:"Campus Narrative Media",location:"Remote",ctc:"3.3 LPA",posted:"2 days ago",jd:"Write student-focused blogs, social content, campaign copy, and event summaries. Collaborate with design and marketing teams. Strong written English, content coordination, and research skills required."},
-  {id:"d-ba-2",deg:"BA",role:"Customer Success Trainee",company:"BridgePath Services",location:"Chennai",ctc:"3.8 LPA",posted:"5 hrs ago",jd:"Handle inbound queries, document issue resolutions, support service delivery metrics. Strong communication, MS Office, and coordination skills needed."},
-  {id:"d-bsc-1",deg:"BSc",role:"Quality Analyst Trainee",company:"NorthArc Process Labs",location:"Bengaluru",ctc:"4.1 LPA",posted:"1 day ago",jd:"Review process output, capture quality metrics, identify exceptions, create audit summaries. Analytical thinking, data validation, Excel, and structured reporting essential."},
-  {id:"d-bsc-2",deg:"BSc",role:"Research Support Associate",company:"Insight Grove",location:"Hyderabad",ctc:"3.9 LPA",posted:"3 days ago",jd:"Data gathering, validation, spreadsheet analysis, and presentation support for market research. Scientific methodology, attention to detail, Python or Excel proficiency preferred."},
-  {id:"d-bcom-1",deg:"BCom",role:"Accounts Executive – Fresher",company:"LedgerSpring Pvt Ltd",location:"Coimbatore",ctc:"3.5 LPA",posted:"6 hrs ago",jd:"Invoice processing, ledger reconciliation, vendor payouts, GST filing, and finance reporting. Tally ERP, Excel, and strong accounting principles required."},
-  {id:"d-bcom-2",deg:"BCom",role:"Banking Operations Associate",company:"Trustline Financial Services",location:"Pune",ctc:"4.0 LPA",posted:"2 days ago",jd:"KYC document reviews, transaction workflows, reconciliation, and internal operations reporting. Compliance awareness, MS Office, and banking fundamentals preferred."},
-  {id:"d-bca-1",deg:"BCA",role:"Frontend Support Engineer",company:"LaunchCraft Labs",location:"Remote",ctc:"4.8 LPA",posted:"3 hrs ago",jd:"Frontend issue triage, bug reproduction, HTML, CSS, JavaScript component updates, QA documentation. Browser debugging and structured written communication required."},
-  {id:"d-bca-2",deg:"BCA",role:"Junior QA Analyst",company:"Pixel Harbor Systems",location:"Noida",ctc:"4.2 LPA",posted:"1 day ago",jd:"Test case creation, browser-based quality checks, issue logging, and partnering with developers for product validation. SQL, testing tools, and logical reasoning required."},
-  {id:"d-bba-1",deg:"BBA",role:"Management Trainee",company:"AxisPoint Retail",location:"Mumbai",ctc:"4.4 LPA",posted:"8 hrs ago",jd:"Rotate across operations, reporting, and vendor coordination. Build management dashboards, support process reviews, and cross-functional communication. MS Office and business acumen required."},
-  {id:"d-bba-2",deg:"BBA",role:"Marketing Coordinator",company:"Storyline Commerce",location:"Remote / Hybrid",ctc:"4.0 LPA",posted:"2 days ago",jd:"Campaign calendars, vendor follow-ups, social media scheduling, content coordination, and performance reporting. Canva, written communication, and basic marketing analytics valued."}
+const DEMO_INTERNSHIPS=[
+  {id:"i-ba-1",type:"intern",deg:"BA",role:"Content & Social Media Intern",company:"MediaNest Digital",location:"Remote",ctc:"₹8,000/month",posted:"1 day ago",jd:"Create Instagram captions, blog drafts, and WhatsApp content. Coordinate with content team, research trending topics. Communication, writing, and basic Canva skills needed."},
+  {id:"i-ba-2",type:"intern",deg:"BA",role:"HR Operations Intern",company:"TalentBridge India",location:"Bengaluru",ctc:"₹6,000/month",posted:"4 hrs ago",jd:"Support recruitment coordination, interview scheduling, documentation, and onboarding. MS Office, communication, and coordination skills essential."},
+  {id:"i-bsc-1",type:"intern",deg:"BSc",role:"Data Analyst Intern",company:"GreenData Analytics",location:"Remote",ctc:"₹10,000/month",posted:"2 days ago",jd:"Clean and analyse datasets, create Excel dashboards, and support report generation. Python or Excel, data entry, and research skills required."},
+  {id:"i-bsc-2",type:"intern",deg:"BSc",role:"Lab Research Intern",company:"BioPath Sciences",location:"Bengaluru",ctc:"₹7,000/month",posted:"3 days ago",jd:"Assist lab experiments, document findings, maintain testing logs, and support quality analysis tasks. Scientific methodology and reporting essential."},
+  {id:"i-bcom-1",type:"intern",deg:"BCom",role:"Accounts & Finance Intern",company:"FinEdge Solutions",location:"Bengaluru",ctc:"₹8,000/month",posted:"Today",jd:"Assist with invoice processing, GST filing, Tally entries, and reconciliation tasks under senior supervision. Accounting and Tally knowledge preferred."},
+  {id:"i-bcom-2",type:"intern",deg:"BCom",role:"Banking & Operations Intern",company:"MoneyMap Finance",location:"Hybrid",ctc:"₹7,500/month",posted:"1 day ago",jd:"Support KYC documentation, transaction tracking, Excel reporting, and basic banking operations. MS Office and documentation skills required."},
+  {id:"i-bca-1",type:"intern",deg:"BCA",role:"Web Development Intern",company:"PixelForge Studios",location:"Remote",ctc:"₹12,000/month",posted:"5 hrs ago",jd:"Build and maintain website components using HTML, CSS, and JavaScript. Support bug fixes, testing, and documentation. React knowledge is a bonus."},
+  {id:"i-bca-2",type:"intern",deg:"BCA",role:"QA Testing Intern",company:"SoftCheck Systems",location:"Bengaluru",ctc:"₹9,000/month",posted:"2 days ago",jd:"Execute test cases, log bugs, support regression testing, and write test documentation. SQL and testing tool knowledge preferred."},
+  {id:"i-bba-1",type:"intern",deg:"BBA",role:"Business Development Intern",company:"GrowthPilot Ventures",location:"Remote",ctc:"₹8,000/month",posted:"1 day ago",jd:"Research leads, support sales coordination, prepare business presentations, and assist in client communication. MS Office, marketing, and communication skills needed."},
+  {id:"i-bba-2",type:"intern",deg:"BBA",role:"Digital Marketing Intern",company:"BrandSpark Agency",location:"Remote",ctc:"₹7,000/month",posted:"3 hrs ago",jd:"Manage social media scheduling, create marketing content using Canva, track campaign analytics, and coordinate with vendors. Writing and Canva skills essential."}
 ];
 
-/* ═══════════════════════════════════════════════════════════
-   STATE & DOM REFERENCES
-═══════════════════════════════════════════════════════════ */
-const S = { jobs:[], selJob:null, adminOpen:false };
-const SK = { cfg:"scp.cfg", job:"scp.job", cover:"scp.cover", resume:"scp.resume", guide:"scp.guide", jobs:"scp.jobs", admin:"scp.admin", profile:"scp.profile" };
+/* ═══════════════════════════════ STATE ════════════════════════════════ */
+const S={jobs:[],selJob:null,adminOpen:false,editingId:null,activeTab:"jobs"};
+const SK={cfg:"scp.cfg",job:"scp.job",cover:"scp.cover",resume:"scp.resume",guide:"scp.guide",jobs:"scp.jobs",admin:"scp.admin",profile:"scp.profile"};
 
-function q(s){ return document.querySelector(s); }
-const D = {
-  cfgForm:q("#cfg-form"), clearBtn:q("#clear-btn"), aiProvider:q("#ai-provider"), apiKey:q("#api-key"),
-  prefLoc:q("#pref-loc"), verifyBtn:q("#verify-btn"), keyStatus:q("#key-status"),
-  lockedView:q("#locked-view"), adminPanel:q("#admin-panel"),
-  pwInput:q("#pw-input"), loginBtn:q("#login-btn"), logoutBtn:q("#logout-btn"), pwErr:q("#pw-err"),
-  rawText:q("#raw-text"), rawFile:q("#raw-file"), fileNote:q("#file-note"),
-  extBtn:q("#ext-btn"), previewSf:q("#preview-sf"), extMsg:q("#ext-msg"),
-  pvTitle:q("#pv-title"), pvCompany:q("#pv-company"), pvLocation:q("#pv-location"),
-  pvCriteria:q("#pv-criteria"), pvCtc:q("#pv-ctc"), pvSkills:q("#pv-skills"),
-  pvLink:q("#pv-link"), pvContact:q("#pv-contact"), pvEnd:q("#pv-end"), pvDesc:q("#pv-desc"),
-  postBtn:q("#post-btn"), clearPvBtn:q("#clear-pv-btn"),
-  exportBtn:q("#export-btn"), importFile:q("#import-file"), sampleBtn:q("#sample-btn"),
-  boardStatus:q("#board-status"), boardGrid:q("#board-grid"), boardStats:q("#board-stats"),
-  profileToggle:q("#profile-toggle"), ptChev:q("#pt-chev"), profileBody:q("#profile-body"), profileBadge:q("#profile-badge"),
-  spName:q("#sp-name"), spDeg:q("#sp-deg"), spYear:q("#sp-year"),
-  spCgpa:q("#sp-cgpa"), spSkills:q("#sp-skills"), spLoc:q("#sp-loc"), spExp:q("#sp-exp"), spObj:q("#sp-obj"),
-  saveProfileBtn:q("#save-profile-btn"), profileMsg:q("#profile-msg"),
-  searchForm:q("#search-form"), degSel:q("#deg-sel"), kw:q("#kw"), srchLoc:q("#srch-loc"), remoteChk:q("#remote-chk"),
-  searchStatus:q("#search-status"), liveGrid:q("#live-grid"),
+function q(s){return document.querySelector(s);}
+const D={
+  cfgForm:q("#cfg-form"),clearBtn:q("#clear-btn"),aiProvider:q("#ai-provider"),apiKey:q("#api-key"),
+  prefLoc:q("#pref-loc"),verifyBtn:q("#verify-btn"),keyStatus:q("#key-status"),
+  lockedView:q("#locked-view"),adminPanel:q("#admin-panel"),
+  pwInput:q("#pw-input"),loginBtn:q("#login-btn"),logoutBtn:q("#logout-btn"),pwErr:q("#pw-err"),
+  rawText:q("#raw-text"),rawFile:q("#raw-file"),fileNote:q("#file-note"),
+  extBtn:q("#ext-btn"),previewSf:q("#preview-sf"),extMsg:q("#ext-msg"),previewTitle:q("#preview-title"),
+  pvTitle:q("#pv-title"),pvCompany:q("#pv-company"),pvLocation:q("#pv-location"),
+  pvCriteria:q("#pv-criteria"),pvCtc:q("#pv-ctc"),pvSkills:q("#pv-skills"),
+  pvLink:q("#pv-link"),pvContact:q("#pv-contact"),pvEnd:q("#pv-end"),pvDesc:q("#pv-desc"),
+  postBtn:q("#post-btn"),clearPvBtn:q("#clear-pv-btn"),
+  exportBtn:q("#export-btn"),importFile:q("#import-file"),sampleBtn:q("#sample-btn"),
+  boardStatus:q("#board-status"),boardGrid:q("#board-grid"),boardStats:q("#board-stats"),
+  profileToggle:q("#profile-toggle"),ptChev:q("#pt-chev"),profileBody:q("#profile-body"),profileBadge:q("#profile-badge"),
+  cvFile:q("#cv-file"),extractCvBtn:q("#extract-cv-btn"),cvStatus:q("#cv-status"),
+  spName:q("#sp-name"),spDeg:q("#sp-deg"),spYear:q("#sp-year"),
+  spCgpa:q("#sp-cgpa"),spSkills:q("#sp-skills"),spLoc:q("#sp-loc"),spExp:q("#sp-exp"),spObj:q("#sp-obj"),
+  saveProfileBtn:q("#save-profile-btn"),profileMsg:q("#profile-msg"),
+  searchForm:q("#search-form"),degSel:q("#deg-sel"),kw:q("#kw"),srchLoc:q("#srch-loc"),remoteChk:q("#remote-chk"),
+  searchStatus:q("#search-status"),liveGrid:q("#live-grid"),
   jobSummary:q("#job-summary"),
-  regenCover:q("#regen-cover"), genResume:q("#gen-resume"), genGuide:q("#gen-guide"),
-  coverOut:q("#cover-out"), resumeOut:q("#resume-out"), guideOut:q("#guide-out"),
-  copyCover:q("#copy-cover"), copyResume:q("#copy-resume"), copyGuide:q("#copy-guide"),
-  dlCover:q("#dl-cover"), dlResume:q("#dl-resume"),
-  modal:q("#modal"), modalBody:q("#modal-body"), modalX:q("#modal-x"), etmpl:q("#etmpl")
+  regenCover:q("#regen-cover"),genResume:q("#gen-resume"),genGuide:q("#gen-guide"),
+  coverOut:q("#cover-out"),resumeOut:q("#resume-out"),guideOut:q("#guide-out"),
+  copyCover:q("#copy-cover"),copyResume:q("#copy-resume"),copyGuide:q("#copy-guide"),
+  dlCover:q("#dl-cover"),dlResume:q("#dl-resume"),dlGuide:q("#dl-guide"),
+  dlCoverTxt:q("#dl-cover-txt"),dlResumeTxt:q("#dl-resume-txt"),dlGuideTxt:q("#dl-guide-txt"),
+  modal:q("#modal"),modalBody:q("#modal-body"),modalX:q("#modal-x"),etmpl:q("#etmpl")
 };
 
-/* ═══════════════════════════════════════════════════════════
-   BOOT
-═══════════════════════════════════════════════════════════ */
-document.addEventListener("DOMContentLoaded", () => {
-  loadCfg(); hydrateOutputs(); checkAdmin(); bindAll(); loadBoard();
+/* ═══════════════════════════════ BOOT ═════════════════════════════════ */
+document.addEventListener("DOMContentLoaded",()=>{
+  loadCfg();hydrateOutputs();checkAdmin();bindAll();loadBoard();
 });
 
 function bindAll(){
-  D.cfgForm.addEventListener("submit", saveCfg);
-  D.clearBtn.addEventListener("click", clearAll);
-  D.verifyBtn.addEventListener("click", verifyKey);
-  D.loginBtn.addEventListener("click", adminLogin);
-  D.pwInput.addEventListener("keydown", e => { if(e.key==="Enter") adminLogin(); });
-  D.logoutBtn.addEventListener("click", adminLogout);
-  D.rawFile.addEventListener("change", loadFile);
-  D.extBtn.addEventListener("click", doExtract);
-  D.postBtn.addEventListener("click", postJob);
-  D.clearPvBtn.addEventListener("click", clearPreview);
-  D.exportBtn.addEventListener("click", exportJobs);
-  D.importFile.addEventListener("change", importJson);
-  D.sampleBtn.addEventListener("click", loadSample);
-  D.profileToggle.addEventListener("click", toggleProfile);
-  D.saveProfileBtn.addEventListener("click", saveProfile);
-  D.searchForm.addEventListener("submit", doSearch);
-  D.regenCover.addEventListener("click", () => genCover());
-  D.genResume.addEventListener("click", genResume);
-  D.genGuide.addEventListener("click", genGuide);
-  D.copyCover.addEventListener("click", () => copyText(D.coverOut.textContent, "Cover letter"));
-  D.copyResume.addEventListener("click", () => copyText(D.resumeOut.textContent, "Resume"));
-  D.copyGuide.addEventListener("click", () => copyText(D.guideOut.textContent, "Interview guide"));
-  D.dlCover.addEventListener("click", () => dlWord(D.coverOut.textContent, "Cover-Letter"));
-  D.dlResume.addEventListener("click", () => dlWord(D.resumeOut.textContent, "Resume"));
-  D.modalX.addEventListener("click", closeModal);
-  D.modal.addEventListener("click", e => { if(e.target.dataset.close) closeModal(); });
-  document.addEventListener("keydown", e => { if(e.key==="Escape" && D.modal.classList.contains("open")) closeModal(); });
+  D.cfgForm.addEventListener("submit",saveCfg);
+  D.clearBtn.addEventListener("click",clearAll);
+  D.verifyBtn.addEventListener("click",verifyKey);
+  D.loginBtn.addEventListener("click",adminLogin);
+  D.pwInput.addEventListener("keydown",e=>{if(e.key==="Enter")adminLogin();});
+  D.logoutBtn.addEventListener("click",adminLogout);
+  D.rawFile.addEventListener("change",loadFile);
+  D.extBtn.addEventListener("click",doExtract);
+  D.postBtn.addEventListener("click",postJob);
+  D.clearPvBtn.addEventListener("click",clearPreview);
+  D.exportBtn.addEventListener("click",exportJobs);
+  D.importFile.addEventListener("change",importJson);
+  D.sampleBtn.addEventListener("click",loadSample);
+  D.profileToggle.addEventListener("click",toggleProfile);
+  D.extractCvBtn.addEventListener("click",extractFromCV);
+  D.saveProfileBtn.addEventListener("click",saveProfile);
+  D.searchForm.addEventListener("submit",doSearch);
+  D.regenCover.addEventListener("click",()=>genCover());
+  D.genResume.addEventListener("click",genResume);
+  D.genGuide.addEventListener("click",genGuide);
+  D.copyCover.addEventListener("click",()=>copyText(D.coverOut.textContent,"Cover letter"));
+  D.copyResume.addEventListener("click",()=>copyText(D.resumeOut.textContent,"Resume"));
+  D.copyGuide.addEventListener("click",()=>copyText(D.guideOut.textContent,"Interview guide"));
+  D.dlCover.addEventListener("click",()=>dlWord(D.coverOut.textContent,"Cover-Letter"));
+  D.dlResume.addEventListener("click",()=>dlWord(D.resumeOut.textContent,"Resume"));
+  D.dlGuide.addEventListener("click",()=>dlWord(D.guideOut.textContent,"Interview-Guide"));
+  D.dlCoverTxt.addEventListener("click",()=>dlTxt(D.coverOut.textContent,"Cover-Letter"));
+  D.dlResumeTxt.addEventListener("click",()=>dlTxt(D.resumeOut.textContent,"Resume"));
+  D.dlGuideTxt.addEventListener("click",()=>dlTxt(D.guideOut.textContent,"Interview-Guide"));
+  D.modalX.addEventListener("click",closeModal);
+  D.modal.addEventListener("click",e=>{if(e.target.dataset.close)closeModal();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&D.modal.classList.contains("open"))closeModal();});
 }
 
-/* ═══════════════════════════════════════════════════════════
-   CONFIGURATION
-═══════════════════════════════════════════════════════════ */
-function cfg(){ try{ return JSON.parse(localStorage.getItem(SK.cfg)) ?? {}; } catch{ return {}; } }
+/* ═══════════════════════════════ CONFIG ═══════════════════════════════ */
+function cfg(){try{return JSON.parse(localStorage.getItem(SK.cfg))??{};}catch{return {};}}
 function loadCfg(){
-  const s = cfg();
-  D.aiProvider.value = s.provider ?? "google";
-  D.apiKey.value = s.apiKey ?? "";
-  D.prefLoc.value = s.prefLoc ?? "India";
-  D.srchLoc.value = s.prefLoc ?? "India";
-  const sj = sessionStorage.getItem(SK.job);
-  if(sj){ try{ S.selJob = JSON.parse(sj); renderSummary(S.selJob); } catch{ sessionStorage.removeItem(SK.job); } }
+  const s=cfg();
+  D.aiProvider.value=s.provider??"google";
+  D.apiKey.value=s.apiKey??"";
+  D.prefLoc.value=s.prefLoc??"India";
+  D.srchLoc.value=s.prefLoc??"India";
+  const sj=sessionStorage.getItem(SK.job);
+  if(sj){try{S.selJob=JSON.parse(sj);renderSummary(S.selJob);}catch{sessionStorage.removeItem(SK.job);}}
   loadProfileUI();
 }
 function saveCfg(e){
   e.preventDefault();
-  localStorage.setItem(SK.cfg, JSON.stringify({ provider: D.aiProvider.value, apiKey: D.apiKey.value.trim(), prefLoc: D.prefLoc.value.trim() || "India" }));
-  D.srchLoc.value = D.prefLoc.value.trim() || "India";
-  setSt(D.searchStatus, "Settings saved.", "ok");
+  localStorage.setItem(SK.cfg,JSON.stringify({provider:D.aiProvider.value,apiKey:D.apiKey.value.trim(),prefLoc:D.prefLoc.value.trim()||"India"}));
+  D.srchLoc.value=D.prefLoc.value.trim()||"India";
+  setSt(D.searchStatus,"Settings saved.","ok");
 }
 function hydrateOutputs(){
-  const cl = sessionStorage.getItem(SK.cover);
-  const rr = sessionStorage.getItem(SK.resume);
-  const ig = sessionStorage.getItem(SK.guide);
-  if(cl){ setOut(D.coverOut, cl, false); D.copyCover.disabled = D.dlCover.disabled = false; }
-  if(rr){ setOut(D.resumeOut, rr, false); D.copyResume.disabled = D.dlResume.disabled = false; }
-  if(ig){ setOut(D.guideOut, ig, false); D.copyGuide.disabled = false; }
-  if(S.selJob){ D.regenCover.disabled = D.genResume.disabled = false; D.genGuide.disabled = !cl; }
+  const cl=sessionStorage.getItem(SK.cover);
+  const rr=sessionStorage.getItem(SK.resume);
+  const ig=sessionStorage.getItem(SK.guide);
+  if(cl){setOut(D.coverOut,cl,false);enableDocBtns("cover");}
+  if(rr){setOut(D.resumeOut,rr,false);enableDocBtns("resume");}
+  if(ig){setOut(D.guideOut,ig,false);enableDocBtns("guide");}
+  if(S.selJob){D.regenCover.disabled=D.genResume.disabled=false;D.genGuide.disabled=!cl;}
+}
+function enableDocBtns(type){
+  if(type==="cover"){D.copyCover.disabled=D.dlCover.disabled=D.dlCoverTxt.disabled=false;}
+  else if(type==="resume"){D.copyResume.disabled=D.dlResume.disabled=D.dlResumeTxt.disabled=false;}
+  else if(type==="guide"){D.copyGuide.disabled=D.dlGuide.disabled=D.dlGuideTxt.disabled=false;}
 }
 
-/* ═══════════════════════════════════════════════════════════
-   VERIFY KEY 
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ VERIFY KEY ═══════════════════════════ */
 async function verifyKey(){
-  const key = D.apiKey.value.trim();
-  const provider = D.aiProvider.value;
-  D.keyStatus.style.color = "var(--muted)"; D.keyStatus.textContent = "Checking…";
-  if(!key){ D.keyStatus.textContent = "⚠️ Paste your key first."; D.keyStatus.style.color = "#b13030"; return; }
+  const key=D.apiKey.value.trim(),provider=D.aiProvider.value;
+  D.keyStatus.style.color="var(--muted)";D.keyStatus.textContent="Checking…";
+  if(!key){D.keyStatus.textContent="⚠️ Paste your key first.";D.keyStatus.style.color="#b13030";return;}
   try{
-    // A tiny prompt just to verify auth
-    await callAI("Say 'hi' in one word.", key, provider);
-    D.keyStatus.textContent = `✅ ${provider.toUpperCase()} Key is valid!`; D.keyStatus.style.color = "var(--brand-d)"; 
-  } catch(e){ 
-    D.keyStatus.textContent = `❌ ${e.message}`; D.keyStatus.style.color = "#b13030"; 
-  }
+    await callAI("Reply with one word: OK",key,provider);
+    D.keyStatus.textContent=`✅ ${provider.toUpperCase()} key is valid!`;D.keyStatus.style.color="var(--brand-d)";
+  }catch(e){D.keyStatus.textContent=`❌ ${e.message}`;D.keyStatus.style.color="#b13030";}
 }
 
-/* ═══════════════════════════════════════════════════════════
-   CLEAR ALL (BUG FIX 2: Includes search fields)
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ CLEAR ALL ════════════════════════════ */
 function clearAll(){
-  [SK.cfg, SK.jobs, SK.profile].forEach(k => localStorage.removeItem(k));
-  [SK.job, SK.cover, SK.resume, SK.guide].forEach(k => sessionStorage.removeItem(k));
-  D.cfgForm.reset(); D.prefLoc.value = D.srchLoc.value = "India";
-  D.degSel.value = ""; D.kw.value = ""; D.remoteChk.checked = false; 
-  S.selJob = null; S.jobs = [];
+  [SK.cfg,SK.jobs,SK.profile].forEach(k=>localStorage.removeItem(k));
+  [SK.job,SK.cover,SK.resume,SK.guide].forEach(k=>sessionStorage.removeItem(k));
+  D.cfgForm.reset();D.prefLoc.value=D.srchLoc.value="India";
+  D.degSel.value="";D.kw.value="";D.remoteChk.checked=false;
+  S.selJob=null;S.jobs=[];S.editingId=null;
   renderSummary(null);
-  setOut(D.coverOut, "ATS cover letter will appear here.", true);
-  setOut(D.resumeOut, "Tailored resume will appear here.", true);
-  setOut(D.guideOut, "Interview guide will appear here.", true);
-  [D.copyCover, D.copyResume, D.copyGuide, D.dlCover, D.dlResume, D.regenCover, D.genResume, D.genGuide].forEach(b => b.disabled = true);
-  D.liveGrid.innerHTML = ""; resetProfileUI();
-  loadBoard(); setSt(D.searchStatus, "All local data cleared.", "warn");
+  setOut(D.coverOut,"ATS cover letter will appear here.",true);
+  setOut(D.resumeOut,"Tailored resume will appear here.",true);
+  setOut(D.guideOut,"Interview guide will appear here.",true);
+  [D.copyCover,D.copyResume,D.copyGuide,D.dlCover,D.dlResume,D.dlGuide,
+   D.dlCoverTxt,D.dlResumeTxt,D.dlGuideTxt,D.regenCover,D.genResume,D.genGuide].forEach(b=>b.disabled=true);
+  D.liveGrid.innerHTML="";resetProfileUI();
+  loadBoard();setSt(D.searchStatus,"All local data cleared.","warn");
 }
 
-/* ═══════════════════════════════════════════════════════════
-   ADMIN AUTH (BUG FIX 3: Robust session)
-═══════════════════════════════════════════════════════════ */
-function checkAdmin(){ if(sessionStorage.getItem(SK.admin)==="1") showAdmin(); }
+/* ═══════════════════════════════ ADMIN AUTH ═══════════════════════════ */
+function checkAdmin(){if(sessionStorage.getItem(SK.admin)==="1")showAdmin();}
 function adminLogin(){
-  if(D.pwInput.value === ADMIN_PW){
-    sessionStorage.setItem(SK.admin,"1"); D.pwInput.value=""; D.pwErr.style.display="none"; showAdmin();
-  } else {
-    D.pwErr.style.display="block"; D.pwInput.value=""; D.pwInput.focus();
-    D.pwInput.style.borderColor="#b13030"; setTimeout(()=>D.pwInput.style.borderColor="",1400);
+  if(D.pwInput.value===ADMIN_PW){
+    sessionStorage.setItem(SK.admin,"1");D.pwInput.value="";D.pwErr.style.display="none";showAdmin();
+  }else{
+    D.pwErr.style.display="block";D.pwInput.value="";D.pwInput.focus();
+    D.pwInput.style.borderColor="#b13030";setTimeout(()=>D.pwInput.style.borderColor="",1400);
   }
 }
 function adminLogout(){
-  sessionStorage.removeItem(SK.admin); S.adminOpen=false;
-  D.adminPanel.style.display="none"; D.lockedView.style.display="flex"; clearPreview(); renderBoard(S.jobs);
+  sessionStorage.removeItem(SK.admin);S.adminOpen=false;S.editingId=null;
+  D.adminPanel.style.display="none";D.lockedView.style.display="flex";
+  clearPreview();renderBoard(S.jobs);
 }
 function showAdmin(){
-  S.adminOpen=true; D.lockedView.style.display="none"; D.adminPanel.style.display="block"; renderBoard(S.jobs);
+  S.adminOpen=true;D.lockedView.style.display="none";D.adminPanel.style.display="block";renderBoard(S.jobs);
 }
 
-/* ═══════════════════════════════════════════════════════════
-   FILE LOAD
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ FILE LOAD ════════════════════════════ */
 async function loadFile(e){
-  const f = e.target.files?.[0]; if(!f) return;
-  try{ D.rawText.value = (await f.text()).trim(); D.fileNote.textContent = `✓ Loaded "${f.name}"`; }
-  catch{ D.fileNote.textContent = "Could not read file. Paste text manually."; }
-  finally{ e.target.value=""; }
+  const f=e.target.files?.[0];if(!f)return;
+  try{D.rawText.value=(await f.text()).trim();D.fileNote.textContent=`✓ Loaded "${f.name}"`;}
+  catch{D.fileNote.textContent="Could not read file. Paste text manually.";}
+  finally{e.target.value="";}
 }
 
-/* ═══════════════════════════════════════════════════════════
-   AI EXTRACTION (BUG FIX 4: Greedy JSON parser)
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ AI EXTRACTION ════════════════════════ */
 async function doExtract(){
-  const raw = D.rawText.value.trim();
-  if(!raw){ alert("Paste a job announcement or upload a file first."); return; }
-  const key = cfg().apiKey;
-  D.extBtn.disabled=true; D.extBtn.innerHTML=`<span class="sp"></span>Extracting…`;
+  const raw=D.rawText.value.trim();
+  if(!raw){alert("Paste a job announcement or upload a file first.");return;}
+  const key=cfg().apiKey;
+  D.extBtn.disabled=true;D.extBtn.innerHTML=`<span class="sp"></span>Extracting…`;
   D.previewSf.classList.remove("on");
 
-  const prompt = `Extract structured information from the job announcement below.
-Return ONLY a valid JSON object — no explanation, just raw JSON.
-Keys (use "" for missing fields):
-"title","company","location","criteria","package_ctc","required_skills" (comma-separated string),
-"application_link","contact_number","end_date" (YYYY-MM-DD),"job_description" (2-4 sentence clean English)
-
+  const prompt=`Extract structured information from the job announcement below.
+Return ONLY a valid JSON object — no explanation, no markdown fences, just raw JSON.
+Keys (use "" for missing): "title","company","location","criteria","package_ctc",
+"required_skills" (comma-separated string),"application_link","contact_number",
+"end_date" (YYYY-MM-DD),"job_description" (2-4 sentence clean English)
 Announcement:
 ---
 ${raw.substring(0,6000)}
 ---`;
 
   if(!key){
-    D.extBtn.disabled=false; D.extBtn.innerHTML="✨ Extract fields with AI";
+    D.extBtn.disabled=false;D.extBtn.innerHTML="✨ Extract fields with AI";
     showPreview({title:"",company:"",location:"",criteria:"",package_ctc:"",required_skills:"",
       application_link:"",contact_number:"",end_date:"",job_description:raw.substring(0,400)},
-      "No API key — pre-filled with raw text. Fill fields manually then post.", "warn");
+      "No API key — fill fields manually then post.","warn");
     return;
   }
   try{
-    const res = await callAI(prompt);
-    // Greedy JSON extraction to ignore conversational filler
-    const cleaned = res.replace(/```json|```/gi, "").trim();
-    const start = cleaned.indexOf('{');
-    const end = cleaned.lastIndexOf('}');
-    if (start === -1 || end === -1) throw new Error("No JSON object found in response.");
-    const jsonString = cleaned.substring(start, end + 1);
-    
-    showPreview(JSON.parse(jsonString), "AI extraction complete — review before posting.", "ok");
-  } catch(err){
+    const res=await callAI(prompt);
+    const cleaned=res.replace(/```json|```/gi,"").trim();
+    const start=cleaned.indexOf('{');
+    if(start===-1)throw new Error("No JSON found in response.");
+    /* BUG FIX: brace-walk parser — stops at true closing brace, ignores trailing text */
+    let depth=0,end=-1;
+    for(let i=start;i<cleaned.length;i++){
+      if(cleaned[i]==='{')depth++;
+      else if(cleaned[i]==='}'){depth--;if(depth===0){end=i;break;}}
+    }
+    if(end===-1)throw new Error("Malformed JSON in response.");
+    showPreview(JSON.parse(cleaned.substring(start,end+1)),"AI extraction complete — review before posting.","ok");
+  }catch(err){
     showPreview({title:"",company:"",location:"",criteria:"",package_ctc:"",required_skills:"",
       application_link:"",contact_number:"",end_date:"",job_description:raw.substring(0,400)},
-      `Extraction error: ${err.message}. Fill fields manually.`, "warn");
-  } finally{
-    D.extBtn.disabled=false; D.extBtn.innerHTML="✨ Extract fields with AI";
+      `Extraction error: ${err.message}. Fill fields manually.`,"warn");
+  }finally{
+    D.extBtn.disabled=false;D.extBtn.innerHTML="✨ Extract fields with AI";
   }
 }
-function showPreview(d, msg, tone="ok"){
-  D.pvTitle.value=d.title||""; D.pvCompany.value=d.company||""; D.pvLocation.value=d.location||"";
-  D.pvCriteria.value=d.criteria||""; D.pvCtc.value=d.package_ctc||""; D.pvSkills.value=d.required_skills||"";
-  D.pvLink.value=d.application_link||""; D.pvContact.value=d.contact_number||"";
-  D.pvEnd.value = normDate(d.end_date) || ""; 
-  D.pvDesc.value=d.job_description||"";
-  D.extMsg.className=`sb ${tone}`; D.extMsg.textContent=msg;
+
+function showPreview(d,msg,tone="ok"){
+  D.pvTitle.value=d.title||"";D.pvCompany.value=d.company||"";D.pvLocation.value=d.location||"";
+  D.pvCriteria.value=d.criteria||"";D.pvCtc.value=d.package_ctc||"";D.pvSkills.value=d.required_skills||"";
+  D.pvLink.value=d.application_link||"";D.pvContact.value=d.contact_number||"";
+  D.pvEnd.value=normDate(d.end_date)||"";D.pvDesc.value=d.job_description||"";
+  D.extMsg.className=`sb ${tone}`;D.extMsg.textContent=msg;
   D.previewSf.classList.add("on");
   D.previewSf.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function clearPreview(){
-  D.previewSf.classList.remove("on"); D.rawText.value="";
-  [D.pvTitle,D.pvCompany,D.pvLocation,D.pvCriteria,D.pvCtc,D.pvSkills,D.pvLink,D.pvContact,D.pvEnd,D.pvDesc].forEach(f=>f.value="");
+  D.previewSf.classList.remove("on");D.rawText.value="";S.editingId=null;
+  D.previewTitle.textContent="✅ Step 2 — Review & edit, then post";
+  [D.pvTitle,D.pvCompany,D.pvLocation,D.pvCriteria,D.pvCtc,D.pvSkills,
+   D.pvLink,D.pvContact,D.pvEnd,D.pvDesc].forEach(f=>f.value="");
 }
 
-/* ═══════════════════════════════════════════════════════════
-   POST JOB
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ POST / EDIT JOB ═══════════════════════
+   BUG FIX: Edit no longer removes the job immediately.
+   editingId is stored; on Post the old entry is swapped out atomically.
+════════════════════════════════════════════════════════════════════════ */
 function postJob(){
-  const title = D.pvTitle.value.trim();
-  if(!title){ alert("Job title is required."); D.pvTitle.focus(); return; }
-  const j = normJob({ id:`scp-${Date.now()}`, title, job_description:D.pvDesc.value.trim(), criteria:D.pvCriteria.value.trim(),
-    location:D.pvLocation.value.trim(), package_ctc:D.pvCtc.value.trim(), required_skills:D.pvSkills.value,
-    application_link:D.pvLink.value.trim(), contact_number:D.pvContact.value.trim(), end_date:D.pvEnd.value });
-  commit([j, ...S.jobs], {persist:true, msg:`"${title}" posted.`, tone:"ok"});
+  const title=D.pvTitle.value.trim();
+  if(!title){alert("Job title is required.");D.pvTitle.focus();return;}
+  const j=normJob({
+    id:S.editingId||`scp-${Date.now()}`,
+    title,job_description:D.pvDesc.value.trim(),criteria:D.pvCriteria.value.trim(),
+    location:D.pvLocation.value.trim(),package_ctc:D.pvCtc.value.trim(),
+    required_skills:D.pvSkills.value,application_link:D.pvLink.value.trim(),
+    contact_number:D.pvContact.value.trim(),end_date:D.pvEnd.value
+  });
+  let updated;
+  if(S.editingId){
+    /* Replace existing entry in-place */
+    updated=S.jobs.map(x=>x.id===S.editingId?j:x);
+    commit(updated,{persist:true,msg:`"${title}" updated.`,tone:"ok"});
+  }else{
+    commit([j,...S.jobs],{persist:true,msg:`"${title}" posted.`,tone:"ok"});
+  }
   clearPreview();
 }
 
-/* ═══════════════════════════════════════════════════════════
-   BOARD LOAD / COMMIT / RENDER
-═══════════════════════════════════════════════════════════ */
+function editJob(id){
+  const job=S.jobs.find(j=>j.id===id);if(!job)return;
+  S.editingId=id;
+  D.pvTitle.value=job.title;D.pvCompany.value=job.company||"";
+  D.pvLocation.value=job.location||"";D.pvCriteria.value=job.criteria||"";
+  D.pvCtc.value=job.package_ctc||"";D.pvSkills.value=normSk(job.required_skills).join(", ");
+  D.pvLink.value=job.application_link||"";D.pvContact.value=job.contact_number||"";
+  D.pvEnd.value=job.end_date||"";D.pvDesc.value=job.job_description||"";
+  D.extMsg.className="sb warn";
+  D.extMsg.textContent=`Editing "${job.title}" — make changes and click Post to save.`;
+  D.previewTitle.textContent="✏ Edit Job — review & save";
+  D.previewSf.classList.add("on");
+  D.previewSf.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ═══════════════════════════════ BOARD ════════════════════════════════ */
 async function loadBoard(){
   try{
-    const stored = readStored();
-    if(stored !== null){ commit(stored, {persist:false, msg:`${stored.length} role(s) loaded.`, tone:"ok"}); return; }
-    const emb = readEmb();
-    if(emb?.length){ commit(emb.map(normJob).filter(Boolean), {persist:false, msg:`${emb.length} sample role(s) loaded.`, tone:"ok"}); return; }
-    // Fallback if no local or embedded
-    commit([], {persist:false, msg:"No jobs found.", tone:"warn"});
-  } catch(err){ renderBoard([]); setSt(D.boardStatus, err.message||"Load error.", "err"); }
+    const stored=readStored();
+    if(stored!==null){commit(stored,{persist:false,msg:`${stored.length} role(s) loaded.`,tone:"ok"});return;}
+    const emb=readEmb();
+    if(emb?.length){commit(emb.map(normJob).filter(Boolean),{persist:false,msg:`${emb.length} sample role(s) loaded.`,tone:"ok"});return;}
+    commit([],{persist:false,msg:"No jobs found. Use Admin Panel to add listings.",tone:"warn"});
+  }catch(err){renderBoard([]);setSt(D.boardStatus,err.message||"Load error.","err");}
 }
-function readStored(){ try{ const r=localStorage.getItem(SK.jobs); if(!r) return null; const p=JSON.parse(r); return Array.isArray(p)?p.map(normJob).filter(Boolean):null; } catch{ return null; } }
-function readEmb(){ const t=q("#sample-data"); if(!t) return null; try{ const p=JSON.parse(t.textContent||"[]"); return Array.isArray(p)?p:null; } catch{ return null; } }
-function commit(jobs, {persist=true, msg="", tone="ok"}={}){
-  S.jobs = sortJobs(jobs.map(normJob).filter(Boolean));
+function readStored(){try{const r=localStorage.getItem(SK.jobs);if(!r)return null;const p=JSON.parse(r);return Array.isArray(p)?p.map(normJob).filter(Boolean):null;}catch{return null;}}
+function readEmb(){const t=q("#sample-data");if(!t)return null;try{const p=JSON.parse(t.textContent||"[]");return Array.isArray(p)?p:null;}catch{return null;}}
+function commit(jobs,{persist=true,msg="",tone="ok"}={}){
+  S.jobs=sortJobs(jobs.map(normJob).filter(Boolean));
   renderBoard(S.jobs);
-  if(persist) localStorage.setItem(SK.jobs, JSON.stringify(S.jobs));
-  const a = S.jobs.filter(j=>!isExp(j.end_date)).length;
-  setSt(D.boardStatus, msg||`${S.jobs.length} total · ${a} active · ${S.jobs.length-a} closed`, tone);
+  if(persist)localStorage.setItem(SK.jobs,JSON.stringify(S.jobs));
+  const a=S.jobs.filter(j=>!isExp(j.end_date)).length;
+  setSt(D.boardStatus,msg||`${S.jobs.length} total · ${a} active · ${S.jobs.length-a} closed`,tone);
 }
-function loadSample(){ const e=readEmb(); if(e?.length) commit(e.map(normJob).filter(Boolean),{persist:true,msg:`${e.length} sample job(s) loaded.`,tone:"ok"}); }
+function loadSample(){const e=readEmb();if(e?.length)commit(e.map(normJob).filter(Boolean),{persist:true,msg:`${e.length} sample job(s) loaded.`,tone:"ok"});}
 
 function renderBoard(jobs){
   D.boardGrid.innerHTML="";
-  const active = jobs.filter(j=>!isExp(j.end_date)).length;
-  D.boardStats.innerHTML = `<span class="stat-chip">Total: ${jobs.length}</span><span class="stat-chip">Active: ${active}</span><span class="stat-chip">Closed: ${jobs.length-active}</span>`;
-  if(!jobs.length){ D.boardGrid.appendChild(mkEmpty("No jobs posted yet. Use Admin Panel to add listings.")); return; }
+  const active=jobs.filter(j=>!isExp(j.end_date)).length;
+  D.boardStats.innerHTML=`<span class="stat-chip">Total: ${jobs.length}</span><span class="stat-chip">Active: ${active}</span><span class="stat-chip">Closed: ${jobs.length-active}</span>`;
+  if(!jobs.length){D.boardGrid.appendChild(mkEmpty("No jobs posted yet. Use Admin Panel to add listings."));return;}
   jobs.forEach(job=>{
-    const e = isExp(job.end_date), dl = daysLeft(job.end_date), urg = !e&&dl!==null&&dl<=7;
-    const row = document.createElement("article"); row.className=`irow${e?" exp":""}`;
+    const e=isExp(job.end_date),dl=daysLeft(job.end_date),urg=!e&&dl!==null&&dl<=7;
+    const row=document.createElement("article");row.className=`irow${e?" exp":""}`;
     row.innerHTML=`
       <div class="istatus">
         <span class="${e?"pill-exp":"pill-live"}">${e?"Closed":"Active"}</span>
@@ -803,38 +865,37 @@ function renderBoard(jobs){
       <div class="imeta">${mi("Location",job.location)}${mi("CTC",job.package_ctc)}${mi("Contact",job.contact_number)}</div>
       <div class="iacts">
         <button type="button" class="btn-s" data-act="view" data-id="${esc(job.id)}">View details</button>
-        ${e?`<button type="button" class="btn-p jlink" disabled>Application closed</button>`:`<a class="btn-p jlink" href="${escA(job.application_link)}" target="_blank" rel="noreferrer">Apply now</a>`}
-        ${S.adminOpen?`<button type="button" class="btn-d" data-act="del" data-id="${esc(job.id)}">🗑 Remove</button>`:""}
+        ${e?`<button type="button" class="btn-p jlink" disabled>Closed</button>`:`<a class="btn-p jlink" href="${escA(job.application_link)}" target="_blank" rel="noreferrer">Apply now</a>`}
+        ${S.adminOpen?`<button type="button" class="btn-e" data-act="edit" data-id="${esc(job.id)}">✏ Edit</button><button type="button" class="btn-d" data-act="del" data-id="${esc(job.id)}">🗑 Remove</button>`:""}
       </div>`;
     row.querySelector("[data-act='view']").addEventListener("click",()=>openModal(job.id));
-    const db = row.querySelector("[data-act='del']");
-    if(db) db.addEventListener("click",()=>{ if(confirm("Remove this job?")) commit(S.jobs.filter(j=>j.id!==job.id),{persist:true,msg:"Job removed.",tone:"warn"}); });
+    const eb=row.querySelector("[data-act='edit']");
+    if(eb)eb.addEventListener("click",()=>editJob(job.id));
+    const db=row.querySelector("[data-act='del']");
+    if(db)db.addEventListener("click",()=>{if(confirm(`Remove "${job.title}"?`))commit(S.jobs.filter(j=>j.id!==job.id),{persist:true,msg:"Job removed.",tone:"warn"});});
     D.boardGrid.appendChild(row);
   });
 }
 
-/* ═══════════════════════════════════════════════════════════
-   IMPORT / EXPORT
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ IMPORT / EXPORT ══════════════════════ */
 async function importJson(e){
-  const f=e.target.files?.[0]; if(!f) return;
-  try{ const p=JSON.parse(await f.text()); const jobs=Array.isArray(p)?p.map(normJob).filter(Boolean):[]; if(!jobs.length) throw new Error("No valid jobs found.");
-    commit([...jobs,...S.jobs],{persist:true,msg:`Imported ${jobs.length} job(s).`,tone:"ok"}); }
-  catch(err){ setSt(D.boardStatus,`Import failed: ${err.message}`,"err"); }
-  finally{ e.target.value=""; }
+  const f=e.target.files?.[0];if(!f)return;
+  try{const p=JSON.parse(await f.text());const jobs=Array.isArray(p)?p.map(normJob).filter(Boolean):[];
+    if(!jobs.length)throw new Error("No valid jobs found.");
+    commit([...jobs,...S.jobs],{persist:true,msg:`Imported ${jobs.length} job(s).`,tone:"ok"});}
+  catch(err){setSt(D.boardStatus,`Import failed: ${err.message}`,"err");}
+  finally{e.target.value="";}
 }
 function exportJobs(){
-  if(!S.jobs.length){ alert("No jobs to export."); return; }
+  if(!S.jobs.length){alert("No jobs to export.");return;}
   const b=new Blob([JSON.stringify(S.jobs,null,2)],{type:"application/json"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(b);
-  a.download=`surana-jobs-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);
+  a.download=`surana-jobs-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);
 }
 
-/* ═══════════════════════════════════════════════════════════
-   MODAL
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ MODAL ════════════════════════════════ */
 function openModal(id){
-  const job=S.jobs.find(j=>j.id===id); if(!job) return;
+  const job=S.jobs.find(j=>j.id===id);if(!job)return;
   const e=isExp(job.end_date);
   D.modalBody.innerHTML=`
     <div><p class="kicker">Internal placement drive</p><h2>${esc(job.title)}</h2><p class="sub">${esc(job.criteria)}</p></div>
@@ -844,308 +905,335 @@ function openModal(id){
     ${e?`<button class="btn-p" disabled>Closed</button>`:`<a class="btn-p jlink" href="${escA(job.application_link)}" target="_blank" rel="noreferrer">Apply now ↗</a>`}`;
   D.modal.classList.add("open");
 }
-function closeModal(){ D.modal.classList.remove("open"); }
+function closeModal(){D.modal.classList.remove("open");}
 
-/* ═══════════════════════════════════════════════════════════
-   STUDENT PROFILE
-═══════════════════════════════════════════════════════════ */
-function toggleProfile(){
-  const open = D.profileBody.classList.toggle("open");
-  D.ptChev.classList.toggle("open", open);
+/* ═══════════════════════════════ CV UPLOAD & EXTRACT ══════════════════ */
+async function extractFromCV(){
+  const file=D.cvFile.files?.[0];
+  if(!file){D.cvStatus.textContent="⚠️ Please select a PDF or Word file first.";D.cvStatus.style.color="#b13030";return;}
+  const key=cfg().apiKey;
+  if(!key){D.cvStatus.textContent="⚠️ Add your API key in Settings first.";D.cvStatus.style.color="#b13030";return;}
+
+  D.extractCvBtn.disabled=true;D.extractCvBtn.innerHTML=`<span class="sp"></span>Extracting…`;
+  D.cvStatus.textContent="Reading file…";D.cvStatus.style.color="var(--muted)";
+
+  try{
+    /* Read file as text — works for text-based PDFs and .txt; for binary DOCX extracts partial text */
+    let cvText="";
+    try{cvText=await file.text();}catch{throw new Error("Could not read file. Try copying text from your CV and pasting into the profile fields manually.");}
+
+    /* Strip non-printable characters that come from binary DOCX/PDF */
+    cvText=cvText.replace(/[^\x20-\x7E\n\r\t\u00C0-\u024F\u0900-\u097F]/g," ").replace(/\s{3,}/g," ").substring(0,5000);
+
+    if(cvText.trim().length<50)throw new Error("File appears to be a scanned or binary document. Please copy-paste your CV text into the profile fields manually.");
+
+    const prompt=`Extract student profile information from this CV text.
+Return ONLY a valid JSON object with these exact keys (use "" if not found):
+"name","degree" (one of: BA/BSc/BCom/BCA/BBA or closest match),"cgpa" (number or percentage as string),
+"skills" (comma-separated list of skills),"experience" (brief summary of projects and internships in 2-3 sentences),
+"objective" (career objective in one sentence),"location" (preferred work location if mentioned)
+
+CV Text:
+---
+${cvText}
+---`;
+
+    const res=await callAI(prompt);
+    const cleaned=res.replace(/```json|```/gi,"").trim();
+    const start=cleaned.indexOf('{');
+    if(start===-1)throw new Error("Could not parse CV response.");
+    let depth=0,end=-1;
+    for(let i=start;i<cleaned.length;i++){
+      if(cleaned[i]==='{')depth++;
+      else if(cleaned[i]==='}'){depth--;if(depth===0){end=i;break;}}
+    }
+    if(end===-1)throw new Error("Malformed response from AI.");
+    const data=JSON.parse(cleaned.substring(start,end+1));
+
+    /* Fill profile fields */
+    if(data.name)D.spName.value=data.name;
+    if(data.degree){const v=["BA","BSc","BCom","BCA","BBA"].find(d=>data.degree.toUpperCase().includes(d));if(v)D.spDeg.value=v;}
+    if(data.cgpa)D.spCgpa.value=data.cgpa;
+    if(data.skills)D.spSkills.value=data.skills;
+    if(data.experience)D.spExp.value=data.experience;
+    if(data.objective)D.spObj.value=data.objective;
+    if(data.location)D.spLoc.value=data.location;
+
+    D.cvStatus.textContent="✅ Profile filled from CV — review and save.";D.cvStatus.style.color="var(--brand-d)";
+    /* Auto open profile body */
+    if(!D.profileBody.classList.contains("open")){D.profileBody.classList.add("open");D.ptChev.classList.add("open");}
+  }catch(err){
+    D.cvStatus.textContent=`❌ ${err.message}`;D.cvStatus.style.color="#b13030";
+  }finally{
+    D.extractCvBtn.disabled=false;D.extractCvBtn.textContent="✨ Extract from CV";
+    D.cvFile.value="";
+  }
 }
+
+/* ═══════════════════════════════ STUDENT PROFILE ══════════════════════ */
+function toggleProfile(){const open=D.profileBody.classList.toggle("open");D.ptChev.classList.toggle("open",open);}
 function saveProfile(){
-  const p = getProfile();
-  if(!p.name || !p.degree){ D.profileMsg.textContent="⚠️ Name and Degree are required."; D.profileMsg.style.color="#b13030"; return; }
-  localStorage.setItem(SK.profile, JSON.stringify(p));
-  D.profileBadge.textContent=`${p.degree} · ${p.name}`; D.profileBadge.className="pb-badge set";
-  D.profileMsg.textContent="✅ Profile saved!"; D.profileMsg.style.color="var(--brand-d)";
-  setTimeout(()=>D.profileMsg.textContent="", 2500);
+  const p=getProfile();
+  if(!p.name||!p.degree){D.profileMsg.textContent="⚠️ Name and Degree are required.";D.profileMsg.style.color="#b13030";return;}
+  localStorage.setItem(SK.profile,JSON.stringify(p));
+  D.profileBadge.textContent=`${p.degree} · ${p.name}`;D.profileBadge.className="pb-badge set";
+  D.profileMsg.textContent="✅ Profile saved!";D.profileMsg.style.color="var(--brand-d)";
+  setTimeout(()=>D.profileMsg.textContent="",2500);
 }
-function getProfile(){ return { name:D.spName.value.trim(), degree:D.spDeg.value, year:D.spYear.value, cgpa:D.spCgpa.value.trim(), skills:D.spSkills.value.trim(), location:D.spLoc.value.trim(), experience:D.spExp.value.trim(), objective:D.spObj.value.trim() }; }
+function getProfile(){return{name:D.spName.value.trim(),degree:D.spDeg.value,year:D.spYear.value,cgpa:D.spCgpa.value.trim(),skills:D.spSkills.value.trim(),location:D.spLoc.value.trim(),experience:D.spExp.value.trim(),objective:D.spObj.value.trim()};}
 function loadProfileUI(){
   try{
-    const p = JSON.parse(localStorage.getItem(SK.profile)||"{}");
-    if(!p.name) return;
-    D.spName.value=p.name||""; D.spDeg.value=p.degree||""; D.spYear.value=p.year||"1st year";
-    D.spCgpa.value=p.cgpa||""; D.spSkills.value=p.skills||""; D.spLoc.value=p.location||"";
-    D.spExp.value=p.experience||""; D.spObj.value=p.objective||"";
-    D.profileBadge.textContent=`${p.degree||""} · ${p.name}`; D.profileBadge.className="pb-badge set";
-  } catch{}
+    const p=JSON.parse(localStorage.getItem(SK.profile)||"{}");
+    if(!p.name)return;
+    D.spName.value=p.name||"";D.spDeg.value=p.degree||"";D.spYear.value=p.year||"1st year";
+    D.spCgpa.value=p.cgpa||"";D.spSkills.value=p.skills||"";D.spLoc.value=p.location||"";
+    D.spExp.value=p.experience||"";D.spObj.value=p.objective||"";
+    D.profileBadge.textContent=`${p.degree||""} · ${p.name}`;D.profileBadge.className="pb-badge set";
+  }catch{}
 }
 function resetProfileUI(){
   [D.spName,D.spCgpa,D.spSkills,D.spLoc,D.spExp,D.spObj].forEach(f=>f.value="");
-  D.spDeg.value=""; D.spYear.value="1st year";
-  D.profileBadge.textContent="Not set"; D.profileBadge.className="pb-badge";
+  D.spDeg.value="";D.spYear.value="1st year";
+  D.profileBadge.textContent="Not set";D.profileBadge.className="pb-badge";
 }
-function savedProfile(){ try{ return JSON.parse(localStorage.getItem(SK.profile)||"{}"); } catch{ return {}; } }
+function savedProfile(){try{return JSON.parse(localStorage.getItem(SK.profile)||"{}");}catch{return {};}}
 
-/* ═══════════════════════════════════════════════════════════
-   JOB SCORING
-═══════════════════════════════════════════════════════════ */
-function scoreJob(job, profile){
-  const jdText = ((job.role||"") + " " + (job.jd||"")).toLowerCase();
-  let score = 0;
-  const matched = [], gaps = [];
-  const domains = DEG_DOMAIN[profile.degree] || [];
-  const domHits = domains.filter(d => jdText.includes(d));
-  score += Math.min(40, domHits.length * 7);
+/* ═══════════════════════════════ TABS ════════════════════════════════ */
+function switchTab(tab){
+  S.activeTab=tab;
+  q("#tab-jobs").classList.toggle("active",tab==="jobs");
+  q("#tab-intern").classList.toggle("active",tab==="intern");
+  D.liveGrid.innerHTML="";
+  setSt(D.searchStatus,"Use the search form to find "+( tab==="jobs"?"job":"internship")+" opportunities.","n");
+}
 
-  const stuSkills = (profile.skills || "").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+/* ═══════════════════════════════ JOB SCORING ══════════════════════════ */
+function scoreJob(job,profile){
+  const jdText=((job.role||"")+" "+(job.jd||"")).toLowerCase();
+  let score=0;const matched=[],gaps=[];
+  const domains=DEG_DOMAIN[profile.degree]||[];
+  score+=Math.min(40,domains.filter(d=>jdText.includes(d)).length*7);
+  const stuSkills=(profile.skills||"").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
   if(stuSkills.length){
-    stuSkills.forEach(sk => { if(jdText.includes(sk)) matched.push(sk); });
-    score += Math.min(40, Math.round((matched.length / Math.max(stuSkills.length,1)) * 40));
+    stuSkills.forEach(sk=>{if(jdText.includes(sk))matched.push(sk);});
+    score+=Math.min(40,Math.round((matched.length/Math.max(stuSkills.length,1))*40));
   }
-
-  const cgpa = parseFloat(profile.cgpa);
-  if(cgpa >= 7.5) score += 10; else if(cgpa >= 6.0) score += 6; else if(cgpa >= 5.0) score += 3;
-
-  if((profile.experience||"").length > 60) score += 10;
-  else if((profile.experience||"").length > 20) score += 5;
-
-  score = Math.min(100, Math.round(score));
-
-  SKILL_WORDS.forEach(sw => { if(jdText.includes(sw) && !stuSkills.includes(sw)) gaps.push(sw); });
-
-  const label = score >= 72 ? "strong" : score >= 50 ? "good" : "partial";
-  return { score, matched: matched.slice(0,5), gaps: gaps.slice(0,4), label };
+  const cgpa=parseFloat(profile.cgpa);
+  if(cgpa>=7.5)score+=10;else if(cgpa>=6.0)score+=6;else if(cgpa>=5.0)score+=3;
+  if((profile.experience||"").length>60)score+=10;
+  else if((profile.experience||"").length>20)score+=5;
+  score=Math.min(100,Math.round(score));
+  SKILL_WORDS.forEach(sw=>{if(jdText.includes(sw)&&!stuSkills.includes(sw))gaps.push(sw);});
+  const label=score>=72?"strong":score>=50?"good":"partial";
+  return{score,matched:matched.slice(0,5),gaps:gaps.slice(0,4),label};
 }
 
-/* ═══════════════════════════════════════════════════════════
-   SEARCH (BUG FIX 5: Clear grid explicitly)
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ SEARCH ═══════════════════════════════ */
 function doSearch(e){
   e.preventDefault();
-  D.liveGrid.innerHTML=""; // BUG FIX: Clear immediately
-  
-  const deg = D.degSel.value, kw = D.kw.value.trim().toLowerCase(), remote = D.remoteChk.checked;
-  let pool = deg ? DEMO_JOBS.filter(j=>j.deg===deg) : DEMO_JOBS;
-  if(kw) pool = pool.filter(j => j.role.toLowerCase().includes(kw) || j.jd.toLowerCase().includes(kw) || j.company.toLowerCase().includes(kw));
-  if(remote) pool = pool.filter(j => j.location.toLowerCase().includes("remote"));
-  
-  if(!pool.length){ setSt(D.searchStatus,"No results. Try broader filters.","warn"); return; }
-  
-  const profile = savedProfile(), hasProfile = !!profile.name;
-  pool.forEach(job => {
-    const sc = hasProfile ? scoreJob(job, profile) : null;
-    const card = document.createElement("article"); card.className="jcard";
+  D.liveGrid.innerHTML="";
+  const deg=D.degSel.value,kw=D.kw.value.trim().toLowerCase(),remote=D.remoteChk.checked;
+  const pool=S.activeTab==="jobs"?DEMO_JOBS:DEMO_INTERNSHIPS;
+  let results=deg?pool.filter(j=>j.deg===deg):pool;
+  if(kw)results=results.filter(j=>j.role.toLowerCase().includes(kw)||j.jd.toLowerCase().includes(kw)||j.company.toLowerCase().includes(kw));
+  if(remote)results=results.filter(j=>j.location.toLowerCase().includes("remote"));
+  if(!results.length){setSt(D.searchStatus,"No results. Try broader filters.","warn");return;}
+
+  const profile=savedProfile(),hasProfile=!!profile.name;
+  /* BUG FIX: sort by match % descending if profile exists, else by posted order */
+  if(hasProfile){
+    results=results.map(j=>({...j,_sc:scoreJob(j,profile)})).sort((a,b)=>b._sc.score-a._sc.score);
+  }
+
+  results.forEach(job=>{
+    const sc=job._sc||(hasProfile?scoreJob(job,profile):null);
+    const isIntern=job.type==="intern";
+    const card=document.createElement("article");card.className=`jcard${isIntern?" internship":""}`;
     card.innerHTML=`
       <div style="display:flex;align-items:start;justify-content:space-between;gap:8px;">
-        <div><h3>${esc(job.role)}</h3><p class="sub">${esc(job.company)}</p></div>
-        ${sc ? `<span class="mbadge ${sc.label}">${sc.score}% ${sc.label==="strong"?"✓ Strong":sc.label==="good"?"Good":"Partial"}</span>` : ""}
+        <div>
+          <h3>${esc(job.role)}</h3>
+          <p class="sub">${esc(job.company)} ${isIntern?"<span style='font-size:.72rem;background:rgba(124,58,237,.1);color:#7c3aed;padding:2px 7px;border-radius:999px;font-weight:800;'>Internship</span>":""}</p>
+        </div>
+        ${sc?`<span class="mbadge ${sc.label}">${sc.score}% ${sc.label==="strong"?"✓ Strong":sc.label==="good"?"Good":"Partial"}</span>`:""}
       </div>
       <div class="meta-row">
         <span class="tag">📍 ${esc(job.location)}</span>
         <span class="tag">💰 ${esc(job.ctc)}</span>
         <span class="tag">🕒 ${esc(job.posted)}</span>
       </div>
-      ${sc && sc.matched.length ? `<p class="match-detail">✅ <strong>Matched skills:</strong> ${sc.matched.join(", ")}</p>` : ""}
-      ${sc && sc.gaps.length ? `<p class="match-detail">📌 <strong>Skill gaps:</strong> ${sc.gaps.join(", ")}</p>` : ""}
+      ${sc&&sc.matched.length?`<p class="match-detail">✅ <strong>Matched:</strong> ${sc.matched.join(", ")}</p>`:""}
+      ${sc&&sc.gaps.length?`<p class="match-detail">📌 <strong>Gaps:</strong> ${sc.gaps.join(", ")}</p>`:""}
       <p class="muted" style="font-size:.84rem;line-height:1.6">${esc(trunc(job.jd,160))}</p>
       <div class="jacts"><button type="button" class="btn-p ab">Apply &amp; Prepare</button></div>`;
-    card.querySelector(".ab").addEventListener("click", ()=>selectJob(job));
+    card.querySelector(".ab").addEventListener("click",()=>selectJob(job));
     D.liveGrid.appendChild(card);
   });
-  const noProfile = !hasProfile ? " (Save your profile above to see match scores)" : "";
-  setSt(D.searchStatus, `${pool.length} result(s)${deg?" for "+deg:""}${kw?` matching "${kw}"`:""}${noProfile}.`, "ok");
+
+  const label=S.activeTab==="jobs"?"job(s)":"internship(s)";
+  const noProfile=!hasProfile?" (Save profile to see match scores)":"";
+  const sortNote=hasProfile?" · Sorted by match %":"";
+  setSt(D.searchStatus,`${results.length} ${label}${deg?" for "+deg:""}${kw?` matching "${kw}"`:""}${noProfile}${sortNote}.`,"ok");
 }
 
 function selectJob(job){
-  S.selJob = job;
-  sessionStorage.setItem(SK.job, JSON.stringify(job));
+  S.selJob=job;sessionStorage.setItem(SK.job,JSON.stringify(job));
   renderSummary(job);
-  D.regenCover.disabled = D.genResume.disabled = false; D.genGuide.disabled = true;
+  D.regenCover.disabled=D.genResume.disabled=false;D.genGuide.disabled=true;
   genCover();
-  q("#job-summary") && q("#job-summary").scrollIntoView({behavior:"smooth",block:"start"});
+  q("#job-summary")&&q("#job-summary").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderSummary(job){
-  if(!job){ D.jobSummary.className="sel-job empty-st"; D.jobSummary.innerHTML="Select a job and click <strong>Apply &amp; Prepare</strong> to generate ATS-ready documents."; return; }
-  const profile = savedProfile(), sc = profile.name ? scoreJob(job, profile) : null;
+  if(!job){D.jobSummary.className="sel-job empty-st";D.jobSummary.innerHTML="Select a job and click <strong>Apply &amp; Prepare</strong> to generate ATS-ready documents.";return;}
+  const profile=savedProfile(),sc=profile.name?scoreJob(job,profile):null;
   D.jobSummary.className="sel-job";
   D.jobSummary.innerHTML=`<strong>${esc(job.role)}</strong> at ${esc(job.company)} · ${esc(job.location)} · ${esc(job.ctc)}
-    ${sc ? `<br><span class="mbadge ${sc.label}" style="margin-top:6px">${sc.score}% match — ${sc.label}</span>` : ""}
+    ${sc?`<br><span class="mbadge ${sc.label}" style="margin-top:6px">${sc.score}% match — ${sc.label}</span>`:""}
     <br><br><strong>JD preview:</strong><br>${esc(trunc(job.jd,300))}`;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   DOCUMENT GENERATION (Cover Letter, Resume, Guide)
-═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════ DOCUMENT GENERATION ══════════════════ */
 async function genCover(){
-  const job = S.selJob; if(!job) return;
-  const key = cfg().apiKey;
-  const profile = savedProfile();
-  D.regenCover.disabled=true; D.regenCover.innerHTML=`<span class="sp dk"></span>Generating…`;
+  const job=S.selJob;if(!job)return;
+  const key=cfg().apiKey,profile=savedProfile();
+  D.regenCover.disabled=true;D.regenCover.innerHTML=`<span class="sp dk"></span>Generating…`;
   setOut(D.coverOut,"Generating ATS cover letter…",true);
-  D.copyCover.disabled=D.dlCover.disabled=true;
-
-  const jdKw = SKILL_WORDS.filter(sw => (job.jd||"").toLowerCase().includes(sw));
-  const atsLine = jdKw.slice(0,8).join(", ") || "communication, coordination, analysis";
-
-  const prompt = `Write an ATS-optimised cover letter. TARGET ROLE: ${job.role} at ${job.company} (${job.location}). JOB DESCRIPTION: ${job.jd}. STUDENT: Name: ${profile.name||"The Applicant"}, Degree: ${profile.degree||"Graduate"}, ${profile.year||""}, Skills: ${profile.skills||"Not specified"}. INSTRUCTIONS: Write exactly 3 short paragraphs. Include these keywords naturally: ${atsLine}. Start directly with "Dear Hiring Manager,". No markdown fences.`;
-
+  D.copyCover.disabled=D.dlCover.disabled=D.dlCoverTxt.disabled=true;
+  const jdKw=SKILL_WORDS.filter(sw=>(job.jd||"").toLowerCase().includes(sw));
+  const atsLine=jdKw.slice(0,8).join(", ")||"communication, coordination, analysis";
+  const prompt=`Write an ATS-optimised cover letter. TARGET ROLE: ${job.role} at ${job.company} (${job.location}). JOB DESCRIPTION: ${job.jd}. STUDENT: Name: ${profile.name||"The Applicant"}, Degree: ${profile.degree||"Graduate"} ${profile.year||""}, CGPA: ${profile.cgpa||""}, Skills: ${profile.skills||"Not specified"}, Experience: ${profile.experience||"Academic projects"}. CRITICAL ATS KEYWORDS — include all naturally: ${atsLine}. Write exactly 3 paragraphs (250-300 words). Start with "Dear Hiring Manager,". Plain text only — no markdown.`;
   let letter="";
-  try{
-    letter = key ? await callAI(prompt) : tmplCover(job,profile,atsLine);
-    if(!key) setSt(D.searchStatus,"No API key — template used. Add your key in Settings for custom letters.","warn");
-  } catch(err){
-    setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");
-    letter = tmplCover(job,profile,atsLine);
-  } finally{
-    D.regenCover.disabled=false; D.regenCover.textContent="↺ Regenerate cover letter";
-  }
-  sessionStorage.setItem(SK.cover,letter);
-  setOut(D.coverOut,letter,false);
-  D.copyCover.disabled=D.dlCover.disabled=false; D.genGuide.disabled=false;
+  try{letter=key?await callAI(prompt):tmplCover(job,profile,atsLine);if(!key)setSt(D.searchStatus,"No API key — template used.","warn");}
+  catch(err){setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");letter=tmplCover(job,profile,atsLine);}
+  finally{D.regenCover.disabled=false;D.regenCover.textContent="↺ Regenerate cover letter";}
+  sessionStorage.setItem(SK.cover,letter);setOut(D.coverOut,letter,false);
+  enableDocBtns("cover");D.genGuide.disabled=false;
 }
 
 async function genResume(){
-  const job = S.selJob; if(!job) return;
-  const key = cfg().apiKey;
-  const profile = savedProfile();
-  D.genResume.disabled=true; D.genResume.innerHTML=`<span class="sp dk"></span>Generating…`;
+  const job=S.selJob;if(!job)return;
+  const key=cfg().apiKey,profile=savedProfile();
+  D.genResume.disabled=true;D.genResume.innerHTML=`<span class="sp dk"></span>Generating…`;
   setOut(D.resumeOut,"Generating tailored resume…",true);
-  D.copyResume.disabled=D.dlResume.disabled=true;
-
-  const jdKw = SKILL_WORDS.filter(sw => (job.jd||"").toLowerCase().includes(sw));
-  const atsKw = jdKw.slice(0,10).join(", ") || "communication, coordination, analysis";
-
-  const prompt = `Write an ATS-optimised resume for an Indian fresher. TARGET ROLE: ${job.role} at ${job.company}. JD: ${job.jd}. STUDENT: Name: ${profile.name||"YOUR NAME"}, Degree: ${profile.degree||"Graduate"}, CGPA: ${profile.cgpa||""}, Skills: ${profile.skills||""}, Projects: ${profile.experience||""}. Format clearly with HEADINGS in CAPS. Include these ATS keywords naturally: ${atsKw}. No markdown formatting like ** or #. Return plain text only.`;
-
+  D.copyResume.disabled=D.dlResume.disabled=D.dlResumeTxt.disabled=true;
+  const jdKw=SKILL_WORDS.filter(sw=>(job.jd||"").toLowerCase().includes(sw));
+  const atsKw=jdKw.slice(0,10).join(", ")||"communication, coordination, analysis";
+  const prompt=`Write a complete ATS-optimised resume for an Indian fresher. TARGET ROLE: ${job.role} at ${job.company}. JD: ${job.jd}. STUDENT: Name: ${profile.name||"YOUR NAME"}, Degree: ${profile.degree||"Graduate"}, CGPA: ${profile.cgpa||""}, Skills: ${profile.skills||""}, Projects/Experience: ${profile.experience||""}. ATS KEYWORDS TO INCLUDE: ${atsKw}. Format with SECTION HEADINGS IN CAPS. Include: Career Objective, Key Skills, Education, Projects & Experience, Certifications. Use bullet points starting with action verbs. No markdown symbols like ** or #. Plain text only.`;
   let resume="";
-  try{
-    resume = key ? await callAI(prompt) : tmplResume(job,profile,atsKw);
-    if(!key) setSt(D.searchStatus,"No API key — template resume used.","warn");
-  } catch(err){
-    setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");
-    resume = tmplResume(job,profile,atsKw);
-  } finally{
-    D.genResume.disabled=false; D.genResume.textContent="Generate resume";
-  }
-  sessionStorage.setItem(SK.resume,resume);
-  setOut(D.resumeOut,resume,false);
-  D.copyResume.disabled=D.dlResume.disabled=false;
+  try{resume=key?await callAI(prompt):tmplResume(job,profile,atsKw);if(!key)setSt(D.searchStatus,"No API key — template used.","warn");}
+  catch(err){setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");resume=tmplResume(job,profile,atsKw);}
+  finally{D.genResume.disabled=false;D.genResume.textContent="Generate resume";}
+  sessionStorage.setItem(SK.resume,resume);setOut(D.resumeOut,resume,false);
+  enableDocBtns("resume");
 }
 
 async function genGuide(){
-  const job = S.selJob; if(!job) return;
-  const key = cfg().apiKey;
-  const profile = savedProfile();
-  D.genGuide.disabled=true; D.genGuide.innerHTML=`<span class="sp"></span>Generating…`;
-  setOut(D.guideOut,"Generating interview guide…",true); D.copyGuide.disabled=true;
-  const prompt = `Create an Interview Prep Guide. Role: ${job.role} at ${job.company}. JD: ${job.jd}. Include: 1) Typical Interview Process for India. 2) 5 Technical Questions. 3) 5 Behavioral Questions. No markdown formatting like **. Return plain text only.`;
-  
+  const job=S.selJob;if(!job)return;
+  const key=cfg().apiKey,profile=savedProfile();
+  D.genGuide.disabled=true;D.genGuide.innerHTML=`<span class="sp"></span>Generating…`;
+  setOut(D.guideOut,"Generating interview guide…",true);D.copyGuide.disabled=D.dlGuide.disabled=D.dlGuideTxt.disabled=true;
+  const prompt=`Create a complete Interview Preparation Guide. Role: ${job.role} at ${job.company}. JD: ${job.jd}. Student: ${profile.degree||"Graduate"}, Skills: ${profile.skills||"general"}. Include: 1) Interview Process (typical rounds for India), 2) 10 Technical/Role Questions with answer hints, 3) 5 Behavioral Questions STAR format, 4) Mock Test (5 questions with answers), 5) Preparation Checklist (5 specific tips). Plain text only, no markdown symbols.`;
   let guide="";
-  try{
-    guide = key ? await callAI(prompt) : tmplGuide(job,profile);
-    if(!key) setSt(D.searchStatus,"No API key — template guide used.","warn");
-  } catch(err){
-    setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");
-    guide = tmplGuide(job,profile);
-  } finally{ D.genGuide.disabled=false; D.genGuide.textContent="Generate interview guide"; }
-  sessionStorage.setItem(SK.guide,guide); setOut(D.guideOut,guide,false); D.copyGuide.disabled=false;
+  try{guide=key?await callAI(prompt):tmplGuide(job,profile);if(!key)setSt(D.searchStatus,"No API key — template used.","warn");}
+  catch(err){setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");guide=tmplGuide(job,profile);}
+  finally{D.genGuide.disabled=false;D.genGuide.textContent="Generate interview guide";}
+  sessionStorage.setItem(SK.guide,guide);setOut(D.guideOut,guide,false);
+  enableDocBtns("guide");
 }
 
-/* ═══════════════════════════════════════════════════════════
-   WORD DOWNLOAD & UTILS (BUG FIX 6: MS Word Valid Headers)
-═══════════════════════════════════════════════════════════ */
-function dlWord(text, filename){
-  if(!text || text.length < 20){ alert("Generate the document first."); return; }
-  const lines = text.split("\n").map(line => {
-    const l = line.trim();
-    if(!l) return "<p style='margin:3pt 0'>&nbsp;</p>";
-    if(l.startsWith("##")) return `<h2 style="font-size:13pt;color:#1f6f50;border-bottom:1pt solid #ccc;margin:10pt 0 4pt;padding-bottom:3pt">${esc(l.replace(/^#+\s*/,""))}</h2>`;
-    if(l.startsWith("#")) return `<h1 style="font-size:15pt;color:#1f6f50;margin:12pt 0 6pt">${esc(l.replace(/^#+\s*/,""))}</h1>`;
+/* ═══════════════════════════════ DOWNLOAD HELPERS ═════════════════════ */
+function dlWord(text,filename){
+  if(!text||text.length<20){alert("Generate the document first.");return;}
+  const lines=text.split("\n").map(line=>{
+    const l=line.trim();
+    if(!l)return "<p style='margin:3pt 0'>&nbsp;</p>";
+    if(l.startsWith("##"))return `<h2 style="font-size:13pt;color:#1f6f50;border-bottom:1pt solid #ccc;margin:10pt 0 4pt;">${esc(l.replace(/^#+\s*/,""))}</h2>`;
+    if(l.startsWith("#"))return `<h1 style="font-size:15pt;color:#1f6f50;margin:12pt 0 6pt">${esc(l.replace(/^#+\s*/,""))}</h1>`;
     if(/^[\d]+\./.test(l)||l.startsWith("-")||l.startsWith("•")||l.startsWith("*"))
       return `<p style="margin:3pt 0 3pt 18pt">• ${esc(l.replace(/^[\d]+\.\s*|^[-•*]\s*/,""))}</p>`;
     return `<p style="margin:5pt 0">${esc(l)}</p>`;
   }).join("\n");
-
-  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-<head><meta charset='UTF-8'><title>${filename}</title>
-<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;margin:1in;color:#1f2933;}</style>
-</head><body>${lines}</body></html>`;
-
-  const blob = new Blob(['\ufeff', wordHtml], {type:"application/msword"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href=url; a.download=`${filename}-${new Date().toISOString().slice(0,10)}.doc`;
-  a.click(); URL.revokeObjectURL(url);
+  const wordHtml=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='UTF-8'><title>${filename}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;margin:1in;color:#1f2933;}</style></head><body>${lines}</body></html>`;
+  const blob=new Blob(['\ufeff',wordHtml],{type:"application/msword"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`${filename}-${new Date().toISOString().slice(0,10)}.doc`;a.click();URL.revokeObjectURL(a.href);
 }
 
-function copyText(text, label) {
-  if (!text || text.includes("will appear here")) return;
-  if (!navigator.clipboard) {
-    const el = document.createElement('textarea');
-    el.value = text; document.body.appendChild(el); el.select();
-    document.execCommand('copy'); document.body.removeChild(el);
-    setSt(D.searchStatus, `${label} copied (fallback).`, "ok");
-    return;
+function dlTxt(text,filename){
+  if(!text||text.length<20){alert("Generate the document first.");return;}
+  const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`${filename}-${new Date().toISOString().slice(0,10)}.txt`;a.click();URL.revokeObjectURL(a.href);
+}
+
+function copyText(text,label){
+  if(!text||text.includes("will appear here"))return;
+  if(!navigator.clipboard){
+    const el=document.createElement("textarea");el.value=text;document.body.appendChild(el);el.select();
+    try{document.execCommand("copy");setSt(D.searchStatus,`${label} copied.`,"ok");}catch{setSt(D.searchStatus,"Copy failed. Select text manually.","warn");}
+    document.body.removeChild(el);return;
   }
-  navigator.clipboard.writeText(text).then(() => setSt(D.searchStatus, `${label} copied.`, "ok"));
+  navigator.clipboard.writeText(text).then(()=>setSt(D.searchStatus,`${label} copied.`,"ok")).catch(()=>setSt(D.searchStatus,"Clipboard blocked.","warn"));
 }
 
-/* ═══════════════════════════════════════════════════════════
-   FALLBACK TEMPLATES 
-═══════════════════════════════════════════════════════════ */
-function tmplCover(job, profile, atsKw){
-  const name = profile.name||"The Applicant", deg = profile.degree?`${profile.degree} graduate`:"graduate";
-  const kws = atsKw ? atsKw.split(",").slice(0,3).map(s=>s.trim()).join(", ") : (profile.skills||"communication and coordination").split(",").slice(0,2).join(" and ");
-  return `Dear Hiring Manager,\n\nI am writing to express my sincere interest in the ${job.role} position at ${job.company}. As a motivated ${deg} from Surana College Peenya, I am eager to contribute to your team and grow professionally in this role.\n\nMy academic training has equipped me with hands-on skills in ${kws} — areas that align directly with the requirements in your job description. Through academic projects and practical exposure, I have developed strong analytical capabilities, along with the discipline and adaptability needed to perform effectively in a professional environment.\n\nI am particularly excited about this opportunity at ${job.company} and am confident my profile is a strong match for the ${job.role} role. Thank you for considering my application.\n\nSincerely,\n${name}`;
+/* ═══════════════════════════════ FALLBACK TEMPLATES ═══════════════════ */
+function tmplCover(job,profile,atsKw){
+  const name=profile.name||"The Applicant",deg=profile.degree?`${profile.degree} graduate`:"graduate";
+  const kws=atsKw?atsKw.split(",").slice(0,3).map(s=>s.trim()).join(", "):(profile.skills||"communication").split(",").slice(0,2).join(" and ");
+  return `Dear Hiring Manager,\n\nI am writing to express my sincere interest in the ${job.role} position at ${job.company}. As a motivated ${deg} from Surana College Peenya (Bangalore University, NAAC A), I am eager to contribute to your team and grow professionally in this role.\n\nMy academic training has equipped me with practical skills in ${kws} — areas that align directly with your job requirements. Through academic projects and hands-on coursework, I have developed strong analytical capabilities and the discipline to deliver results in collaborative environments. I am a fast learner who takes ownership of tasks and adapts readily to new challenges.\n\nI am particularly excited about this opportunity at ${job.company} and am confident my profile is a strong match for the ${job.role} role. I would welcome the chance to discuss how I can contribute to your team's goals. Thank you for considering my application.\n\nSincerely,\n${name}\nSurana College Peenya, Bengaluru`;
 }
 
-function tmplResume(job, profile, atsKw){
-  const n = profile.name||"YOUR NAME";
-  const stuSk = (profile.skills||"Communication, MS Office, Teamwork, Research").split(",").map(s=>s.trim());
-  const jdSk = atsKw ? atsKw.split(",").map(s=>s.trim()) : [];
-  const allSk = [...new Set([...stuSk,...jdSk])].slice(0,12);
-  const expLines = profile.experience
-    ? profile.experience.split(".").filter(s=>s.trim().length>10).map(s=>`• ${s.trim().replace(/^[•\-*]\s*/,"")}`).join("\n")
-    : `• Developed academic projects applying ${stuSk.slice(0,2).join(" and ")} skills\n• Collaborated with student teams to deliver structured research reports`;
-  return `${n}\n${profile.degree||"Graduate"} | Surana College Peenya | CGPA: ${profile.cgpa||"X.X"}\nEmail: youremail@gmail.com | Location: Bengaluru, Karnataka\n\nCAREER OBJECTIVE\n${profile.objective||`Results-driven ${profile.degree||"graduate"} seeking a ${job.role} role to apply ${stuSk.slice(0,2).join(" and ")} skills and contribute to ${job.company}'s growth.`}\n\nKEY SKILLS\n${allSk.slice(0,6).join(" | ")}\n${allSk.slice(6,12).join(" | ")}\n\nEDUCATION\n${profile.degree||"Bachelor's Degree"} | Surana College Peenya, Bangalore University\nYear: ${profile.year==="graduate"?"2026 Passout":profile.year||"2026"}\n\nPROJECTS & EXPERIENCE\n${expLines}\n\nCERTIFICATIONS & ACHIEVEMENTS\n• Relevant coursework: ${jdSk.slice(0,4).join(", ")||"core subject areas"}`;
+function tmplResume(job,profile,atsKw){
+  const n=profile.name||"YOUR NAME";
+  const stuSk=(profile.skills||"Communication, MS Office, Teamwork, Research").split(",").map(s=>s.trim());
+  const jdSk=atsKw?atsKw.split(",").map(s=>s.trim()):[];
+  const allSk=[...new Set([...stuSk,...jdSk])].slice(0,12);
+  const expLines=profile.experience
+    ?profile.experience.split(".").filter(s=>s.trim().length>10).map(s=>`• ${s.trim().replace(/^[•\-*]\s*/,"")}`).join("\n")
+    :`• Developed academic projects applying ${stuSk.slice(0,2).join(" and ")} skills to solve real-world problems\n• Collaborated with student teams to deliver structured research reports and presentations`;
+  return `${n}\n${profile.degree||"Graduate"} | Surana College Peenya, Bangalore University (NAAC A) | CGPA: ${profile.cgpa||"X.X"}\nEmail: youremail@gmail.com | Phone: +91 XXXXX XXXXX | Location: Bengaluru, Karnataka\n\nCAREER OBJECTIVE\n${profile.objective||`Results-driven ${profile.degree||"graduate"} seeking a ${job.role} role to apply ${stuSk.slice(0,2).join(" and ")} skills.`}\n\nKEY SKILLS\n${allSk.slice(0,6).join(" | ")}\n${allSk.slice(6,12).join(" | ")}\n\nEDUCATION\n${profile.degree||"Bachelor's Degree"} | Surana College Peenya, Bangalore University\nYear: ${profile.year==="graduate"?"2026 Passout":profile.year||"2026"} | CGPA/Percentage: ${profile.cgpa||"X.X"}\n\nPROJECTS & EXPERIENCE\n${expLines}\n\nCERTIFICATIONS & ACHIEVEMENTS\n• ${profile.degree||"Graduate"} — Surana College Peenya, Bengaluru (NAAC A accredited)\n• Relevant coursework: ${jdSk.slice(0,4).join(", ")||"core subject areas"}`;
 }
 
-function tmplGuide(job, profile){
-  return `Interview Guide — ${job.role} at ${job.company}\n\n## Interview Process\n- Round 1: HR phone screening\n- Round 2: Functional / Technical interview\n- Round 3: Behavioral / Culture-fit discussion\n\n## Technical Questions\n1. Describe your experience relevant to this role.\n2. How would you approach an unfamiliar task in this role?\n3. What tools do you use to organize your work?\n4. How do you handle errors in your work?\n5. What are your priorities in the first 30 days?\n\n## Behavioral Questions (STAR Format)\n1. Tell me about a time you solved a problem with limited guidance.\n2. How do you handle multiple deadlines simultaneously?\n3. How do you respond to critical feedback?\n4. Describe a team project with difficult coordination.\n5. Why this role and this company specifically?`;
+function tmplGuide(job,profile){
+  return `INTERVIEW GUIDE — ${job.role} at ${job.company}\n\nINTERVIEW PROCESS\n- Round 1: HR phone screening — resume walkthrough, eligibility check\n- Round 2: Functional / Technical interview — role knowledge, situational questions\n- Round 3: Behavioral / Culture-fit discussion\n\nTECHNICAL QUESTIONS\n1. Walk me through your understanding of the ${job.role} role.\n2. What tools or software have you used relevant to this position?\n3. Describe a project where you applied your skills practically.\n4. How would you handle a task you have never done before?\n5. What do you know about ${job.company}?\n\nBEHAVIORAL QUESTIONS (STAR FORMAT)\n1. Tell me about a time you solved a problem with limited guidance. (Tests: initiative)\n2. How do you handle multiple deadlines simultaneously? (Tests: prioritisation)\n3. How do you respond to critical feedback? (Tests: growth mindset)\n4. Describe a team project with difficult coordination. (Tests: collaboration)\n5. Why this role and this company specifically? (Tests: motivation)\n\nMOCK TEST\n1. What is the primary responsibility of a ${job.role}?\n2. Name one tool you would use to organise your daily work.\n3. How would you handle an error that affected your team's output?\n4. What are your top 3 priorities in the first 30 days?\n5. Write a two-sentence professional email declining a meeting due to a scheduling conflict.\n\nPREPARATION CHECKLIST\n- Re-read the JD the morning of your interview and identify 3 matching points\n- Prepare 2-3 STAR examples from academics, projects, or internships\n- Research ${job.company} — products, values, recent news\n- Have one thoughtful question ready for the interviewer\n- Review every item on your resume — be ready to explain each confidently`;
 }
 
-/* Utils */
+/* ═══════════════════════════════ UTILS ════════════════════════════════ */
 function normJob(raw){
-  if(!raw||typeof raw!=="object") return null;
-  const title = pv(raw.title,raw.Title,raw.role);
-  const desc = pv(raw.job_description,raw.jobDescription,raw.description,raw.jd);
-  if(!title&&!desc) return null;
-  return{ id:String(pv(raw.id)||`scp-${Date.now()}-${Math.random().toString(36).slice(2,7)}`),
-    title:title||"Untitled role", job_description:desc||"", criteria:pv(raw.criteria,raw.eligibility)||"",
-    location:pv(raw.location)||"", package_ctc:pv(raw.package_ctc,raw.ctc,raw.CTC,raw.Package)||"",
+  if(!raw||typeof raw!=="object")return null;
+  const title=pv(raw.title,raw.Title,raw.role);
+  const desc=pv(raw.job_description,raw.jobDescription,raw.description,raw.jd);
+  if(!title&&!desc)return null;
+  return{id:String(pv(raw.id)||`scp-${Date.now()}-${Math.random().toString(36).slice(2,7)}`),
+    title:title||"Untitled role",job_description:desc||"",criteria:pv(raw.criteria,raw.eligibility)||"",
+    location:pv(raw.location)||"",package_ctc:pv(raw.package_ctc,raw.ctc,raw.CTC,raw.Package)||"",
     required_skills:normSk(pv(raw.required_skills,raw.skills,raw.Skills,[])),
     application_link:pv(raw.application_link,raw.link)||"#",
     contact_number:pv(raw.contact_number,raw.contact)||"",
-    end_date:normDate(pv(raw.end_date,raw.endDate))||"" };
+    end_date:normDate(pv(raw.end_date,raw.endDate))||""};
 }
-function pv(...vals){ for(const v of vals){ if(v===undefined||v===null) continue; if(Array.isArray(v)) return v; const s=String(v).trim(); if(s) return s; } return ""; }
-// Robust date normalizer 
-function normDate(val) {
-  if (!val) return "";
-  let s = String(val).trim();
-  if (/^\d{4}-\d{2}$/.test(s)) {
-    const [y, m] = s.split("-");
-    return new Date(y, m, 0).toISOString().split('T')[0];
-  }
-  const d = new Date(s);
-  return isNaN(d.getTime()) ? "" : d.toISOString().split('T')[0];
+function pv(...vals){for(const v of vals){if(v===undefined||v===null)continue;if(Array.isArray(v))return v;const s=String(v).trim();if(s)return s;}return "";}
+function normDate(val){
+  if(!val)return "";
+  const s=String(val).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  /* BUG FIX: handle partial "YYYY-MM" dates from AI */
+  if(/^\d{4}-\d{2}$/.test(s)){const[y,m]=s.split("-");return new Date(+y,+m,0).toISOString().split("T")[0];}
+  const d=new Date(s);return isNaN(d.getTime())?"":d.toISOString().split("T")[0];
 }
-function normSk(sk){ if(Array.isArray(sk)) return sk.map(s=>String(s).trim()).filter(Boolean); if(typeof sk==="string") return sk.split(",").map(s=>s.trim()).filter(Boolean); return []; }
-function sortJobs(jobs){ return [...jobs].sort((a,b)=>{ const ae=isExp(a.end_date),be=isExp(b.end_date); if(ae!==be) return ae-be; const at=a.end_date?new Date(a.end_date+"T23:59:59").getTime():(ae?0:Infinity); const bt=b.end_date?new Date(b.end_date+"T23:59:59").getTime():(be?0:Infinity); return ae?bt-at:at-bt; }); }
-function isExp(d){ if(!d) return false; const e=new Date(d+"T23:59:59"); return !isNaN(e.getTime())&&Date.now()>e.getTime(); }
-function daysLeft(d){ if(!d) return null; return Math.ceil((new Date(d+"T23:59:59").getTime()-Date.now())/86400000); }
-function fmtDate(val){ if(!val) return "Not provided"; const d=new Date(val+"T00:00:00"); return isNaN(d.getTime())?val:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); }
-function mi(label,val){ return `<div class="imi"><strong>${esc(label)}</strong><span>${esc(val||"—")}</span></div>`; }
-function dc(label,val){ return `<div class="dcard"><strong>${esc(label)}</strong>${esc(val||"—")}</div>`; }
-function mkEmpty(msg){ const tmpl = document.getElementById("etmpl"); if(!tmpl) return document.createElement("div"); const f=tmpl.content.cloneNode(true); f.querySelector("p").textContent=msg; return f; }
-function setOut(el,text,empty=false){ el.textContent=text; el.classList.toggle("empty-out",empty); }
-function setSt(el,msg,tone="n"){ el.className=`sb ${tone}`; el.textContent=msg; }
-function trunc(text,max){ if(!text||text.length<=max) return text||""; return text.slice(0,max).trim()+"…"; }
-function esc(v){ return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;"); }
-function escA(v){ return esc(v).replaceAll("`","&#96;"); }
+function normSk(sk){if(Array.isArray(sk))return sk.map(s=>String(s).trim()).filter(Boolean);if(typeof sk==="string")return sk.split(",").map(s=>s.trim()).filter(Boolean);return [];}
+function sortJobs(jobs){return[...jobs].sort((a,b)=>{const ae=isExp(a.end_date),be=isExp(b.end_date);if(ae!==be)return ae-be;const at=a.end_date?new Date(a.end_date+"T23:59:59").getTime():(ae?0:Infinity);const bt=b.end_date?new Date(b.end_date+"T23:59:59").getTime():(be?0:Infinity);return ae?bt-at:at-bt;});}
+function isExp(d){if(!d)return false;const e=new Date(d+"T23:59:59");return !isNaN(e.getTime())&&Date.now()>e.getTime();}
+function daysLeft(d){if(!d)return null;return Math.ceil((new Date(d+"T23:59:59").getTime()-Date.now())/86400000);}
+function fmtDate(val){if(!val)return "Not provided";const d=new Date(val+"T00:00:00");return isNaN(d.getTime())?val:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});}
+function mi(label,val){return `<div class="imi"><strong>${esc(label)}</strong><span>${esc(val||"—")}</span></div>`;}
+function dc(label,val){return `<div class="dcard"><strong>${esc(label)}</strong>${esc(val||"—")}</div>`;}
+function mkEmpty(msg){const tmpl=document.getElementById("etmpl");if(!tmpl){const d=document.createElement("div");d.textContent=msg;return d;}const f=tmpl.content.cloneNode(true);f.querySelector("p").textContent=msg;return f;}
+function setOut(el,text,empty=false){el.textContent=text;el.classList.toggle("empty-out",empty);}
+function setSt(el,msg,tone="n"){el.className=`sb ${tone}`;el.textContent=msg;}
+function trunc(text,max){if(!text||text.length<=max)return text||"";return text.slice(0,max).trim()+"…";}
+function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
+function escA(v){return esc(v).replaceAll("`","&#96;");}
 </script>
 </body>
 </html>
