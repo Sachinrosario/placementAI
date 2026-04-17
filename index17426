@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surana College Peenya | Placement Dashboard</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');function track(a,p){try{gtag('event',a,p||{});}catch(e){}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2933;--muted:#52606d;--line:rgba(31,41,51,.12);
+  --panel:rgba(255,255,255,.82);--panel-s:rgba(255,255,255,.94);
+  --brand:#1f6f50;--brand-d:#15543d;--accent:#d97745;
+  --gov:#1d4ed8;--gov-l:rgba(37,99,235,.08);
+  --sg:#dff2e6;--sa:#fce7cf;--sr:#f6d6d2;
+  --shadow:0 22px 45px rgba(23,32,38,.12);--rx:28px;--rl:18px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Manrope","Segoe UI",sans-serif;
+  background:radial-gradient(circle at top left,rgba(217,230,208,.9),transparent 38%),
+    radial-gradient(circle at bottom right,rgba(217,119,69,.16),transparent 30%),
+    linear-gradient(135deg,#f5efe4,#e8f1ea 52%,#f4e6d6);}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.32),transparent 70%);}
+.shell{width:min(1280px,calc(100% - 32px));margin:0 auto;padding:28px 0 60px;position:relative;z-index:1;}
+.hero{display:grid;grid-template-columns:1.15fr 0.85fr;gap:22px;align-items:start;}
+.hero-copy,.panel,.cfg-card{backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:var(--shadow);}
+.hero-copy{padding:42px;border-radius:var(--rx);background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,249,240,.9));position:relative;overflow:hidden;}
+.hero-copy::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,69,.22),transparent 62%);}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid rgba(31,111,80,.18);background:rgba(223,242,230,.7);font-size:.78rem;font-weight:800;color:var(--brand-d);margin-bottom:16px;}
+.badge-dot{width:24px;height:24px;background:linear-gradient(135deg,var(--brand),#2b8a63);border-radius:50%;display:grid;place-items:center;font-size:.7rem;color:#fff;}
+.kicker{margin:0 0 12px;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800;color:var(--brand);}
+h1,h2,h3{margin:0;}
+h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(2.4rem,5vw,4.4rem);line-height:.96;letter-spacing:-.05em;max-width:13ch;}
+.hero-text{max-width:58ch;margin:18px 0 0;font-size:1rem;line-height:1.75;color:var(--muted);}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;font-size:.88rem;font-weight:700;border:1px solid rgba(31,111,80,.14);background:rgba(223,242,230,.76);color:var(--brand-d);}
+.cfg-card,.panel{background:var(--panel);border-radius:var(--rx);}
+.cfg-card{padding:26px;}
+.row-hd,.sec-hd,.out-hd{display:flex;justify-content:space-between;align-items:start;gap:16px;}
+.cfg-form{display:grid;gap:14px;margin-top:20px;}
+label{display:grid;gap:8px;font-weight:700;color:var(--ink);}
+label span{font-size:.92rem;}
+input,textarea,select,button{font:inherit;}
+input,textarea,select{width:100%;border:1px solid rgba(31,41,51,.14);border-radius:14px;padding:13px 14px;background:rgba(255,255,255,.88);color:var(--ink);transition:border-color 180ms,box-shadow 180ms;}
+textarea{resize:vertical;min-height:100px;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(31,111,80,.46);box-shadow:0 0 0 4px rgba(31,111,80,.12);}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;}
+button{border:0;cursor:pointer;transition:transform 180ms,box-shadow 180ms,opacity 180ms;}
+button:hover:not(:disabled){transform:translateY(-1px);}
+button:disabled{cursor:not-allowed;opacity:.55;}
+.btn-p,.btn-s,.btn-g,.btn-d,.btn-e,.btn-w,.btn-b,.btn-gov{border-radius:999px;padding:11px 18px;font-weight:800;}
+.btn-p{background:linear-gradient(135deg,var(--brand),#2b8a63);color:#fff;box-shadow:0 16px 24px rgba(31,111,80,.18);}
+.btn-p:hover:not(:disabled){box-shadow:0 20px 32px rgba(31,111,80,.25);}
+.btn-s{background:rgba(31,41,51,.06);color:var(--ink);}
+.btn-g{background:transparent;color:var(--brand);border:1px solid rgba(31,111,80,.18);}
+.btn-d{background:transparent;color:#b13030;border:1px solid rgba(177,48,48,.2);padding:10px 14px;font-size:.84rem;}
+.btn-d:hover:not(:disabled){background:var(--sr);}
+.btn-e{background:rgba(37,99,235,.08);color:#1d4ed8;border:1px solid rgba(37,99,235,.2);padding:10px 14px;font-size:.84rem;}
+.btn-e:hover:not(:disabled){background:rgba(37,99,235,.14);}
+.btn-w{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:.82rem;padding:9px 16px;display:inline-flex;align-items:center;gap:6px;}
+.btn-w:hover:not(:disabled){box-shadow:0 8px 20px rgba(37,99,235,.28);}
+.btn-b{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 12px 24px rgba(124,58,237,.2);}
+.btn-b:hover:not(:disabled){box-shadow:0 16px 28px rgba(124,58,237,.3);transform:translateY(-1px);}
+.btn-gov{background:linear-gradient(135deg,#1d4ed8,#1e40af);color:#fff;border:0;cursor:pointer;}
+.sec-note,.sec-text{margin:16px 0 0;font-size:.94rem;line-height:1.7;color:var(--muted);}
+.tiny{margin:2px 0 0;font-size:.82rem;line-height:1.6;color:var(--muted);}
+.sb{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid transparent;font-weight:700;font-size:.9rem;}
+.sb.n{background:rgba(255,255,255,.7);border-color:rgba(31,41,51,.08);}
+.sb.ok{background:var(--sg);border-color:rgba(31,111,80,.14);color:var(--brand-d);}
+.sb.warn{background:var(--sa);border-color:rgba(217,119,69,.22);color:#7a4e13;}
+.sb.err{background:var(--sr);border-color:rgba(175,47,25,.18);color:#7c2418;}
+.dash{display:grid;grid-template-columns:1.08fr 0.92fr;gap:22px;margin-top:22px;}
+.panel{padding:28px;animation:riseIn 520ms ease both;}
+.wide{grid-column:1/-1;}
+.admin-gate{margin-top:18px;padding:22px;border-radius:var(--rl);border:1px solid rgba(31,41,51,.08);background:rgba(255,255,255,.62);}
+.locked-view{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;}
+.lock-icon{font-size:2.2rem;}
+.lock-msg{font-size:.92rem;color:var(--muted);text-align:center;line-height:1.6;margin:0;}
+.pw-row{display:flex;gap:10px;width:100%;max-width:360px;}
+.pw-row input{flex:1;}
+.unlocked-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.unlocked-hd h3{font-size:1rem;display:flex;align-items:center;gap:8px;margin:0;}
+.admin-badge{display:inline-flex;align-items:center;gap:5px;background:var(--sa);color:#7a4e13;font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid rgba(217,119,69,.25);}
+.extract-form{display:grid;gap:14px;}
+.or-div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;}
+.or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--line);}
+.ext-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent),#c4622e);color:#fff;border:none;border-radius:14px;padding:14px 24px;font-weight:800;font-size:.95rem;box-shadow:0 12px 24px rgba(217,119,69,.22);cursor:pointer;transition:transform 180ms,box-shadow 180ms,opacity 180ms;width:100%;}
+.ext-btn:hover:not(:disabled){transform:translateY(-2px);}
+.ext-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;}
+.preview-sf{margin-top:18px;padding:22px;border-radius:var(--rl);border:2px solid rgba(31,111,80,.22);background:rgba(223,242,230,.3);display:none;}
+.preview-sf.on{display:block;animation:riseIn .3s ease;}
+.preview-sf h4{font-size:.88rem;font-weight:800;color:var(--brand-d);text-transform:uppercase;letter-spacing:.1em;margin:0 0 14px;}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.pgrid label,.pgrid2 label{font-size:.84rem;}
+.pgrid label span,.pgrid2 label span{font-size:.78rem;}
+.pfull{grid-column:1/-1;}
+.import-strip{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+.exam-box{margin-top:20px;padding:18px;border-radius:var(--rl);border:1px solid rgba(31,41,51,.1);background:rgba(255,255,255,.6);}
+.exam-box h4{font-size:.92rem;margin:0 0 12px;color:var(--brand-d);}
+.exam-form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px;}
+.exam-admin-row{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:10px;background:rgba(255,255,255,.8);border:1px solid var(--line);flex-wrap:wrap;margin-bottom:6px;}
+.bulletin-box{margin-top:20px;padding:18px;border-radius:var(--rl);border:2px solid rgba(124,58,237,.2);background:rgba(124,58,237,.04);}
+.bulletin-box h4{font-size:.92rem;margin:0 0 12px;color:#5b21b6;}
+.date-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;}
+.exam-strip{margin-top:14px;padding:14px 18px;border-radius:var(--rl);background:linear-gradient(135deg,rgba(29,78,216,.06),rgba(29,78,216,.02));border:1px solid rgba(29,78,216,.14);}
+.exam-strip-title{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--gov);margin:0 0 10px;}
+.exam-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;}
+.exam-card-item{flex-shrink:0;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid rgba(29,78,216,.14);min-width:150px;}
+.exam-card-name{font-weight:800;font-size:.84rem;color:var(--ink);}
+.exam-card-dept{font-size:.74rem;color:var(--gov);font-weight:700;margin:2px 0;}
+.exam-card-date{font-size:.76rem;color:var(--muted);}
+.board-filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.fchip{padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid rgba(31,41,51,.12);background:rgba(255,255,255,.7);color:var(--muted);cursor:pointer;transition:all 180ms;}
+.fchip.active,.fchip:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+.fchip.gov.active,.fchip.gov:hover{background:var(--gov);border-color:var(--gov);}
+.board-list{margin-top:14px;display:grid;gap:12px;}
+.irow{display:grid;grid-template-columns:130px minmax(200px,1.6fr) minmax(180px,1fr) auto;gap:14px;align-items:start;padding:18px;border-radius:var(--rl);border:1px solid rgba(31,41,51,.1);background:var(--panel-s);transition:box-shadow 200ms;}
+.irow:hover{box-shadow:0 8px 24px rgba(31,41,51,.08);}
+.irow.exp{background:rgba(244,238,236,.92);filter:grayscale(.72);}
+.irow.gov-row{border-left:4px solid var(--gov);}
+.istatus{display:grid;gap:8px;}
+.rdate{font-size:.82rem;color:var(--muted);font-weight:700;}
+.rdate.urg{color:#c06010;}
+.imain h3{font-size:1.04rem;line-height:1.35;}
+.sub,.muted{color:var(--muted);}
+.sub{font-size:.92rem;line-height:1.6;margin:6px 0 0;}
+.iskills,.imeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.imi{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.74);border:1px solid rgba(31,41,51,.08);min-width:90px;}
+.imi strong{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);}
+.imi span{font-size:.88rem;}
+.iacts{display:grid;gap:8px;min-width:130px;}
+.pill-live,.pill-exp,.pill-gov,.pill-train,.pill-fair,.pill-pg,.pill-intern2{display:inline-flex;align-items:center;width:fit-content;padding:6px 12px;border-radius:999px;font-size:.76rem;font-weight:800;}
+.pill-live{background:var(--sg);color:var(--brand-d);}
+.pill-exp{background:rgba(160,168,174,.16);color:#5d6770;}
+.pill-gov{background:var(--gov-l);color:var(--gov);}
+.pill-train{background:rgba(245,158,11,.1);color:#92400e;}
+.pill-fair{background:rgba(236,72,153,.1);color:#9d174d;}
+.pill-pg{background:rgba(124,58,237,.1);color:#5b21b6;}
+.pill-intern2{background:rgba(20,184,166,.1);color:#0f766e;}
+.jlink{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;}
+.tag{font-size:.76rem;padding:6px 10px;border-radius:999px;border:1px solid rgba(217,119,69,.12);background:rgba(255,247,239,.9);color:#8d4f27;display:inline-flex;align-items:center;}
+.tag.sk{background:rgba(231,245,237,.9);color:var(--brand-d);border-color:rgba(31,111,80,.12);}
+.tab-bar{display:flex;gap:6px;margin-bottom:18px;background:rgba(31,41,51,.06);padding:6px;border-radius:16px;flex-wrap:wrap;}
+.tab-btn{flex:1;min-width:70px;padding:10px 8px;border:none;border-radius:12px;font-weight:700;font-size:.82rem;cursor:pointer;background:transparent;color:var(--muted);transition:all 180ms;}
+.tab-btn.active{background:#fff;color:var(--brand-d);box-shadow:0 2px 8px rgba(31,41,51,.1);}
+.tab-btn.gov-tab.active{color:var(--gov);}
+.tab-btn.pg-tab.active{color:#5b21b6;}
+.profile-card{background:rgba(255,255,255,.72);border:1px solid rgba(31,111,80,.18);border-radius:var(--rl);margin-bottom:18px;overflow:hidden;}
+.profile-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:none;border:none;cursor:pointer;font-weight:800;font-size:.92rem;color:var(--brand-d);transition:background 180ms;}
+.profile-toggle:hover{background:rgba(31,111,80,.06);}
+.pt-inner{display:flex;align-items:center;gap:10px;}
+.pb-badge{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(217,119,69,.12);color:#7a4e13;}
+.pb-badge.set{background:var(--sg);color:var(--brand-d);}
+.pt-chev{transition:transform 300ms;font-size:.8rem;}
+.pt-chev.open{transform:rotate(180deg);}
+.profile-body{display:none;padding:18px;border-top:1px solid var(--line);}
+.profile-body.open{display:block;animation:riseIn .25s ease;}
+.pgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+.pgrid2 .pfull{grid-column:1/-1;}
+.cv-upload-box{border:2px dashed rgba(31,111,80,.3);border-radius:14px;padding:18px;background:rgba(223,242,230,.2);margin-bottom:14px;}
+.cv-upload-box p{margin:0 0 10px;font-size:.88rem;color:var(--muted);font-weight:600;}
+.cv-upload-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.cv-upload-row input[type=file]{width:auto;flex:1;min-width:0;padding:10px 12px;font-size:.84rem;}
+.cv-status{margin-top:8px;font-size:.82rem;font-weight:700;min-height:16px;}
+.search-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 110px auto;gap:14px;margin-top:18px;align-items:end;}
+.cbrow{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;border:1px solid rgba(31,41,51,.14);background:rgba(255,255,255,.88);min-height:50px;}
+.cbrow input{width:auto;margin:0;}
+.jgrid{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.jcard,.out-card,.sel-job,.empty-card{background:var(--panel-s);border-radius:var(--rl);border:1px solid rgba(31,41,51,.1);}
+.jcard{padding:20px;display:grid;gap:12px;position:relative;overflow:hidden;transition:box-shadow 200ms,transform 200ms;}
+.jcard:hover{box-shadow:0 10px 28px rgba(31,41,51,.1);transform:translateY(-2px);}
+.jcard::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--brand),var(--accent));opacity:.92;}
+.jcard.intern-card::before{background:linear-gradient(180deg,#0d9488,#0f766e);}
+.jcard.gov-card::before{background:linear-gradient(180deg,#1d4ed8,#1e40af);}
+.jcard h3{font-size:1.04rem;line-height:1.3;}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;}
+.jacts{display:flex;flex-wrap:wrap;gap:10px;}
+.mbadge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.04em;width:fit-content;}
+.mbadge.strong{background:var(--sg);color:var(--brand-d);border:1px solid rgba(31,111,80,.2);}
+.mbadge.good{background:var(--sa);color:#7a4e13;border:1px solid rgba(217,119,69,.25);}
+.mbadge.partial{background:rgba(160,168,174,.15);color:#5d6770;border:1px solid rgba(31,41,51,.1);}
+.match-detail{font-size:.78rem;color:var(--muted);line-height:1.5;}
+.match-detail strong{color:var(--brand-d);}
+.gov-badge{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--gov-l);color:var(--gov);border:1px solid rgba(29,78,216,.2);}
+.src-badge{font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(29,78,216,.08);color:#1d4ed8;margin-left:4px;}
+.sal-est{font-size:.76rem;color:var(--brand-d);font-weight:700;margin-top:-4px;}
+.pg-card{background:var(--panel-s);border-radius:var(--rl);border:1px solid rgba(124,58,237,.15);padding:18px;display:grid;gap:10px;}
+.pg-card h4{font-size:.96rem;margin:0;color:#5b21b6;}
+.pg-exam-chip{display:inline-flex;flex-direction:column;padding:6px 12px;border-radius:12px;font-size:.76rem;font-weight:700;background:rgba(124,58,237,.08);color:#5b21b6;border:1px solid rgba(124,58,237,.18);gap:2px;}
+.pg-exam-chip small{font-size:.7rem;font-weight:400;color:var(--muted);}
+.pg-exams-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.sel-job{margin-top:18px;padding:18px;line-height:1.7;font-size:.92rem;}
+.empty-st{background:rgba(255,255,255,.58);border-style:dashed;}
+.prep-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.out-stack{margin-top:18px;display:grid;gap:16px;}
+.out-card{padding:18px;}
+.gen-out{white-space:pre-wrap;line-height:1.75;margin-top:14px;min-height:160px;max-height:520px;overflow:auto;font-size:.9rem;border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(255,255,255,.6);}
+.empty-out{color:var(--muted);}
+.dl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.modal{position:fixed;inset:0;display:none;z-index:40;}
+.modal.open{display:block;}
+.modal-bg{position:absolute;inset:0;background:rgba(15,23,31,.44);backdrop-filter:blur(6px);}
+.modal-box{position:relative;width:min(760px,calc(100% - 24px));margin:48px auto;max-height:calc(100vh - 96px);overflow:auto;padding:28px;border-radius:28px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(250,246,239,.96));box-shadow:0 36px 64px rgba(15,23,31,.28);}
+.modal-x{position:sticky;top:0;margin-left:auto;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(31,41,51,.08);color:var(--ink);font-size:1.4rem;}
+.modal-body{display:grid;gap:16px;}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.dcard{padding:14px;border-radius:16px;background:rgba(249,249,249,.9);border:1px solid rgba(31,41,51,.08);}
+.dcard strong{display:block;margin-bottom:8px;}
+.empty-card{padding:28px;text-align:center;color:var(--muted);}
+.stats-row{display:flex;flex-wrap:wrap;gap:10px;}
+.stat-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;font-size:.88rem;font-weight:700;border:1px solid rgba(31,111,80,.14);background:rgba(223,242,230,.76);color:var(--brand-d);}
+code{font-family:"Consolas","Courier New",monospace;font-size:.92em;}
+.sp{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px;}
+.sp.dk{border-color:rgba(31,41,51,.2);border-top-color:var(--ink);}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:980px){.hero,.dash{grid-template-columns:1fr;}.search-form{grid-template-columns:repeat(2,1fr);}.irow{grid-template-columns:1fr;}.pgrid,.pgrid2{grid-template-columns:repeat(2,1fr);}.date-row,.exam-form-grid{grid-template-columns:1fr 1fr;}.date-row button,.exam-form-grid button{grid-column:1/-1;}}
+@media(max-width:640px){.shell{padding-top:16px;}.hero-copy,.panel,.cfg-card{padding:20px;}h1{max-width:none;}.search-form,.pgrid,.pgrid2,.date-row,.exam-form-grid{grid-template-columns:1fr;}.pw-row{flex-direction:column;max-width:100%;}.tab-bar{gap:4px;}.tab-btn{font-size:.74rem;padding:8px 5px;}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-copy">
+    <div class="badge"><div class="badge-dot">🎓</div>Surana College Peenya · Bengaluru</div>
+    <p class="kicker">Placement Cell · 2026 Edition</p>
+    <h1>Placement Dashboard</h1>
+    <p class="hero-text">Internal drives, AI-powered job &amp; internship matching, ATS cover letters and resumes — all browser-side, no backend.</p>
+    <div class="chips">
+      <span class="chip">🔍 Explore</span>
+      <span class="chip">📋 Apply</span>
+      <span class="chip">📚 Prepare</span>
+      <span class="chip">🎯 Get Placed</span>
+    </div>
+  </div>
+  <aside class="cfg-card">
+    <div class="row-hd"><p class="kicker">Configuration</p><h2>AI &amp; Settings</h2></div>
+    <form id="cfg-form" class="cfg-form">
+      <label><span>AI Provider</span>
+        <select id="ai-provider">
+          <option value="google">Google Gemini (2.5 Flash) — Free</option>
+          <option value="openai">OpenAI GPT-4o-mini</option>
+          <option value="anthropic">Anthropic Claude (Haiku)</option>
+        </select>
+      </label>
+      <label><span>API Key</span>
+        <input id="api-key" type="password" placeholder="Paste your free Gemini key here">
+      </label>
+      <button type="button" id="verify-btn" class="btn-g" style="margin-top:-4px;">✓ Verify key</button>
+      <p id="key-status" class="tiny" style="min-height:16px;"></p>
+      <label><span>Default location</span>
+        <input id="pref-loc" type="text" value="Bengaluru" placeholder="Bengaluru, India, Remote">
+      </label>
+      <div class="btn-row">
+        <button type="submit" class="btn-p">Save settings</button>
+        <button type="button" class="btn-s" id="clear-btn">Clear data</button>
+      </div>
+    </form>
+    <p class="sec-note">Free Gemini key: <a href="https://aistudio.google.com" target="_blank" rel="noreferrer" style="color:var(--brand-d);">aistudio.google.com</a> → Get API Key. No credit card.</p>
+  </aside>
+</header>
+
+<main class="dash">
+
+<!-- MODULE 1 -->
+<section class="panel wide">
+  <div class="sec-hd">
+    <div><p class="kicker">Module 1</p><h2>Internal Job Board</h2></div>
+    <div class="stats-row" id="board-stats"><span class="stat-chip">Loading…</span></div>
+  </div>
+  <p class="sec-text">All placement drives, internships, training programs, job fairs, and government notifications posted by the placement cell.</p>
+
+  <div id="exam-strip-wrap" style="display:none;">
+    <div class="exam-strip">
+      <p class="exam-strip-title">📅 Upcoming Exams &amp; Application Deadlines</p>
+      <div class="exam-scroll" id="exam-strip-inner"></div>
+    </div>
+  </div>
+
+  <div class="board-filter">
+    <span class="fchip active" data-cat="All" onclick="filterBoard(this)">All</span>
+    <span class="fchip" data-cat="Job Offer" onclick="filterBoard(this)">💼 Jobs</span>
+    <span class="fchip" data-cat="Internship" onclick="filterBoard(this)">🎓 Internships</span>
+    <span class="fchip" data-cat="Training Program" onclick="filterBoard(this)">📚 Training</span>
+    <span class="fchip" data-cat="Job Fair" onclick="filterBoard(this)">🏪 Job Fairs</span>
+    <span class="fchip gov" data-cat="Government Job" onclick="filterBoard(this)">🏛 Govt Jobs</span>
+    <span class="fchip" data-cat="Post Graduation" onclick="filterBoard(this)">🎯 Post Grad</span>
+  </div>
+
+  <!-- BOARD SHOWN BEFORE ADMIN GATE -->
+  <div id="board-status" class="sb n">Loading placement drives…</div>
+  <div id="board-grid" class="board-list"></div>
+
+  <!-- ADMIN GATE -->
+  <div class="admin-gate">
+    <div id="locked-view" class="locked-view">
+      <div class="lock-icon">🔒</div>
+      <p class="lock-msg"><strong>Admin access required</strong><br>Enter the Placement Cell password to post or manage listings.</p>
+      <div class="pw-row">
+        <input type="password" id="pw-input" placeholder="Admin password" autocomplete="off">
+        <button type="button" class="btn-p" id="login-btn">Unlock</button>
+      </div>
+      <p id="pw-err" class="tiny" style="color:#b13030;display:none;">Incorrect password.</p>
+    </div>
+    <div id="admin-panel" style="display:none;">
+      <div class="unlocked-hd">
+        <h3>🛠 Admin Panel <span class="admin-badge">🔓 Unlocked</span></h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-g" id="export-btn">Export JSON</button>
+          <button type="button" class="btn-d" id="logout-btn">🔒 Lock</button>
+        </div>
+      </div>
+      <div class="extract-form">
+        <p class="kicker" style="margin-bottom:2px;">Step 1 — Provide announcement</p>
+        <label><span>Paste job / notification announcement</span>
+          <textarea id="raw-text" rows="5" placeholder="Paste any job notice, government notification, training circular. AI extracts all fields automatically."></textarea>
+        </label>
+        <div class="or-div">or upload a file</div>
+        <label><span>Upload .txt or .md file</span>
+          <input type="file" id="raw-file" accept=".txt,.md,.text,text/plain">
+        </label>
+        <p id="file-note" class="tiny">For PDFs: open → Ctrl+A → copy → paste above.</p>
+        <button type="button" class="ext-btn" id="ext-btn">✨ Extract fields with AI</button>
+      </div>
+
+      <div class="preview-sf" id="preview-sf">
+        <h4 id="preview-title">✅ Step 2 — Review &amp; edit, then post</h4>
+        <div id="ext-msg" class="sb ok" style="margin:0 0 16px;"></div>
+        <div class="pgrid">
+          <label><span>Category *</span>
+            <select id="pv-cat">
+              <option value="Job Offer">💼 Job Offer</option>
+              <option value="Internship">🎓 Internship</option>
+              <option value="Training Program">📚 Training Program</option>
+              <option value="Job Fair">🏪 Job Fair</option>
+              <option value="Government Job">🏛 Government Job</option>
+              <option value="Post Graduation">🎯 Post Graduation</option>
+            </select>
+          </label>
+          <label><span>Title / Post Name *</span><input type="text" id="pv-title" placeholder="e.g. Junior Accounts Executive"></label>
+          <label><span>Company / Department</span><input type="text" id="pv-company" placeholder="e.g. KPSC / Infosys BPM"></label>
+          <label><span>Location</span><input type="text" id="pv-location" placeholder="Bengaluru / Pan India / Online"></label>
+          <label><span>Programs / Degrees eligible</span><input type="text" id="pv-programs" placeholder="BA, BSc, BCom, BCA, BBA"></label>
+          <label><span>Preferred Candidates</span><input type="text" id="pv-preferred" placeholder="2026 passout, Min 60%, Age 18-30"></label>
+          <label><span>Package / Stipend / CTC</span><input type="text" id="pv-ctc" placeholder="3.5 LPA / ₹8,000 / As per norms"></label>
+          <label><span>Vacancies</span><input type="text" id="pv-vacancies" placeholder="5 / 320 / Multiple"></label>
+          <label><span>Skills (comma-separated)</span><input type="text" id="pv-skills" placeholder="Tally, Excel, Communication"></label>
+          <label><span>Application link</span><input type="url" id="pv-link" placeholder="https://example.com/apply"></label>
+          <label><span>Contact</span><input type="text" id="pv-contact" placeholder="+91 90000 00000"></label>
+          <label><span>End / Last date</span><input type="date" id="pv-end"></label>
+          <label class="pfull"><span>Full description / summary</span>
+            <textarea id="pv-desc" rows="4" placeholder="Full JD will appear here after AI extraction."></textarea>
+          </label>
+        </div>
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" class="btn-p" id="post-btn">📌 Post to Board</button>
+          <button type="button" class="btn-s" id="clear-pv-btn">Cancel</button>
+        </div>
+      </div>
+
+      <div class="import-strip">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;">
+          <span>Import JSON</span>
+          <input type="file" id="import-file" accept=".json,application/json" style="width:auto;padding:7px 10px;font-size:.82rem;">
+        </label>
+        <button type="button" class="btn-s" id="sample-btn">Load sample data</button>
+      </div>
+
+      <div class="exam-box">
+        <h4>📅 Exam Calendar Manager</h4>
+        <p class="tiny" style="margin:0 0 12px;">Add upcoming exam dates — appear as a notice strip for students above the board.</p>
+        <div class="exam-form-grid">
+          <label><span>Exam name</span><input type="text" id="ex-name" placeholder="e.g. KPSC Group C"></label>
+          <label><span>Body / Dept</span><input type="text" id="ex-dept" placeholder="KPSC / IBPS / SSC"></label>
+          <label><span>Exam date</span><input type="date" id="ex-date"></label>
+          <label><span>Apply by</span><input type="date" id="ex-apply"></label>
+          <button type="button" class="btn-gov" id="add-exam-btn">Add</button>
+        </div>
+        <div id="exam-admin-list"></div>
+      </div>
+
+      <div class="bulletin-box">
+        <h4>📋 Monthly Bulletin Generator</h4>
+        <p class="tiny" style="margin:0 0 14px;">Select date range — postings within that range are included. Downloads as Word (.doc).</p>
+        <div class="date-row">
+          <label><span>From date</span><input type="date" id="bull-from"></label>
+          <label><span>To date</span><input type="date" id="bull-to"></label>
+          <button type="button" class="btn-b" id="gen-bulletin-btn">📄 Generate Bulletin</button>
+        </div>
+        <div id="bull-status" style="display:none;" class="sb n"></div>
+      </div>
+    </div><!-- end admin-panel -->
+  </div><!-- end admin-gate -->
+</section>
+
+<!-- MODULE 2 -->
+<section class="panel">
+  <div class="sec-hd">
+    <div><p class="kicker">Module 2</p><h2>AI Search &amp; Match</h2></div>
+  </div>
+  <p class="sec-text">Upload your CV — AI extracts your profile, then runs 3 parallel searches on LinkedIn, Naukri &amp; Indeed for real live jobs scored against your skills.</p>
+
+  <div class="profile-card">
+    <button type="button" class="profile-toggle" id="profile-toggle">
+      <div class="pt-inner">👤 My Profile &amp; CV <span class="pb-badge" id="profile-badge">Not set</span></div>
+      <span class="pt-chev" id="pt-chev">▾</span>
+    </button>
+    <div class="profile-body" id="profile-body">
+      <div class="cv-upload-box">
+        <p>📄 Upload CV to auto-fill your profile (PDF or Word .docx)</p>
+        <div class="cv-upload-row">
+          <input type="file" id="cv-file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <button type="button" class="btn-p" id="extract-cv-btn" style="white-space:nowrap;">✨ Extract from CV</button>
+        </div>
+        <p class="cv-status" id="cv-status"></p>
+        <p class="tiny" style="margin-top:6px;">For scanned PDFs: copy-paste CV text into fields below. AI reads your CV and fills all fields automatically.</p>
+      </div>
+      <div class="pgrid2">
+        <label><span>Full name</span><input type="text" id="sp-name" placeholder="e.g. Priya Sharma"></label>
+        <label><span>Degree</span>
+          <select id="sp-deg"><option value="">Select degree</option>
+            <option value="BA">BA</option><option value="BSc">BSc</option>
+            <option value="BCom">BCom</option><option value="BCA">BCA</option><option value="BBA">BBA</option>
+          </select>
+        </label>
+        <label><span>Year</span>
+          <select id="sp-year">
+            <option value="1st year">1st Year</option><option value="2nd year">2nd Year</option>
+            <option value="3rd year">3rd Year</option><option value="graduate">Graduate / Passout</option>
+          </select>
+        </label>
+        <label><span>CGPA / Percentage</span><input type="text" id="sp-cgpa" placeholder="e.g. 7.8 or 76%"></label>
+        <label><span>Skills (comma-separated)</span><input type="text" id="sp-skills" placeholder="Python, Excel, Communication, Tally"></label>
+        <label><span>Preferred location</span><input type="text" id="sp-loc" placeholder="Bengaluru, Remote, Any"></label>
+        <label class="pfull"><span>Projects / Experience / Internships</span>
+          <textarea id="sp-exp" rows="3" placeholder="e.g. Built inventory system in Python. Interned at ABC firm 3 months — data entry and Excel reporting."></textarea>
+        </label>
+        <label class="pfull"><span>Career objective (one sentence)</span>
+          <input type="text" id="sp-obj" placeholder="Seeking a data analyst role to apply my Python and Excel skills.">
+        </label>
+      </div>
+      <button type="button" class="btn-p" id="save-profile-btn">💾 Save Profile</button>
+      <p id="profile-msg" class="tiny" style="min-height:16px;margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" id="tab-jobs" onclick="switchTab('jobs')">💼 Jobs</button>
+    <button type="button" class="tab-btn" id="tab-intern" onclick="switchTab('intern')">🎓 Internships</button>
+    <button type="button" class="tab-btn gov-tab" id="tab-govt" onclick="switchTab('govt')">🏛 Govt Jobs</button>
+    <button type="button" class="tab-btn pg-tab" id="tab-pg" onclick="switchTab('pg')">🎯 Post Grad</button>
+  </div>
+
+  <form id="search-form" class="search-form">
+    <label><span>Degree filter</span>
+      <select id="deg-sel"><option value="" selected>All degrees</option>
+        <option value="BA">BA</option><option value="BSc">BSc</option>
+        <option value="BCom">BCom</option><option value="BCA">BCA</option><option value="BBA">BBA</option>
+      </select>
+    </label>
+    <label><span>Role / keyword</span><input id="kw" type="text" placeholder="Developer, analyst, accounts…"></label>
+    <label><span>Location</span><input id="srch-loc" type="text" value="Bengaluru" placeholder="Bengaluru, India, Remote"></label>
+    <label class="cbrow"><input id="remote-chk" type="checkbox"><span>Remote</span></label>
+    <button type="submit" class="btn-p">Search</button>
+  </form>
+  <div id="search-status" class="sb n">Upload your CV or fill your profile, then click Search for live scored results.</div>
+  <div id="live-grid" class="jgrid"></div>
+</section>
+
+<!-- PREP WORKSPACE -->
+<section class="panel">
+  <div class="sec-hd">
+    <div><p class="kicker">Preparation workspace</p><h2>Cover Letter · Resume · Interview Guide</h2></div>
+  </div>
+  <div id="job-summary" class="sel-job empty-st">Select a job and click <strong>Apply &amp; Prepare</strong> to generate ATS-ready documents.</div>
+  <div class="prep-acts">
+    <button id="regen-cover" class="btn-s" disabled>↺ Regenerate cover letter</button>
+    <button id="gen-resume" class="btn-s" disabled>Generate resume</button>
+    <button id="gen-guide" class="btn-p" disabled>Generate interview guide</button>
+  </div>
+  <div class="out-stack">
+    <article class="out-card">
+      <div class="out-hd"><h3>ATS Cover Letter</h3></div>
+      <div id="cover-out" class="gen-out empty-out">ATS-optimised cover letter will appear here after clicking Apply &amp; Prepare.</div>
+      <div class="dl-row">
+        <button class="btn-g" id="copy-cover" disabled>Copy</button>
+        <button class="btn-w" id="dl-cover" disabled>⬇ Word</button>
+        <button class="btn-w" id="dl-cover-txt" disabled style="background:linear-gradient(135deg,#059669,#047857);">⬇ Text</button>
+      </div>
+    </article>
+    <article class="out-card">
+      <div class="out-hd"><h3>Tailored Resume</h3></div>
+      <div id="resume-out" class="gen-out empty-out">Tailored ATS resume will appear here after clicking Generate resume.</div>
+      <div class="dl-row">
+        <button class="btn-g" id="copy-resume" disabled>Copy</button>
+        <button class="btn-w" id="dl-resume" disabled>⬇ Word</button>
+        <button class="btn-w" id="dl-resume-txt" disabled style="background:linear-gradient(135deg,#059669,#047857);">⬇ Text</button>
+      </div>
+    </article>
+    <article class="out-card">
+      <div class="out-hd"><h3>Interview Guide</h3></div>
+      <div id="guide-out" class="gen-out empty-out">Role-specific interview guide will appear here.</div>
+      <div class="dl-row">
+        <button class="btn-g" id="copy-guide" disabled>Copy</button>
+        <button class="btn-w" id="dl-guide" disabled>⬇ Word</button>
+        <button class="btn-w" id="dl-guide-txt" disabled style="background:linear-gradient(135deg,#059669,#047857);">⬇ Text</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div id="modal" class="modal" role="dialog">
+  <div class="modal-bg" data-close="1"></div>
+  <div class="modal-box">
+    <button class="modal-x" id="modal-x" type="button">×</button>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+<template id="etmpl"><article class="empty-card"><p></p></article></template>
+
+<script id="sample-data" type="application/json">
+[
+  {"id":"scp-001","category":"Job Offer","title":"Junior Web Support Associate","job_description":"Assist client teams with website updates, CMS publishing, HTML and CSS issue checks, QA support.","criteria":"BCA / BSc | Basic HTML and CSS | 2026 passout","programs":"BCA, BSc","preferred_candidates":"2026 passout, Min 55%","location":"Bengaluru (On-site)","package_ctc":"4.2 LPA","vacancies":"5","required_skills":["HTML","CSS","QA","CMS"],"application_link":"https://example.com/apply/web-support","contact_number":"+91 91234 56789","end_date":"2026-09-30","posted_date":"2026-01-05"},
+  {"id":"scp-002","category":"Government Job","title":"KPSC Group C Non-Technical Posts","job_description":"Karnataka Public Service Commission recruitment for Group C posts across state departments.","criteria":"Any degree | Min 50% | Age 18-35","programs":"BA, BCom, BBA","preferred_candidates":"Karnataka domicile, Kannada typing preferred","location":"Karnataka (Pan State)","package_ctc":"As per 7th Pay Commission","vacancies":"320","required_skills":["Kannada typing","MS Office","Documentation"],"application_link":"https://kpsc.kar.nic.in","contact_number":"080-23221581","end_date":"2026-08-15","posted_date":"2026-01-10"},
+  {"id":"scp-003","category":"Internship","title":"Accounts & Finance Intern","job_description":"Invoice processing, GST filing, Tally entries and reconciliation under senior supervision.","criteria":"BCom | Tally knowledge preferred","programs":"BCom","preferred_candidates":"2nd or 3rd year BCom","location":"Bengaluru","package_ctc":"₹8,000/month","vacancies":"3","required_skills":["Accounting","Tally","GST","Excel"],"application_link":"https://example.com/intern/accounts","contact_number":"+91 99887 77665","end_date":"2026-07-30","posted_date":"2026-01-12"},
+  {"id":"scp-004","category":"Training Program","title":"Digital Marketing with AI","job_description":"4-week online program covering SEO, social media, Google Ads, and AI marketing tools.","criteria":"All degrees | Basic internet skills","programs":"BA, BBA, BCom, BCA, BSc","preferred_candidates":"All students welcome","location":"Online","package_ctc":"Free / Subsidised","vacancies":"50","required_skills":["Basic computer skills","English"],"application_link":"https://example.com/training/digital","contact_number":"+91 98765 00001","end_date":"2026-08-01","posted_date":"2026-01-08"}
+]
+</script>
+<script>
+/* ═══════════════ ADMIN PASSWORD ═══════════════ */
+const ADMIN_PW = "SuranaPlace@2026";
+
+/* ═══════════════ AI GATEWAY ═══════════════════ */
+const AI_CFG = {
+  google:{
+    ep:(k)=>`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${k}`,
+    hdr:()=>({'Content-Type':'application/json'}),
+    body:(p,gs)=>JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{maxOutputTokens:2048,temperature:0.7},
+      ...(gs?{tools:[{google_search_retrieval:{dynamic_retrieval_config:{mode:"MODE_DYNAMIC",dynamic_threshold:0.3}}}]}:{})}),
+    parse:(d)=>d.candidates[0].content.parts[0].text
+  },
+  openai:{
+    ep:()=>`https://api.openai.com/v1/chat/completions`,
+    hdr:(k)=>({'Content-Type':'application/json','Authorization':`Bearer ${k}`}),
+    body:(p)=>JSON.stringify({model:"gpt-4o-mini",messages:[{role:"user",content:p}]}),
+    parse:(d)=>d.choices[0].message.content
+  },
+  anthropic:{
+    ep:()=>`https://api.anthropic.com/v1/messages`,
+    hdr:(k)=>({'Content-Type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerously-allow-browser':'true'}),
+    body:(p)=>JSON.stringify({model:"claude-3-haiku-20240307",max_tokens:2048,messages:[{role:"user",content:p}]}),
+    parse:(d)=>d.content[0].text
+  }
+};
+async function callAI(prompt,key=null,provider=null,gs=false){
+  const prov=provider||cfg().provider||"google";
+  const k=key||cfg().apiKey;
+  if(!k)throw new Error("No API key configured.");
+  const c=AI_CFG[prov];
+  const body=prov==="google"?c.body(prompt,gs):c.body(prompt);
+  const r=await fetch(c.ep(k),{method:"POST",headers:c.hdr(k),body});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||`${prov} API ${r.status}`);}
+  return c.parse(await r.json());
+}
+function parseJSON(text){
+  const c=text.replace(/```json|```/gi,"").trim();
+  const s=c.indexOf("{"),a=c.indexOf("[");
+  if(s===-1&&a===-1)throw new Error("No JSON found.");
+  const isArr=a!==-1&&(s===-1||a<s);
+  const open=isArr?"[":"{",close=isArr?"]":"}";
+  const start=isArr?a:s;
+  let depth=0,end=-1;
+  for(let i=start;i<c.length;i++){
+    if(c[i]===open)depth++;else if(c[i]===close){depth--;if(depth===0){end=i;break;}}
+  }
+  if(end===-1)throw new Error("Malformed JSON.");
+  return JSON.parse(c.substring(start,end+1));
+}
+
+/* ═══════════════ SALARY BENCHMARKS ════════════════════════ */
+const SAL={
+  BCA:{default:"₹3–6 LPA",it:"₹3–6 LPA",software:"₹3–6 LPA",web:"₹3–5.5 LPA",qa:"₹3–5 LPA"},
+  BCom:{default:"₹2.5–4.5 LPA",accounts:"₹2.5–4.5 LPA",banking:"₹3–5 LPA",finance:"₹2.5–4.5 LPA",audit:"₹2.5–4 LPA"},
+  BBA:{default:"₹3–5 LPA",marketing:"₹3–5 LPA",management:"₹3–5.5 LPA",sales:"₹3–5 LPA",hr:"₹2.5–4.5 LPA"},
+  BSc:{default:"₹2.5–4 LPA",research:"₹2.5–4 LPA",qa:"₹3–5 LPA",lab:"₹2.5–3.5 LPA",data:"₹3–5.5 LPA"},
+  BA:{default:"₹2.5–3.5 LPA",content:"₹2.5–3.5 LPA",hr:"₹2.5–3.5 LPA"},
+  Govt:{default:"₹3.5–6 LPA"}
+};
+function getSal(role,deg){
+  const r=(role||"").toLowerCase();
+  const bench=SAL[deg]||{};
+  for(const[k,v]of Object.entries(bench)){
+    if(k!=="default"&&r.includes(k))return v;
+  }
+  return bench.default||"₹2.5–5 LPA";
+}
+
+/* ═══════════════ DEG DOMAIN + SKILL WORDS ══════════════════ */
+const DEG_DOMAIN={
+  BA:["content","writing","communication","customer","operations","media","outreach","admin","coordination","hr","education","english","journalism","social"],
+  BSc:["data","analytics","quality","research","science","environment","lab","biology","chemistry","monitoring","analysis","testing","audit","scientific"],
+  BCom:["accounting","finance","banking","audit","taxation","accounts","gst","tally","ledger","reconciliation","commerce","financial","payroll","invoice"],
+  BCA:["software","developer","web","frontend","backend","qa","testing","programming","it","tech","javascript","html","css","python","java","database","sql","react","code"],
+  BBA:["management","marketing","sales","business","operations","strategy","coordinator","retail","brand","campaign","advertising","crm","procurement","supply"]
+};
+const SKILL_WORDS=["communication","excel","html","css","javascript","sql","reporting","coordination","analysis","testing","marketing","accounting","python","tally","canva","powerpoint","research","writing","presentation","java","react","data entry","ms office","gst","reconciliation","documentation","photoshop","figma","content","crm","sap"];
+
+function track(a,p){try{if(typeof gtag!=="undefined")gtag("event",a,p||{});}catch(e){}}
+
+/* ═══════════════ GOVT JOBS ═════════════════════════════════ */
+const GOVT_JOBS=[
+  {id:"g-ba-1",deg:"BA",role:"Village Accountant",dept:"Dept of Revenue, Karnataka",body:"KPSC",location:"Karnataka (Rural)",vacancies:"2,500+",eligibility:"Any graduate, Kannada typing mandatory, Age 18-35",link:"https://kpsc.kar.nic.in",jd:"Maintaining land records, revenue collection, assisting in land acquisition at village level."},
+  {id:"g-ba-2",deg:"BA",role:"Police Constable",dept:"Karnataka Police",body:"KSP",location:"Karnataka",vacancies:"4,000+",eligibility:"Any degree, Age 18-28, Physical fitness test mandatory",link:"https://ksp.karnataka.gov.in",jd:"Law enforcement, maintaining public order, traffic management, community policing."},
+  {id:"g-ba-3",deg:"BA",role:"SSC CHSL (LDC/DEO)",dept:"Central Govt Departments",body:"SSC",location:"Pan India",vacancies:"3,000+",eligibility:"Any degree, Age 18-27",link:"https://ssc.nic.in",jd:"Lower Division Clerk or Data Entry Operator in central government ministries."},
+  {id:"g-ba-4",deg:"BA",role:"RRB NTPC Junior Clerk",dept:"Indian Railways",body:"RRB",location:"Pan India",vacancies:"11,000+",eligibility:"Any degree, Age 18-30",link:"https://indianrailways.gov.in",jd:"Clerical and administrative duties in Indian Railways — ticket booking, records, public dealing."},
+  {id:"g-bsc-1",deg:"BSc",role:"Forest Guard",dept:"Karnataka Forest Department",body:"KFDB",location:"Karnataka",vacancies:"800+",eligibility:"BSc (any), Age 18-28, Physical fitness mandatory",link:"https://kfdb.karnataka.gov.in",jd:"Patrolling forest zones, wildlife protection, preventing illegal logging."},
+  {id:"g-bsc-2",deg:"BSc",role:"Lab Assistant / Technician",dept:"Govt Hospitals / DHO",body:"KPSC",location:"Karnataka",vacancies:"500+",eligibility:"BSc Chemistry/Biology/Microbiology, Age 18-35",link:"https://kpsc.kar.nic.in",jd:"Pathological, biochemical, microbiological tests in government hospitals."},
+  {id:"g-bsc-3",deg:"BSc",role:"NDA / CDS Defence Officer",dept:"Indian Armed Forces",body:"UPSC",location:"Pan India",vacancies:"400+",eligibility:"BSc Physics+Maths/Any degree (CDS), Age 18-24",link:"https://upsc.gov.in",jd:"Commission as officer in Army, Navy, or Air Force via NDA or CDS exam."},
+  {id:"g-bsc-4",deg:"BSc",role:"SSC Scientific Assistant (IMD)",dept:"India Meteorological Dept",body:"SSC",location:"Pan India",vacancies:"1,000+",eligibility:"BSc Physics/CS/Electronics/IT, Age 18-30",link:"https://ssc.nic.in",jd:"Technical support in meteorological stations — data recording, instrument maintenance."},
+  {id:"g-bcom-1",deg:"BCom",role:"IBPS PO — Bank Probationary Officer",dept:"Public Sector Banks",body:"IBPS",location:"Pan India",vacancies:"4,000+",eligibility:"Any degree (BCom preferred), Age 20-30",link:"https://www.ibps.in",jd:"Probationary Officer in nationalised banks — loans, deposits, forex, customer service."},
+  {id:"g-bcom-2",deg:"BCom",role:"IBPS Clerk",dept:"Public Sector Banks",body:"IBPS",location:"Pan India",vacancies:"6,000+",eligibility:"Any degree, Age 20-28",link:"https://www.ibps.in",jd:"Cash handling, account maintenance, customer assistance in bank branches."},
+  {id:"g-bcom-3",deg:"BCom",role:"SSC CGL — Income Tax / Audit Inspector",dept:"IT Dept / CAG / CBI",body:"SSC",location:"Pan India",vacancies:"7,500+",eligibility:"Any degree, Age 18-32",link:"https://ssc.nic.in",jd:"Group B/C posts in Income Tax, Audit, Enforcement Directorate through CGL."},
+  {id:"g-bcom-4",deg:"BCom",role:"LIC Assistant / AAO",dept:"Life Insurance Corporation",body:"LIC",location:"Pan India",vacancies:"8,000+",eligibility:"Any degree (BCom preferred), Age 18-30",link:"https://licindia.in",jd:"Policy servicing, claims processing, premium collection in LIC branches."},
+  {id:"g-bca-1",deg:"BCA",role:"NIC Junior Engineer (IT)",dept:"National Informatics Centre",body:"NIC",location:"Pan India",vacancies:"200+",eligibility:"BCA/BTech CS/MCA, Age 18-30",link:"https://nic.in",jd:"IT infrastructure, software support, network administration in government digital projects."},
+  {id:"g-bca-2",deg:"BCA",role:"KPSC Computer Operator / DEO",dept:"Various State Departments",body:"KPSC",location:"Karnataka",vacancies:"600+",eligibility:"BCA/BSc CS, Age 18-35",link:"https://kpsc.kar.nic.in",jd:"Computer operation and data entry in Karnataka state government departments."},
+  {id:"g-bca-3",deg:"BCA",role:"SSC Scientific Assistant (IT)",dept:"DRDO / CSIR / Meteorology",body:"SSC",location:"Pan India",vacancies:"500+",eligibility:"BCA/BSc IT/BSc CS, Age 18-30",link:"https://ssc.nic.in",jd:"IT technical roles in DRDO labs, CSIR institutes through SSC Scientific Assistant exam."},
+  {id:"g-bca-4",deg:"BCA",role:"ISRO Technical Assistant",dept:"Indian Space Research Organisation",body:"ISRO",location:"Bengaluru",vacancies:"100+",eligibility:"BCA/BSc CS, Age 18-35",link:"https://isro.gov.in",jd:"IT support in ISRO centres — software testing, system administration."},
+  {id:"g-bba-1",deg:"BBA",role:"UPSC EPFO Enforcement Officer",dept:"Employee Provident Fund Organisation",body:"UPSC",location:"Pan India",vacancies:"400+",eligibility:"Any degree (BBA/BCom preferred), Age 21-30",link:"https://upsc.gov.in",jd:"Inspection of establishments, ensuring PF compliance, handling EPF grievances."},
+  {id:"g-bba-2",deg:"BBA",role:"FCI Management Trainee",dept:"Food Corporation of India",body:"FCI",location:"Pan India",vacancies:"300+",eligibility:"Any degree (BBA/BCom preferred), Age 18-28",link:"https://fci.gov.in",jd:"Management trainee in depot operations, quality control, accounts."},
+  {id:"g-bba-3",deg:"BBA",role:"KPSC Group B Officer",dept:"Various Karnataka State Departments",body:"KPSC",location:"Karnataka",vacancies:"500+",eligibility:"Any degree, Age 21-35, Kannada essential",link:"https://kpsc.kar.nic.in",jd:"Assistant Section Officer, Commercial Tax Inspector and Group B posts in Karnataka."},
+  {id:"g-bba-4",deg:"BBA",role:"SSC CGL — HR / Admin / Management",dept:"Central Secretariat / MEA",body:"SSC",location:"Pan India",vacancies:"7,500+",eligibility:"Any degree, Age 18-30",link:"https://ssc.nic.in",jd:"Administrative, HR, and management roles in central ministries via SSC CGL."}
+];
+
+/* ═══════════════ POST GRAD DATA ════════════════════════════ */
+const PG_DATA={
+  BA:{
+    exams:[
+      {name:"KPSC",desc:"Group B/C state services"},
+      {name:"CUET PG",desc:"MA at central universities"},
+      {name:"BEd CET",desc:"Teaching career entry"},
+      {name:"MAT / KMAT",desc:"MBA / management programs"},
+      {name:"UGC NET",desc:"Lecturership + JRF fellowship"}
+    ],
+    colleges:[
+      {name:"Bangalore University",courses:"MA English, MA Journalism, MSW, MEd",link:"https://bangaloreuniversity.ac.in"},
+      {name:"Christ University",courses:"MA English, MA Communication, MSW",link:"https://christuniversity.in"},
+      {name:"Manipal University",courses:"MA Journalism, MCJ, MA English",link:"https://manipal.edu"},
+      {name:"Jain University",courses:"MA English, MA Economics, MA Sociology",link:"https://jainuniversity.ac.in"},
+      {name:"IGNOU",courses:"MA (Distance) — English, Hindi, History, Sociology",link:"https://ignou.ac.in"}
+    ]
+  },
+  BSc:{
+    exams:[
+      {name:"IIT JAM",desc:"MSc at IITs and IISc"},
+      {name:"JEST",desc:"Physics/CS at top institutes"},
+      {name:"TIFR GS",desc:"Fundamental research fellowship"},
+      {name:"PGCET",desc:"MCA / MSc at Karnataka universities"},
+      {name:"CSIR NET",desc:"Junior Research Fellowship + lecturership"}
+    ],
+    colleges:[
+      {name:"IISc Bengaluru",courses:"MSc (Research), Integrated PhD",link:"https://iisc.ac.in"},
+      {name:"Bangalore University",courses:"MSc Physics, Chemistry, Maths, CS, Biotech",link:"https://bangaloreuniversity.ac.in"},
+      {name:"Manipal University",courses:"MSc Biotech, Chemistry, Physics",link:"https://manipal.edu"},
+      {name:"Jain University",courses:"MSc Data Science, Biotech, Environmental Science",link:"https://jainuniversity.ac.in"},
+      {name:"IGNOU",courses:"MSc (Distance) — Environmental Science, Maths",link:"https://ignou.ac.in"}
+    ]
+  },
+  BCom:{
+    exams:[
+      {name:"CA Foundation",desc:"Chartered Accountancy (ICAI)"},
+      {name:"CMA Foundation",desc:"Cost & Management Accounting"},
+      {name:"CAT / MAT / KMAT",desc:"MBA at top B-schools"},
+      {name:"PGCET",desc:"MCom at Karnataka universities"},
+      {name:"IBPS / SBI PO",desc:"Banking services entry"}
+    ],
+    colleges:[
+      {name:"Bangalore University",courses:"MCom, MBA Finance, MCom Taxation",link:"https://bangaloreuniversity.ac.in"},
+      {name:"ICAI Bengaluru",courses:"CA Intermediate & Final",link:"https://icai.org"},
+      {name:"Christ University",courses:"MCom, MBA Finance & Banking",link:"https://christuniversity.in"},
+      {name:"IIM Bangalore",courses:"MBA, PGPM (CAT required)",link:"https://iimb.ac.in"},
+      {name:"IGNOU",courses:"MCom (Distance)",link:"https://ignou.ac.in"}
+    ]
+  },
+  BCA:{
+    exams:[
+      {name:"NIMCET",desc:"MCA at NITs — top national entrance"},
+      {name:"PGCET MCA",desc:"MCA at Karnataka universities"},
+      {name:"GATE CS",desc:"MTech at IITs / NITs"},
+      {name:"CAT / MAT",desc:"MBA in IT Management"},
+      {name:"TS ICET / AP ICET",desc:"MCA in Telangana / Andhra Pradesh"}
+    ],
+    colleges:[
+      {name:"NIT Surathkal",courses:"MCA (NIMCET required)",link:"https://nitk.ac.in"},
+      {name:"Bangalore University",courses:"MCA, MSc CS",link:"https://bangaloreuniversity.ac.in"},
+      {name:"PES University",courses:"MTech CS, MCA, MTech AI",link:"https://pes.edu"},
+      {name:"RV College of Engineering",courses:"MTech CS, AI & ML",link:"https://rvce.edu.in"},
+      {name:"IGNOU",courses:"MCA (Distance)",link:"https://ignou.ac.in"}
+    ]
+  },
+  BBA:{
+    exams:[
+      {name:"CAT",desc:"IIM & top MBA colleges — premier exam"},
+      {name:"KMAT",desc:"MBA at Karnataka B-schools"},
+      {name:"MAT / CMAT",desc:"MBA with wide acceptance"},
+      {name:"SNAP",desc:"Symbiosis University MBA"},
+      {name:"XAT",desc:"XLRI & partner institute MBA"}
+    ],
+    colleges:[
+      {name:"IIM Bangalore",courses:"MBA, PGPM (CAT required)",link:"https://iimb.ac.in"},
+      {name:"Christ University",courses:"MBA Marketing, Finance, HR, Operations",link:"https://christuniversity.in"},
+      {name:"Bangalore University",courses:"MBA (KMAT / CAT accepted)",link:"https://bangaloreuniversity.ac.in"},
+      {name:"Manipal University",courses:"MBA all specialisations",link:"https://manipal.edu"},
+      {name:"IGNOU",courses:"MBA (Distance)",link:"https://ignou.ac.in"}
+    ]
+  }
+};
+
+/* ═══════════════ DEMO POOLS ════════════════════════════════ */
+const DEMO_JOBS=[
+  {id:"d-ba-1",type:"job",deg:"BA",role:"Content Writing Associate",company:"Campus Narrative Media",location:"Remote",ctc:"3.3 LPA",posted:"2 days ago",jd:"Write student-focused blogs, social content, campaign copy. Strong written English, content coordination, research skills required."},
+  {id:"d-ba-2",type:"job",deg:"BA",role:"Customer Success Trainee",company:"BridgePath Services",location:"Bengaluru",ctc:"3.8 LPA",posted:"5 hrs ago",jd:"Handle inbound queries, document resolutions, support service metrics. Communication, MS Office, coordination skills needed."},
+  {id:"d-bsc-1",type:"job",deg:"BSc",role:"Quality Analyst Trainee",company:"NorthArc Process Labs",location:"Bengaluru",ctc:"4.1 LPA",posted:"1 day ago",jd:"Capture quality metrics, identify exceptions, create audit summaries. Excel, data validation, reporting essential."},
+  {id:"d-bsc-2",type:"job",deg:"BSc",role:"Research Support Associate",company:"Insight Grove",location:"Hyderabad",ctc:"3.9 LPA",posted:"3 days ago",jd:"Data gathering, spreadsheet analysis, presentation support. Python or Excel preferred."},
+  {id:"d-bcom-1",type:"job",deg:"BCom",role:"Accounts Executive – Fresher",company:"LedgerSpring Pvt Ltd",location:"Bengaluru",ctc:"3.5 LPA",posted:"6 hrs ago",jd:"Invoice processing, ledger reconciliation, GST filing. Tally ERP, Excel, accounting principles required."},
+  {id:"d-bcom-2",type:"job",deg:"BCom",role:"Banking Operations Associate",company:"Trustline Financial Services",location:"Bengaluru",ctc:"4.0 LPA",posted:"2 days ago",jd:"KYC reviews, transaction workflows, reconciliation. MS Office, banking fundamentals preferred."},
+  {id:"d-bca-1",type:"job",deg:"BCA",role:"Frontend Support Engineer",company:"LaunchCraft Labs",location:"Remote",ctc:"4.8 LPA",posted:"3 hrs ago",jd:"HTML, CSS, JavaScript updates, QA documentation. Browser debugging required."},
+  {id:"d-bca-2",type:"job",deg:"BCA",role:"Junior QA Analyst",company:"Pixel Harbor Systems",location:"Bengaluru",ctc:"4.2 LPA",posted:"1 day ago",jd:"Test case creation, issue logging. SQL, testing tools, logical reasoning required."},
+  {id:"d-bba-1",type:"job",deg:"BBA",role:"Management Trainee",company:"AxisPoint Retail",location:"Bengaluru",ctc:"4.4 LPA",posted:"8 hrs ago",jd:"Operations, reporting, vendor coordination, management dashboards. MS Office required."},
+  {id:"d-bba-2",type:"job",deg:"BBA",role:"Marketing Coordinator",company:"Storyline Commerce",location:"Remote / Hybrid",ctc:"4.0 LPA",posted:"2 days ago",jd:"Campaign calendars, social scheduling, content coordination, analytics. Canva valued."}
+];
+const DEMO_INTERNS=[
+  {id:"i-ba-1",type:"intern",deg:"BA",role:"Content & Social Media Intern",company:"MediaNest Digital",location:"Remote",ctc:"₹8,000/month",posted:"1 day ago",jd:"Instagram captions, blog drafts, WhatsApp content. Communication, Canva skills needed."},
+  {id:"i-ba-2",type:"intern",deg:"BA",role:"HR Operations Intern",company:"TalentBridge India",location:"Bengaluru",ctc:"₹6,000/month",posted:"4 hrs ago",jd:"Recruitment coordination, scheduling, documentation. MS Office, communication essential."},
+  {id:"i-bsc-1",type:"intern",deg:"BSc",role:"Data Analyst Intern",company:"GreenData Analytics",location:"Remote",ctc:"₹10,000/month",posted:"2 days ago",jd:"Datasets, Excel dashboards, report generation. Python or Excel required."},
+  {id:"i-bsc-2",type:"intern",deg:"BSc",role:"Lab Research Intern",company:"BioPath Sciences",location:"Bengaluru",ctc:"₹7,000/month",posted:"3 days ago",jd:"Lab experiments, test logs, quality analysis. Scientific methodology essential."},
+  {id:"i-bcom-1",type:"intern",deg:"BCom",role:"Accounts & Finance Intern",company:"FinEdge Solutions",location:"Bengaluru",ctc:"₹8,000/month",posted:"Today",jd:"Invoice processing, GST filing, Tally entries, reconciliation. Tally knowledge preferred."},
+  {id:"i-bcom-2",type:"intern",deg:"BCom",role:"Banking Operations Intern",company:"MoneyMap Finance",location:"Hybrid",ctc:"₹7,500/month",posted:"1 day ago",jd:"KYC documentation, Excel reporting, basic banking operations."},
+  {id:"i-bca-1",type:"intern",deg:"BCA",role:"Web Development Intern",company:"PixelForge Studios",location:"Remote",ctc:"₹12,000/month",posted:"5 hrs ago",jd:"HTML, CSS, JavaScript components. Bug fixes, testing. React a bonus."},
+  {id:"i-bca-2",type:"intern",deg:"BCA",role:"QA Testing Intern",company:"SoftCheck Systems",location:"Bengaluru",ctc:"₹9,000/month",posted:"2 days ago",jd:"Test cases, bug logging, regression testing. SQL preferred."},
+  {id:"i-bba-1",type:"intern",deg:"BBA",role:"Business Development Intern",company:"GrowthPilot Ventures",location:"Remote",ctc:"₹8,000/month",posted:"1 day ago",jd:"Lead research, sales coordination, business presentations."},
+  {id:"i-bba-2",type:"intern",deg:"BBA",role:"Digital Marketing Intern",company:"BrandSpark Agency",location:"Remote",ctc:"₹7,000/month",posted:"3 hrs ago",jd:"Social media scheduling, Canva content, campaign analytics."}
+];
+
+/* ═══════════════ STATE + DOM ═══════════════════════════════ */
+const S={jobs:[],selJob:null,adminOpen:false,editingId:null,activeTab:"jobs",boardCat:"All",cvText:""};
+const SK={cfg:"scp.cfg",job:"scp.job",cover:"scp.cover",resume:"scp.resume",guide:"scp.guide",jobs:"scp.jobs",admin:"scp.admin",profile:"scp.profile",exams:"scp.exams"};
+function q(s){return document.querySelector(s);}
+const D={
+  cfgForm:q("#cfg-form"),clearBtn:q("#clear-btn"),aiProvider:q("#ai-provider"),apiKey:q("#api-key"),
+  prefLoc:q("#pref-loc"),verifyBtn:q("#verify-btn"),keyStatus:q("#key-status"),
+  lockedView:q("#locked-view"),adminPanel:q("#admin-panel"),
+  pwInput:q("#pw-input"),loginBtn:q("#login-btn"),logoutBtn:q("#logout-btn"),pwErr:q("#pw-err"),
+  rawText:q("#raw-text"),rawFile:q("#raw-file"),fileNote:q("#file-note"),
+  extBtn:q("#ext-btn"),previewSf:q("#preview-sf"),extMsg:q("#ext-msg"),previewTitle:q("#preview-title"),
+  postBtn:q("#post-btn"),clearPvBtn:q("#clear-pv-btn"),
+  exportBtn:q("#export-btn"),importFile:q("#import-file"),sampleBtn:q("#sample-btn"),
+  boardStatus:q("#board-status"),boardGrid:q("#board-grid"),boardStats:q("#board-stats"),
+  profileToggle:q("#profile-toggle"),ptChev:q("#pt-chev"),profileBody:q("#profile-body"),profileBadge:q("#profile-badge"),
+  cvFile:q("#cv-file"),extractCvBtn:q("#extract-cv-btn"),cvStatus:q("#cv-status"),
+  spName:q("#sp-name"),spDeg:q("#sp-deg"),spYear:q("#sp-year"),
+  spCgpa:q("#sp-cgpa"),spSkills:q("#sp-skills"),spLoc:q("#sp-loc"),spExp:q("#sp-exp"),spObj:q("#sp-obj"),
+  saveProfileBtn:q("#save-profile-btn"),profileMsg:q("#profile-msg"),
+  searchForm:q("#search-form"),degSel:q("#deg-sel"),kw:q("#kw"),srchLoc:q("#srch-loc"),remoteChk:q("#remote-chk"),
+  searchStatus:q("#search-status"),liveGrid:q("#live-grid"),
+  jobSummary:q("#job-summary"),
+  regenCover:q("#regen-cover"),genResume:q("#gen-resume"),genGuide:q("#gen-guide"),
+  coverOut:q("#cover-out"),resumeOut:q("#resume-out"),guideOut:q("#guide-out"),
+  copyCover:q("#copy-cover"),copyResume:q("#copy-resume"),copyGuide:q("#copy-guide"),
+  dlCover:q("#dl-cover"),dlResume:q("#dl-resume"),dlGuide:q("#dl-guide"),
+  dlCoverTxt:q("#dl-cover-txt"),dlResumeTxt:q("#dl-resume-txt"),dlGuideTxt:q("#dl-guide-txt"),
+  modal:q("#modal"),modalBody:q("#modal-body"),modalX:q("#modal-x"),etmpl:q("#etmpl")
+};
+
+/* ═══════════════ BOOT ══════════════════════════════════════ */
+document.addEventListener("DOMContentLoaded",()=>{
+  loadCfg();hydrateOutputs();checkAdmin();bindAll();loadBoard();renderExamStrip();
+  const today=new Date().toISOString().split("T")[0];
+  const bf=q("#bull-from"),bt=q("#bull-to");
+  if(bf)bf.value=today.slice(0,8)+"01";if(bt)bt.value=today;
+});
+
+function bindAll(){
+  D.cfgForm.addEventListener("submit",saveCfg);
+  D.clearBtn.addEventListener("click",clearAll);
+  D.verifyBtn.addEventListener("click",verifyKey);
+  D.loginBtn.addEventListener("click",adminLogin);
+  D.pwInput.addEventListener("keydown",e=>{if(e.key==="Enter")adminLogin();});
+  D.logoutBtn.addEventListener("click",adminLogout);
+  D.rawFile.addEventListener("change",loadFile);
+  D.extBtn.addEventListener("click",doExtract);
+  D.postBtn.addEventListener("click",postJob);
+  D.clearPvBtn.addEventListener("click",clearPreview);
+  D.exportBtn.addEventListener("click",exportJobs);
+  D.importFile.addEventListener("change",importJson);
+  D.sampleBtn.addEventListener("click",loadSample);
+  D.profileToggle.addEventListener("click",toggleProfile);
+  D.extractCvBtn.addEventListener("click",extractFromCV);
+  D.saveProfileBtn.addEventListener("click",saveProfile);
+  D.searchForm.addEventListener("submit",doSearch);
+  D.regenCover.addEventListener("click",()=>genCover());
+  D.genResume.addEventListener("click",genResume);
+  D.genGuide.addEventListener("click",genGuide);
+  D.copyCover.addEventListener("click",()=>copyText(D.coverOut.textContent,"Cover letter"));
+  D.copyResume.addEventListener("click",()=>copyText(D.resumeOut.textContent,"Resume"));
+  D.copyGuide.addEventListener("click",()=>copyText(D.guideOut.textContent,"Interview guide"));
+  D.dlCover.addEventListener("click",()=>dlWord(D.coverOut.textContent,"Cover-Letter"));
+  D.dlResume.addEventListener("click",()=>dlWord(D.resumeOut.textContent,"Resume"));
+  D.dlGuide.addEventListener("click",()=>dlWord(D.guideOut.textContent,"Interview-Guide"));
+  D.dlCoverTxt.addEventListener("click",()=>dlTxt(D.coverOut.textContent,"Cover-Letter"));
+  D.dlResumeTxt.addEventListener("click",()=>dlTxt(D.resumeOut.textContent,"Resume"));
+  D.dlGuideTxt.addEventListener("click",()=>dlTxt(D.guideOut.textContent,"Interview-Guide"));
+  D.modalX.addEventListener("click",closeModal);
+  D.modal.addEventListener("click",e=>{if(e.target.dataset.close)closeModal();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&D.modal.classList.contains("open"))closeModal();});
+  const aeb=q("#add-exam-btn");if(aeb)aeb.addEventListener("click",addExam);
+  const gbb=q("#gen-bulletin-btn");if(gbb)gbb.addEventListener("click",genBulletin);
+}
+
+/* ═══════════════ CONFIG ════════════════════════════════════ */
+function cfg(){try{return JSON.parse(localStorage.getItem(SK.cfg))??{};}catch{return {};}}
+function loadCfg(){
+  const s=cfg();
+  D.aiProvider.value=s.provider??"google";D.apiKey.value=s.apiKey??"";
+  D.prefLoc.value=s.prefLoc??"Bengaluru";D.srchLoc.value=s.prefLoc??"Bengaluru";
+  const sj=sessionStorage.getItem(SK.job);
+  if(sj){try{S.selJob=JSON.parse(sj);renderSummary(S.selJob);}catch{sessionStorage.removeItem(SK.job);}}
+  loadProfileUI();
+}
+function saveCfg(e){
+  e.preventDefault();
+  localStorage.setItem(SK.cfg,JSON.stringify({provider:D.aiProvider.value,apiKey:D.apiKey.value.trim(),prefLoc:D.prefLoc.value.trim()||"Bengaluru"}));
+  D.srchLoc.value=D.prefLoc.value.trim()||"Bengaluru";
+  setSt(D.searchStatus,"Settings saved.","ok");
+}
+function hydrateOutputs(){
+  const cl=sessionStorage.getItem(SK.cover),rr=sessionStorage.getItem(SK.resume),ig=sessionStorage.getItem(SK.guide);
+  if(cl){setOut(D.coverOut,cl,false);enableDoc("cover");}
+  if(rr){setOut(D.resumeOut,rr,false);enableDoc("resume");}
+  if(ig){setOut(D.guideOut,ig,false);enableDoc("guide");}
+  if(S.selJob){D.regenCover.disabled=D.genResume.disabled=false;D.genGuide.disabled=!cl;}
+}
+function enableDoc(t){
+  if(t==="cover"){D.copyCover.disabled=D.dlCover.disabled=D.dlCoverTxt.disabled=false;}
+  else if(t==="resume"){D.copyResume.disabled=D.dlResume.disabled=D.dlResumeTxt.disabled=false;}
+  else if(t==="guide"){D.copyGuide.disabled=D.dlGuide.disabled=D.dlGuideTxt.disabled=false;}
+}
+
+async function verifyKey(){
+  const key=D.apiKey.value.trim(),prov=D.aiProvider.value;
+  D.keyStatus.style.color="var(--muted)";D.keyStatus.textContent="Checking…";
+  if(!key){D.keyStatus.textContent="⚠️ Paste your key first.";D.keyStatus.style.color="#b13030";return;}
+  try{
+    await callAI("Reply OK",key,prov,false);
+    D.keyStatus.textContent="✅ Key is valid!";D.keyStatus.style.color="var(--brand-d)";
+  }catch(e){D.keyStatus.textContent=`❌ ${e.message}`;D.keyStatus.style.color="#b13030";}
+}
+
+function clearAll(){
+  [SK.cfg,SK.jobs,SK.profile,SK.exams].forEach(k=>localStorage.removeItem(k));
+  [SK.job,SK.cover,SK.resume,SK.guide].forEach(k=>sessionStorage.removeItem(k));
+  D.cfgForm.reset();D.prefLoc.value=D.srchLoc.value="Bengaluru";
+  D.degSel.value="";D.kw.value="";D.remoteChk.checked=false;
+  S.selJob=null;S.jobs=[];S.editingId=null;S.boardCat="All";S.cvText="";
+  document.querySelectorAll(".fchip").forEach(c=>c.classList.remove("active"));
+  const ac=document.querySelector(".fchip[data-cat='All']");if(ac)ac.classList.add("active");
+  renderSummary(null);
+  setOut(D.coverOut,"ATS cover letter will appear here.",true);
+  setOut(D.resumeOut,"Tailored resume will appear here.",true);
+  setOut(D.guideOut,"Interview guide will appear here.",true);
+  [D.copyCover,D.copyResume,D.copyGuide,D.dlCover,D.dlResume,D.dlGuide,
+   D.dlCoverTxt,D.dlResumeTxt,D.dlGuideTxt,D.regenCover,D.genResume,D.genGuide].forEach(b=>b.disabled=true);
+  D.liveGrid.innerHTML="";resetProfileUI();renderExamStrip();
+  loadBoard();setSt(D.searchStatus,"All local data cleared.","warn");
+}
+
+function checkAdmin(){if(sessionStorage.getItem(SK.admin)==="1")showAdmin();}
+function adminLogin(){
+  if(D.pwInput.value===ADMIN_PW){
+    sessionStorage.setItem(SK.admin,"1");D.pwInput.value="";D.pwErr.style.display="none";showAdmin();
+  }else{
+    D.pwErr.style.display="block";D.pwInput.value="";D.pwInput.focus();
+    D.pwInput.style.borderColor="#b13030";setTimeout(()=>D.pwInput.style.borderColor="",1400);
+  }
+}
+function adminLogout(){
+  sessionStorage.removeItem(SK.admin);S.adminOpen=false;S.editingId=null;
+  D.adminPanel.style.display="none";D.lockedView.style.display="flex";
+  clearPreview();renderBoard(S.jobs);
+}
+function showAdmin(){
+  S.adminOpen=true;D.lockedView.style.display="none";D.adminPanel.style.display="block";
+  renderBoard(S.jobs);renderExamAdmin();
+}
+
+async function loadFile(e){
+  const f=e.target.files?.[0];if(!f)return;
+  try{D.rawText.value=(await f.text()).trim();D.fileNote.textContent=`✓ Loaded "${f.name}"`;}
+  catch{D.fileNote.textContent="Could not read file. Paste text manually.";}
+  finally{e.target.value="";}
+}
+
+/* ═══════════════ AI EXTRACTION — BUG FIXED ═════════════════
+   fillPreview uses q() directly — D.pvCriteria null ref eliminated
+══════════════════════════════════════════════════════════════ */
+async function doExtract(){
+  const raw=D.rawText.value.trim();
+  if(!raw){alert("Paste a job announcement or upload a file first.");return;}
+  const key=cfg().apiKey;
+  D.extBtn.disabled=true;D.extBtn.innerHTML=`<span class="sp"></span>Extracting…`;
+  q("#preview-sf").classList.remove("on");
+  const prompt=`Extract from this job/internship/training/government announcement.
+Return ONLY valid JSON — no markdown, no explanation:
+{"category":"Job Offer/Internship/Training Program/Job Fair/Government Job/Post Graduation",
+"title":"","company":"","location":"","programs":"eligible degrees","preferred_candidates":"",
+"package_ctc":"","vacancies":"","required_skills":"comma-separated",
+"application_link":"","contact_number":"","end_date":"YYYY-MM-DD","job_description":"2-4 sentences"}
+Announcement:
+---
+${raw.substring(0,6000)}
+---`;
+  if(!key){
+    D.extBtn.disabled=false;D.extBtn.innerHTML="✨ Extract fields with AI";
+    fillPreview({job_description:raw.substring(0,400)},"No API key — fill fields manually then post.","warn");
+    return;
+  }
+  try{
+    fillPreview(parseJSON(await callAI(prompt)),"AI extraction complete — review before posting.","ok");
+  }catch(err){
+    fillPreview({job_description:raw.substring(0,400)},`Extraction error: ${err.message}. Fill manually.`,"warn");
+  }finally{
+    D.extBtn.disabled=false;D.extBtn.innerHTML="✨ Extract fields with AI";
+  }
+}
+
+function fillPreview(d,msg,tone){
+  const f=(id,v)=>{const el=q(id);if(el)el.value=v||"";};
+  if(d.category)f("#pv-cat",d.category);
+  f("#pv-title",d.title);f("#pv-company",d.company);f("#pv-location",d.location);
+  f("#pv-programs",d.programs);f("#pv-preferred",d.preferred_candidates);
+  f("#pv-ctc",d.package_ctc);f("#pv-vacancies",d.vacancies);
+  f("#pv-skills",d.required_skills);f("#pv-link",d.application_link);
+  f("#pv-contact",d.contact_number);f("#pv-end",normDate(d.end_date));
+  f("#pv-desc",d.job_description);
+  const em=q("#ext-msg");if(em){em.className=`sb ${tone}`;em.textContent=msg;}
+  const ps=q("#preview-sf");if(ps){ps.classList.add("on");ps.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+
+function clearPreview(){
+  const ps=q("#preview-sf");if(ps)ps.classList.remove("on");
+  D.rawText.value="";S.editingId=null;
+  const pt=q("#preview-title");if(pt)pt.textContent="✅ Step 2 — Review & edit, then post";
+  ["#pv-title","#pv-company","#pv-location","#pv-programs","#pv-preferred",
+   "#pv-ctc","#pv-vacancies","#pv-skills","#pv-link","#pv-contact","#pv-end","#pv-desc"]
+   .forEach(id=>{const el=q(id);if(el)el.value="";});
+  const ec=q("#pv-cat");if(ec)ec.value="Job Offer";
+}
+
+function gv(id){const el=q(id);return el?el.value.trim():"";}
+
+function postJob(){
+  const title=gv("#pv-title");
+  if(!title){alert("Title is required.");q("#pv-title")?.focus();return;}
+  const today=new Date().toISOString().split("T")[0];
+  const j=normJob({
+    id:S.editingId||`scp-${Date.now()}`,
+    category:gv("#pv-cat")||"Job Offer",title,
+    job_description:gv("#pv-desc"),criteria:gv("#pv-preferred"),
+    preferred_candidates:gv("#pv-preferred"),programs:gv("#pv-programs"),
+    vacancies:gv("#pv-vacancies"),location:gv("#pv-location"),package_ctc:gv("#pv-ctc"),
+    required_skills:gv("#pv-skills"),application_link:gv("#pv-link"),
+    contact_number:gv("#pv-contact"),end_date:gv("#pv-end"),
+    posted_date:S.editingId?(S.jobs.find(x=>x.id===S.editingId)||{}).posted_date||today:today
+  });
+  if(S.editingId){
+    commit(S.jobs.map(x=>x.id===S.editingId?j:x),{persist:true,msg:`"${title}" updated.`,tone:"ok"});
+  }else{
+    commit([j,...S.jobs],{persist:true,msg:`"${title}" posted.`,tone:"ok"});
+    track("post_listing",{category:j.category});
+  }
+  clearPreview();
+}
+
+function editJob(id){
+  const job=S.jobs.find(j=>j.id===id);if(!job)return;
+  S.editingId=id;
+  fillPreview({
+    category:job.category,title:job.title,company:job.company||"",
+    location:job.location||"",programs:job.programs||"",
+    preferred_candidates:job.preferred_candidates||job.criteria||"",
+    package_ctc:job.package_ctc||"",vacancies:job.vacancies||"",
+    required_skills:normSk(job.required_skills).join(", "),
+    application_link:job.application_link||"",contact_number:job.contact_number||"",
+    end_date:job.end_date||"",job_description:job.job_description||""
+  },`Editing "${job.title}" — make changes and click Post to save.`,"warn");
+  const pt=q("#preview-title");if(pt)pt.textContent="✏ Edit — review & save";
+}
+
+/* ═══════════════ BOARD ═════════════════════════════════════ */
+async function loadBoard(){
+  try{
+    const stored=readStored();
+    if(stored!==null){commit(stored,{persist:false,msg:`${stored.length} listing(s) loaded.`,tone:"ok"});return;}
+    const emb=readEmb();
+    if(emb?.length){commit(emb.map(normJob).filter(Boolean),{persist:false,msg:`${emb.length} sample(s) loaded.`,tone:"ok"});return;}
+    commit([],{persist:false,msg:"No listings yet. Use Admin Panel to add.",tone:"warn"});
+  }catch(err){renderBoard([]);setSt(D.boardStatus,err.message||"Load error.","err");}
+}
+function readStored(){try{const r=localStorage.getItem(SK.jobs);if(!r)return null;const p=JSON.parse(r);return Array.isArray(p)?p.map(normJob).filter(Boolean):null;}catch{return null;}}
+function readEmb(){const t=q("#sample-data");if(!t)return null;try{const p=JSON.parse(t.textContent||"[]");return Array.isArray(p)?p:null;}catch{return null;}}
+
+function commit(jobs,{persist=true,msg="",tone="ok"}={}){
+  S.jobs=sortJobs(jobs.map(normJob).filter(Boolean));
+  renderBoard(S.jobs);
+  if(persist)localStorage.setItem(SK.jobs,JSON.stringify(S.jobs));
+  const a=S.jobs.filter(j=>!isExp(j.end_date)).length;
+  const cats={};S.jobs.forEach(j=>{const c=j.category||"Job Offer";cats[c]=(cats[c]||0)+1;});
+  const catStr=Object.entries(cats).map(([c,n])=>`<span class="stat-chip">${catEmoji(c)} ${c}: ${n}</span>`).join("");
+  D.boardStats.innerHTML=`<span class="stat-chip">Total: ${S.jobs.length}</span><span class="stat-chip">Active: ${a}</span>${catStr}`;
+  setSt(D.boardStatus,msg||`${S.jobs.length} listings · ${a} active`,tone);
+}
+function loadSample(){const e=readEmb();if(e?.length)commit(e.map(normJob).filter(Boolean),{persist:true,msg:`${e.length} sample(s) loaded.`,tone:"ok"});}
+
+function catEmoji(cat){return{["Job Offer"]:"💼",["Internship"]:"🎓",["Training Program"]:"📚",["Job Fair"]:"🏪",["Government Job"]:"🏛",["Post Graduation"]:"🎯"}[cat]||"📌";}
+function catPillCls(cat,exp){
+  if(exp)return"pill-exp";
+  return{["Job Offer"]:"pill-live",["Internship"]:"pill-intern2",["Training Program"]:"pill-train",
+    ["Job Fair"]:"pill-fair",["Government Job"]:"pill-gov",["Post Graduation"]:"pill-pg"}[cat]||"pill-live";
+}
+function filterBoard(el){
+  document.querySelectorAll(".fchip").forEach(c=>c.classList.remove("active"));
+  el.classList.add("active");S.boardCat=el.dataset.cat;
+  renderBoard(S.jobs);track("filter_board",{category:S.boardCat});
+}
+function renderBoard(jobs){
+  D.boardGrid.innerHTML="";
+  const filtered=S.boardCat==="All"?jobs:jobs.filter(j=>(j.category||"Job Offer")===S.boardCat);
+  if(!filtered.length){D.boardGrid.appendChild(mkEmpty(S.boardCat==="All"?"No listings yet. Use Admin Panel to add.":"No listings in this category yet."));return;}
+  filtered.forEach(job=>{
+    const e=isExp(job.end_date),dl=daysLeft(job.end_date),urg=!e&&dl!==null&&dl<=7;
+    const cat=job.category||"Job Offer",isGov=cat==="Government Job";
+    const row=document.createElement("article");
+    row.className=`irow${e?" exp":""}${isGov?" gov-row":""}`;
+    row.innerHTML=`
+      <div class="istatus">
+        <span class="${catPillCls(cat,e)}">${catEmoji(cat)} ${e?"Closed":cat}</span>
+        <span class="rdate${urg?" urg":""}">${job.end_date?(e?`Closed ${fmtDate(job.end_date)}`:`Closes ${fmtDate(job.end_date)}`):"No deadline"}${urg?` · ${dl}d left`:""}</span>
+        ${job.vacancies?`<span class="tiny" style="color:var(--brand);">Vacancies: ${esc(job.vacancies)}</span>`:""}
+      </div>
+      <div class="imain">
+        <h3>${esc(job.title)}</h3>
+        <p class="sub">${esc(job.company||"")}${job.programs?` · <span style="font-size:.78rem;color:var(--brand);font-weight:700;">${esc(job.programs)}</span>`:""}</p>
+        <div class="iskills">${normSk(job.required_skills).slice(0,4).map(s=>`<span class="tag sk">${esc(s)}</span>`).join("")}</div>
+      </div>
+      <div class="imeta">${mi("Location",job.location)}${mi("Package/Stipend",job.package_ctc)}${mi("Contact",job.contact_number)}</div>
+      <div class="iacts">
+        <button type="button" class="btn-s" data-act="view" data-id="${esc(job.id)}">View details</button>
+        ${e?`<button type="button" class="btn-p jlink" disabled>Closed</button>`:`<a class="btn-p jlink" href="${escA(job.application_link)}" target="_blank" rel="noreferrer" onclick="track('apply_click',{title:'${esc(job.title)}'})">Apply now</a>`}
+        ${S.adminOpen?`<button type="button" class="btn-e" data-act="edit" data-id="${esc(job.id)}">✏ Edit</button><button type="button" class="btn-d" data-act="del" data-id="${esc(job.id)}">🗑</button>`:""}
+      </div>`;
+    row.querySelector("[data-act='view']").addEventListener("click",()=>openModal(job.id));
+    const eb=row.querySelector("[data-act='edit']");if(eb)eb.addEventListener("click",()=>editJob(job.id));
+    const db=row.querySelector("[data-act='del']");
+    if(db)db.addEventListener("click",()=>{if(confirm(`Remove "${job.title}"?`))commit(S.jobs.filter(j=>j.id!==job.id),{persist:true,msg:"Removed.",tone:"warn"});});
+    D.boardGrid.appendChild(row);
+  });
+}
+
+async function importJson(e){
+  const f=e.target.files?.[0];if(!f)return;
+  try{const p=JSON.parse(await f.text());const jobs=Array.isArray(p)?p.map(normJob).filter(Boolean):[];
+    if(!jobs.length)throw new Error("No valid jobs found.");
+    commit([...jobs,...S.jobs],{persist:true,msg:`Imported ${jobs.length} listing(s).`,tone:"ok"});}
+  catch(err){setSt(D.boardStatus,`Import failed: ${err.message}`,"err");}
+  finally{e.target.value="";}
+}
+function exportJobs(){
+  if(!S.jobs.length){alert("No listings to export.");return;}
+  const b=new Blob([JSON.stringify(S.jobs,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);
+  a.download=`surana-listings-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);
+}
+
+function openModal(id){
+  const job=S.jobs.find(j=>j.id===id);if(!job)return;
+  const e=isExp(job.end_date),cat=job.category||"Job Offer";
+  D.modalBody.innerHTML=`
+    <div><p class="kicker">${catEmoji(cat)} ${cat}</p><h2>${esc(job.title)}</h2>
+      <p class="sub">${esc(job.company||"")}${job.programs?` · Eligible: <strong>${esc(job.programs)}</strong>`:""}</p>
+    </div>
+    <div class="dgrid">
+      ${dc("Location",job.location)}${dc("Package/Stipend",job.package_ctc)}
+      ${dc("Vacancies",job.vacancies||"—")}${dc("Preferred",job.preferred_candidates||job.criteria||"—")}
+      ${dc("Contact",job.contact_number)}${dc("Last Date",fmtDate(job.end_date))}
+    </div>
+    <div><p class="kicker">Description</p><p style="line-height:1.75;color:var(--muted);font-size:.95rem">${esc(job.job_description)}</p></div>
+    <div><p class="kicker">Requirements</p><div style="display:flex;flex-wrap:wrap;gap:8px">${normSk(job.required_skills).map(s=>`<span class="tag sk">${esc(s)}</span>`).join("")}</div></div>
+    ${e?`<button class="btn-p" disabled>Closed</button>`:`<a class="btn-p jlink" href="${escA(job.application_link)}" target="_blank" rel="noreferrer" onclick="track('apply_click',{title:'${esc(job.title)}'})">Apply / View Notification ↗</a>`}`;
+  D.modal.classList.add("open");track("view_detail",{title:job.title,category:cat});
+}
+function closeModal(){D.modal.classList.remove("open");}
+
+/* ═══════════════ EXAM CALENDAR ════════════════════════════ */
+function savedExams(){try{return JSON.parse(localStorage.getItem(SK.exams)||"[]");}catch{return[];}}
+function addExam(){
+  const name=q("#ex-name")?.value?.trim(),dept=q("#ex-dept")?.value?.trim(),
+        date=q("#ex-date")?.value,apply=q("#ex-apply")?.value;
+  if(!name||!date){alert("Exam name and date required.");return;}
+  const exams=[...savedExams(),{id:`ex-${Date.now()}`,name,dept:dept||"General",date,apply:apply||""}];
+  localStorage.setItem(SK.exams,JSON.stringify(exams));
+  ["#ex-name","#ex-dept","#ex-date","#ex-apply"].forEach(id=>{const el=q(id);if(el)el.value="";});
+  renderExamAdmin();renderExamStrip();
+}
+function removeExam(id){
+  localStorage.setItem(SK.exams,JSON.stringify(savedExams().filter(e=>e.id!==id)));
+  renderExamAdmin();renderExamStrip();
+}
+function renderExamAdmin(){
+  const el=q("#exam-admin-list");if(!el)return;
+  const exams=savedExams();el.innerHTML="";
+  if(!exams.length){el.innerHTML=`<p class="tiny" style="color:var(--muted);">No exams added yet.</p>`;return;}
+  exams.forEach(ex=>{
+    const row=document.createElement("div");row.className="exam-admin-row";
+    row.innerHTML=`<span style="font-weight:700;font-size:.9rem;flex:1;">${esc(ex.name)}</span>
+      <span style="font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--gov-l);color:var(--gov);">${esc(ex.dept)}</span>
+      <span style="font-size:.8rem;color:var(--muted);">📅 ${fmtDate(ex.date)}${ex.apply?` | Apply by: ${fmtDate(ex.apply)}`:""}</span>
+      <button class="btn-d" style="padding:6px 12px;font-size:.76rem;" onclick="removeExam('${esc(ex.id)}')">Remove</button>`;
+    el.appendChild(row);
+  });
+}
+function renderExamStrip(){
+  const wrap=q("#exam-strip-wrap"),inner=q("#exam-strip-inner");if(!wrap||!inner)return;
+  const exams=savedExams().filter(e=>new Date(e.date+"T23:59:59")>=new Date()).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!exams.length){wrap.style.display="none";return;}
+  wrap.style.display="block";
+  inner.innerHTML=exams.map(ex=>`
+    <div class="exam-card-item">
+      <div class="exam-card-name">${esc(ex.name)}</div>
+      <div class="exam-card-dept">${esc(ex.dept)}</div>
+      <div class="exam-card-date">📅 ${fmtDate(ex.date)}</div>
+      ${ex.apply?`<div class="exam-card-date">🗓 Apply by: ${fmtDate(ex.apply)}</div>`:""}
+    </div>`).join("");
+}
+
+/* ═══════════════ BULLETIN ══════════════════════════════════ */
+function genBulletin(){
+  const from=q("#bull-from")?.value,to=q("#bull-to")?.value;
+  const bst=q("#bull-status");
+  if(!from||!to){alert("Select both From and To dates.");return;}
+  if(from>to){alert("From must be before To.");return;}
+  if(bst)bst.style.display="block";
+  const inRange=S.jobs.filter(j=>{const pd=j.posted_date||j.end_date||"";return pd&&pd>=from&&pd<=to;});
+  if(!inRange.length){
+    if(bst){bst.className="sb warn";bst.textContent=`No listings found between ${fmtDate(from)} and ${fmtDate(to)}.`;}return;
+  }
+  const cats=["Job Offer","Internship","Training Program","Job Fair","Government Job","Post Graduation"];
+  const grouped={};cats.forEach(c=>{grouped[c]=inRange.filter(j=>(j.category||"Job Offer")===c);});
+  const toDt=new Date(to+"T00:00:00"),fromDt=new Date(from+"T00:00:00");
+  const refDate=toDt.toLocaleDateString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric"});
+  const refNo=`EC/SCP/Bulletin-${fromDt.toLocaleDateString("en-IN",{month:"short"})}-${fromDt.getFullYear()}-${String(toDt.getFullYear()).slice(2)}`;
+  function hdr(cols){return`<tr>${cols.map(c=>`<th style="background:#1f6f50;color:#fff;padding:7pt 9pt;font-size:9pt;border:1pt solid #ccc;text-align:left;">${c}</th>`).join("")}</tr>`;}
+  function row(cells,i){return`<tr style="background:${i%2===0?"#f9fdf9":"#fff"};">${cells.map(c=>`<td style="padding:6pt 9pt;font-size:9pt;border:1pt solid #ddd;vertical-align:top;">${c||"—"}</td>`).join("")}</tr>`;}
+  function section(title,items,isGov=false,isPg=false){
+    if(!items.length)return`<h3 style="font-size:11pt;color:#1f6f50;margin:14pt 0 5pt;border-bottom:1pt solid #1f6f50;padding-bottom:3pt;">${title}</h3><p style="font-size:9pt;color:#888;font-style:italic;margin:0 0 12pt;">No entries for this period.</p>`;
+    let rows="";
+    items.forEach((j,i)=>{
+      if(isPg)rows+=row([i+1,esc(j.company||j.title||""),esc(j.programs||""),esc(trunc(j.job_description,120))],i);
+      else if(isGov)rows+=row([i+1,esc(j.company||"Various"),esc(j.title),esc(j.vacancies||""),esc(j.preferred_candidates||j.criteria||""),esc(j.end_date?fmtDate(j.end_date):"Check website")],i);
+      else rows+=row([i+1,esc(j.company||""),esc(j.title),esc(j.programs||"All degrees"),esc(j.preferred_candidates||j.criteria||"")],i);
+    });
+    const hdrs=isPg?["SL No.","College / Institution","Programs","Remarks"]:
+      isGov?["SL No.","Department","Post Name","Vacancies","Eligibility","Last Date"]:
+      ["SL No.","Company / Organisation","Role / Title","Programs","Preferred Candidates"];
+    return`<h3 style="font-size:11pt;color:#1f6f50;margin:14pt 0 5pt;border-bottom:1pt solid #1f6f50;padding-bottom:3pt;">${title}</h3><table style="width:100%;border-collapse:collapse;margin-bottom:10pt;">${hdr(hdrs)}${rows}</table>`;
+  }
+  const body=`<p style="font-size:10pt;margin:0 0 3pt;"><strong>Ref.No.:</strong> ${refNo} &nbsp;&nbsp; <strong>Dated:</strong> ${refDate}</p>
+    <p style="font-size:10pt;margin:0 0 14pt;"><strong>Subject: Placement Bulletin — ${fmtDate(from)} to ${fmtDate(to)}</strong></p>
+    ${section("JOB OFFERS",grouped["Job Offer"])}
+    ${section("INTERNSHIPS",grouped["Internship"])}
+    ${section("TRAINING PROGRAMS",grouped["Training Program"])}
+    ${section("JOB FAIRS",grouped["Job Fair"])}
+    ${section("GOVERNMENT JOB NOTIFICATIONS",grouped["Government Job"],true)}
+    ${section("POST GRADUATION OPPORTUNITIES",grouped["Post Graduation"],false,true)}
+    <p style="font-size:9pt;color:#555;margin:18pt 0 4pt;">The detail notification of the above mentioned are attached herewith in order.</p>
+    <p style="font-size:9pt;color:#555;margin:0;">Thanking you</p><br>
+    <p style="font-size:9pt;color:#1f2933;font-weight:bold;margin:0;">Convener<br>Counselling and Placement Officer<br>Surana College Peenya, Bengaluru – 560022</p>`;
+  const wh=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='UTF-8'><title>Placement Bulletin</title><style>body{font-family:Arial,sans-serif;font-size:11pt;margin:.8in 1in;color:#1f2933;}h2,h3{margin:0;}p{margin:3pt 0;}table{width:100%;border-collapse:collapse;}th,td{border:1pt solid #ccc;padding:6pt 8pt;font-size:9pt;}th{background:#1f6f50;color:#fff;}</style></head><body><div style="text-align:center;border-bottom:2pt solid #1f6f50;padding-bottom:10pt;margin-bottom:12pt;"><h2 style="font-size:15pt;font-weight:bold;color:#1f2933;margin:0 0 3pt;">SURANA COLLEGE</h2><p style="font-size:9pt;margin:2pt 0;">Affiliated to Bangalore University | ISO 21001:2018 &amp; 14001:2015 Certified | Accredited by NAAC with A</p><p style="font-size:9pt;margin:2pt 0;">No. 167, 5th Main Road, Industrial Suburb, 2nd Stage, Behind FTI, Near ESIC Hospital, Peenya, Bengaluru-560022</p><h2 style="font-size:13pt;color:#1f6f50;margin:8pt 0 0;">PLACEMENT BULLETIN</h2></div>${body}</body></html>`;
+  const blob=new Blob(["\ufeff",wh],{type:"application/msword"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`Placement-Bulletin-${from}-to-${to}.doc`;a.click();URL.revokeObjectURL(a.href);
+  if(bst){bst.className="sb ok";bst.textContent=`✅ Bulletin generated — ${inRange.length} listing(s).`;}
+  track("gen_bulletin",{count:inRange.length});
+}
+
+/* ═══════════════ CV UPLOAD — BUG FIXED ═════════════════════
+   Completely isolated from D.pvCriteria — no crash path
+══════════════════════════════════════════════════════════════ */
+async function extractFromCV(){
+  const file=D.cvFile.files?.[0];
+  if(!file){D.cvStatus.textContent="⚠️ Select a PDF or Word file first.";D.cvStatus.style.color="#b13030";return;}
+  const key=cfg().apiKey;
+  if(!key){D.cvStatus.textContent="⚠️ Add your API key in Settings first.";D.cvStatus.style.color="#b13030";return;}
+  D.extractCvBtn.disabled=true;D.extractCvBtn.innerHTML=`<span class="sp"></span>Reading CV…`;
+  D.cvStatus.textContent="Extracting profile from CV…";D.cvStatus.style.color="var(--muted)";
+  try{
+    let cvText=await file.text().catch(()=>"");
+    cvText=cvText.replace(/[^\x20-\x7E\n\r\t\u00C0-\u024F]/g," ").replace(/\s{3,}/g," ").substring(0,5000);
+    if(cvText.trim().length<50)throw new Error("File appears binary or scanned. Copy-paste your CV text into the fields manually.");
+    S.cvText=cvText;
+    const prompt=`Extract student profile from this CV. Return ONLY JSON:
+{"name":"","degree":"BA/BSc/BCom/BCA/BBA","cgpa":"","skills":"comma-separated",
+"experience":"2-3 sentence summary","objective":"one sentence career goal","location":""}
+CV:
+---
+${cvText}
+---`;
+    const data=parseJSON(await callAI(prompt));
+    if(data.name)D.spName.value=data.name;
+    if(data.degree){const v=["BA","BSc","BCom","BCA","BBA"].find(d=>data.degree.toUpperCase().includes(d));if(v)D.spDeg.value=v;}
+    if(data.cgpa)D.spCgpa.value=data.cgpa;
+    if(data.skills)D.spSkills.value=data.skills;
+    if(data.experience)D.spExp.value=data.experience;
+    if(data.objective)D.spObj.value=data.objective;
+    if(data.location)D.spLoc.value=data.location;
+    D.cvStatus.textContent="✅ Profile filled from CV — review and save.";D.cvStatus.style.color="var(--brand-d)";
+    if(!D.profileBody.classList.contains("open")){D.profileBody.classList.add("open");D.ptChev.classList.add("open");}
+  }catch(err){
+    D.cvStatus.textContent=`❌ ${err.message}`;D.cvStatus.style.color="#b13030";
+  }finally{
+    D.extractCvBtn.disabled=false;D.extractCvBtn.textContent="✨ Extract from CV";D.cvFile.value="";
+  }
+}
+
+/* ═══════════════ STUDENT PROFILE ═══════════════════════════ */
+function toggleProfile(){const open=D.profileBody.classList.toggle("open");D.ptChev.classList.toggle("open",open);}
+function saveProfile(){
+  const p=getProfile();
+  if(!p.name||!p.degree){D.profileMsg.textContent="⚠️ Name and Degree required.";D.profileMsg.style.color="#b13030";return;}
+  localStorage.setItem(SK.profile,JSON.stringify(p));
+  D.profileBadge.textContent=`${p.degree} · ${p.name}`;D.profileBadge.className="pb-badge set";
+  D.profileMsg.textContent="✅ Profile saved!";D.profileMsg.style.color="var(--brand-d)";
+  setTimeout(()=>D.profileMsg.textContent="",2500);
+  track("save_profile",{degree:p.degree});
+}
+function getProfile(){return{name:D.spName.value.trim(),degree:D.spDeg.value,year:D.spYear.value,cgpa:D.spCgpa.value.trim(),skills:D.spSkills.value.trim(),location:D.spLoc.value.trim(),experience:D.spExp.value.trim(),objective:D.spObj.value.trim()};}
+function loadProfileUI(){
+  try{
+    const p=JSON.parse(localStorage.getItem(SK.profile)||"{}");
+    if(!p.name)return;
+    D.spName.value=p.name||"";D.spDeg.value=p.degree||"";D.spYear.value=p.year||"1st year";
+    D.spCgpa.value=p.cgpa||"";D.spSkills.value=p.skills||"";D.spLoc.value=p.location||"";
+    D.spExp.value=p.experience||"";D.spObj.value=p.objective||"";
+    D.profileBadge.textContent=`${p.degree||""} · ${p.name}`;D.profileBadge.className="pb-badge set";
+  }catch{}
+}
+function resetProfileUI(){
+  [D.spName,D.spCgpa,D.spSkills,D.spLoc,D.spExp,D.spObj].forEach(f=>f.value="");
+  D.spDeg.value="";D.spYear.value="1st year";
+  D.profileBadge.textContent="Not set";D.profileBadge.className="pb-badge";S.cvText="";
+}
+function savedProfile(){try{return JSON.parse(localStorage.getItem(SK.profile)||"{}");}catch{return {};}}
+
+/* ═══════════════ TABS ══════════════════════════════════════ */
+function switchTab(tab){
+  S.activeTab=tab;
+  ["jobs","intern","govt","pg"].forEach(t=>{const b=q(`#tab-${t}`);if(b)b.classList.toggle("active",t===tab);});
+  D.liveGrid.innerHTML="";
+  if(tab==="govt"){renderGovtJobs();return;}
+  if(tab==="pg"){renderPostGrad();return;}
+  setSt(D.searchStatus,
+    tab==="jobs"?"Search for live jobs — Gemini runs 3 parallel searches on LinkedIn, Naukri & Indeed using your CV.":
+    "Search for live internship opportunities matched to your skills and degree.","n");
+}
+
+/* ═══════════════ GOVT JOBS ═════════════════════════════════ */
+function renderGovtJobs(){
+  D.liveGrid.innerHTML="";
+  const deg=D.degSel.value,kw=D.kw.value.trim().toLowerCase();
+  let pool=deg?GOVT_JOBS.filter(g=>g.deg===deg):GOVT_JOBS;
+  if(kw)pool=pool.filter(g=>g.role.toLowerCase().includes(kw)||g.dept.toLowerCase().includes(kw)||g.body.toLowerCase().includes(kw));
+  if(!pool.length){setSt(D.searchStatus,"No govt jobs match filter. Try removing degree filter.","warn");return;}
+  pool.forEach(g=>{
+    const sal=getSal(g.role,"Govt");
+    const card=document.createElement("article");card.className="jcard gov-card";
+    card.innerHTML=`
+      <div style="display:flex;align-items:start;justify-content:space-between;gap:8px;">
+        <div><h3>${esc(g.role)}</h3><p class="sub">${esc(g.dept)}</p></div>
+        <span class="gov-badge">${esc(g.body)}</span>
+      </div>
+      <div class="meta-row">
+        <span class="tag">📍 ${esc(g.location)}</span>
+        <span class="tag">👥 ${esc(g.vacancies)}</span>
+        <span class="tag">🎓 ${esc(g.deg)}</span>
+      </div>
+      <p class="sal-est">💰 Est. salary: ${sal}</p>
+      <p class="muted" style="font-size:.82rem;line-height:1.55;"><strong>Eligibility:</strong> ${esc(g.eligibility)}</p>
+      <p class="muted" style="font-size:.80rem;line-height:1.5;">${esc(trunc(g.jd,130))}</p>
+      <div class="jacts">
+        <a class="btn-gov jlink" href="${escA(g.link)}" target="_blank" rel="noreferrer" onclick="track('govt_click',{role:'${esc(g.role)}'})">View Notification ↗</a>
+        <button class="btn-s prep-btn" data-id="${esc(g.id)}">Prepare Application</button>
+      </div>`;
+    card.querySelector(".prep-btn").addEventListener("click",()=>{
+      selectJob({id:g.id,type:"govt",role:g.role,company:g.dept,location:g.location,
+        ctc:g.vacancies+" vacancies",posted:"Latest",
+        jd:`${g.jd} Eligibility: ${g.eligibility}. Apply at: ${g.link}`});
+    });
+    D.liveGrid.appendChild(card);
+  });
+  setSt(D.searchStatus,`${pool.length} govt job(s)${deg?" for "+deg:""}. Click View Notification for official details.`,"ok");
+  track("search_govt",{deg});
+}
+
+/* ═══════════════ POST GRAD TAB ═════════════════════════════ */
+function renderPostGrad(){
+  D.liveGrid.innerHTML="";
+  const deg=D.degSel.value||savedProfile().degree;
+  if(!deg){
+    D.liveGrid.innerHTML=`<div class="empty-card" style="grid-column:1/-1;padding:32px;text-align:center;">
+      <p style="font-weight:700;font-size:1rem;margin:0 0 8px;">Select your degree above</p>
+      <p class="tiny">Shows relevant PG entrance exams and top colleges based on your degree.</p>
+    </div>`;
+    setSt(D.searchStatus,"Select your degree from the filter above to see PG options.","warn");return;
+  }
+  const data=PG_DATA[deg];
+  if(!data){setSt(D.searchStatus,"PG data not available for this degree yet.","warn");return;}
+
+  // Exams card
+  const exCard=document.createElement("div");
+  exCard.className="pg-card";exCard.style.gridColumn="1/-1";
+  exCard.innerHTML=`<h4>📝 Entrance Exams for ${deg} graduates</h4>
+    <div class="pg-exams-grid">${data.exams.map(e=>`
+      <div class="pg-exam-chip">${esc(e.name)}<small>${esc(e.desc)}</small></div>`).join("")}
+    </div>`;
+  D.liveGrid.appendChild(exCard);
+
+  // College cards
+  data.colleges.forEach(col=>{
+    const card=document.createElement("div");card.className="pg-card";
+    card.innerHTML=`<h4>${esc(col.name)}</h4>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin:0;">📚 ${esc(col.courses)}</p>
+      <a href="${escA(col.link)}" target="_blank" rel="noreferrer" class="btn-gov jlink" style="font-size:.82rem;padding:9px 14px;width:fit-content;" onclick="track('pg_college_click',{college:'${esc(col.name)}'})">Visit Website ↗</a>`;
+    D.liveGrid.appendChild(card);
+  });
+  setSt(D.searchStatus,`PG options for ${deg} — ${data.exams.length} entrance exams · ${data.colleges.length} colleges.`,"ok");
+  track("view_pg",{deg});
+}
+
+/* ═══════════════ JOB SCORING ═══════════════════════════════ */
+function scoreJob(job,profile){
+  const jdText=((job.role||"")+" "+(job.jd||"")).toLowerCase();
+  let score=0;const matched=[],gaps=[];
+  const domains=DEG_DOMAIN[profile.degree]||[];
+  score+=Math.min(40,domains.filter(d=>jdText.includes(d)).length*7);
+  const stuSkills=(profile.skills||"").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+  if(stuSkills.length){
+    stuSkills.forEach(sk=>{if(jdText.includes(sk))matched.push(sk);});
+    score+=Math.min(40,Math.round((matched.length/Math.max(stuSkills.length,1))*40));
+  }
+  const cgpa=parseFloat(profile.cgpa);
+  if(cgpa>=7.5)score+=10;else if(cgpa>=6.0)score+=6;else if(cgpa>=5.0)score+=3;
+  if((profile.experience||"").length>60)score+=10;
+  else if((profile.experience||"").length>20)score+=5;
+  score=Math.min(100,Math.round(score));
+  SKILL_WORDS.forEach(sw=>{if(jdText.includes(sw)&&!stuSkills.includes(sw))gaps.push(sw);});
+  const label=score>=72?"strong":score>=50?"good":"partial";
+  return{score,matched:matched.slice(0,5),gaps:gaps.slice(0,4),label};
+}
+
+/* ═══════════════ 3 PARALLEL SEARCHES ══════════════════════ */
+async function doSearch(e){
+  e.preventDefault();
+  if(S.activeTab==="govt"){renderGovtJobs();return;}
+  if(S.activeTab==="pg"){renderPostGrad();return;}
+  D.liveGrid.innerHTML="";
+  const deg=D.degSel.value,kw=D.kw.value.trim(),loc=D.srchLoc.value.trim()||"Bengaluru",remote=D.remoteChk.checked;
+  const profile=savedProfile(),key=cfg().apiKey,prov=cfg().provider||"google";
+  const type=S.activeTab==="intern"?"internship":"job";
+  const degLabel=deg||profile.degree||"graduate";
+  const topSkills=(profile.skills||"").split(",").slice(0,4).map(s=>s.trim()).filter(Boolean).join(", ")||"communication and MS Office";
+  const cvCtx=S.cvText?`Candidate CV summary: ${S.cvText.substring(0,300)}`:"";
+
+  setSt(D.searchStatus,`<span class="sp dk" style="border-top-color:var(--ink);"></span>Running 3 parallel searches on LinkedIn, Naukri &amp; Indeed…`,"n");
+
+  if(key&&prov==="google"){
+    try{
+      const fmt=`Return ONLY a valid JSON array, no markdown:
+[{"role":"Job Title","company":"Company Name","location":"City or Remote","ctc":"Salary or Stipend or Not disclosed","source":"LinkedIn/Naukri/Indeed/etc","link":"URL or empty string","jd":"2-3 sentence description","posted":"e.g. 2 days ago"}]`;
+      const queries=[
+        `Search LinkedIn and Naukri: current ${type} openings for ${degLabel} freshers India 2026${kw?" in "+kw:""}${loc&&!remote?" in "+loc:" in India"}${remote?" remote preferred":""}. ${cvCtx} ${fmt}`,
+        `Search Indeed and Shine: entry level ${type} India 2026 for candidate with skills in ${topSkills}${kw?" role: "+kw:""}${remote?" remote":loc?" in "+loc:""}. ${cvCtx} ${fmt}`,
+        `Search company careers and Internshala: fresher ${type} hiring now India${kw?" "+kw:""}${remote?" remote":loc?" "+loc:""} ${degLabel} graduate 2026. ${fmt}`
+      ];
+
+      const settled=await Promise.allSettled(
+        queries.map(q2=>callAI(q2,key,"google",true))
+      );
+
+      let all=[];
+      settled.forEach(r=>{
+        if(r.status==="fulfilled"){
+          try{const arr=parseJSON(r.value);if(Array.isArray(arr))all.push(...arr);}catch{}
+        }
+      });
+
+      // Deduplicate by role+company key
+      const seen=new Set();
+      all=all.filter(j=>{
+        const k2=((j.role||"")+(j.company||"")).toLowerCase().replace(/\W/g,"");
+        if(seen.has(k2))return false;seen.add(k2);return true;
+      });
+
+      if(all.length){
+        renderCards(all.slice(0,12).map(j=>({...j,
+          id:`live-${Math.random().toString(36).slice(2)}`,
+          type:S.activeTab==="intern"?"intern":"job",
+          deg:deg||"",
+          _sal:getSal(j.role||"",degLabel)
+        })),profile,true);
+        track("search_live",{tab:S.activeTab,deg,kw,count:all.length});
+        return;
+      }
+      throw new Error("No results from live search — showing demo pool.");
+    }catch(err){
+      setSt(D.searchStatus,`Note: ${err.message}. Showing demo results instead.`,"warn");
+    }
+  }else if(!key){
+    setSt(D.searchStatus,"No API key — showing demo results. Add your free Gemini key in Settings for real live job search.","warn");
+  }
+
+  // Fallback demo pool
+  const pool=S.activeTab==="intern"?DEMO_INTERNS:DEMO_JOBS;
+  let results=deg?pool.filter(j=>j.deg===deg):pool;
+  if(kw)results=results.filter(j=>j.role.toLowerCase().includes(kw.toLowerCase())||j.jd.toLowerCase().includes(kw.toLowerCase())||j.company.toLowerCase().includes(kw.toLowerCase()));
+  if(remote)results=results.filter(j=>j.location.toLowerCase().includes("remote"));
+  if(!results.length){setSt(D.searchStatus,"No demo results match your filters. Try removing some filters.","warn");return;}
+  renderCards(results.map(j=>({...j,_sal:getSal(j.role,j.deg)})),profile,false);
+  track("search_demo",{tab:S.activeTab,deg,kw});
+}
+
+function renderCards(results,profile,isLive){
+  D.liveGrid.innerHTML="";
+  const hasP=!!profile.name;
+  if(hasP)results=[...results].map(j=>({...j,_sc:scoreJob(j,profile)})).sort((a,b)=>b._sc.score-a._sc.score);
+  results.forEach(job=>{
+    const sc=job._sc||(hasP?scoreJob(job,profile):null);
+    const isIntern=job.type==="intern";
+    const card=document.createElement("article");card.className=`jcard${isIntern?" intern-card":""}`;
+    card.innerHTML=`
+      <div style="display:flex;align-items:start;justify-content:space-between;gap:8px;">
+        <div>
+          <h3>${esc(job.role)}</h3>
+          <p class="sub">${esc(job.company||"")}${isLive&&job.source?`<span class="src-badge">${esc(job.source)}</span>`:""}</p>
+        </div>
+        ${sc?`<span class="mbadge ${sc.label}">${sc.score}% ${sc.label==="strong"?"✓ Strong":sc.label==="good"?"Good":"Partial"}</span>`:""}
+      </div>
+      <div class="meta-row">
+        <span class="tag">📍 ${esc(job.location||"India")}</span>
+        <span class="tag">💰 ${esc(job.ctc||"Not disclosed")}</span>
+        <span class="tag">🕒 ${esc(job.posted||"Recent")}</span>
+      </div>
+      ${job._sal&&!job.ctc?`<p class="sal-est">Est. salary: ${job._sal}</p>`:""}
+      ${sc&&sc.matched.length?`<p class="match-detail">✅ <strong>Matched:</strong> ${sc.matched.join(", ")}</p>`:""}
+      ${sc&&sc.gaps.length?`<p class="match-detail">📌 <strong>Gaps:</strong> ${sc.gaps.join(", ")}</p>`:""}
+      <p class="muted" style="font-size:.84rem;line-height:1.6;">${esc(trunc(job.jd,160))}</p>
+      <div class="jacts">
+        ${isLive&&job.link?`<a class="btn-g jlink" href="${escA(job.link)}" target="_blank" rel="noreferrer" style="font-size:.84rem;padding:9px 14px;" onclick="track('live_click',{role:'${esc(job.role)}'})">View Job ↗</a>`:""}
+        <button class="btn-p ab-btn">Apply &amp; Prepare</button>
+      </div>`;
+    card.querySelector(".ab-btn").addEventListener("click",()=>selectJob(job));
+    D.liveGrid.appendChild(card);
+  });
+  const lbl=S.activeTab==="intern"?"internship(s)":"job(s)";
+  const note=isLive?" · Live results from LinkedIn/Naukri/Indeed 🌐":" · Demo results (add Gemini key for real live search)";
+  setSt(D.searchStatus,`${results.length} ${lbl}${hasP?" · Sorted by match %":""}${note}.`,"ok");
+}
+
+function selectJob(job){
+  S.selJob=job;sessionStorage.setItem(SK.job,JSON.stringify(job));
+  renderSummary(job);D.regenCover.disabled=D.genResume.disabled=false;D.genGuide.disabled=true;
+  genCover();
+  q("#job-summary")&&q("#job-summary").scrollIntoView({behavior:"smooth",block:"start"});
+  track("apply_prepare",{role:job.role,company:job.company||""});
+}
+function renderSummary(job){
+  if(!job){D.jobSummary.className="sel-job empty-st";D.jobSummary.innerHTML="Select a job and click <strong>Apply &amp; Prepare</strong> to generate ATS-ready documents.";return;}
+  const profile=savedProfile(),sc=profile.name?scoreJob(job,profile):null;
+  D.jobSummary.className="sel-job";
+  D.jobSummary.innerHTML=`<strong>${esc(job.role)}</strong> at ${esc(job.company||"")} · ${esc(job.location||"")} · ${esc(job.ctc||job._sal||"")}
+    ${sc?`<br><span class="mbadge ${sc.label}" style="margin-top:6px">${sc.score}% match — ${sc.label}</span>`:""}
+    <br><br><strong>JD preview:</strong><br>${esc(trunc(job.jd,300))}`;
+}
+
+/* ═══════════════ DOCUMENT GENERATION ══════════════════════ */
+async function genCover(){
+  const job=S.selJob;if(!job)return;
+  const key=cfg().apiKey,profile=savedProfile();
+  D.regenCover.disabled=true;D.regenCover.innerHTML=`<span class="sp dk"></span>Generating…`;
+  setOut(D.coverOut,"Generating ATS cover letter…",true);
+  D.copyCover.disabled=D.dlCover.disabled=D.dlCoverTxt.disabled=true;
+  const jdKw=SKILL_WORDS.filter(sw=>(job.jd||"").toLowerCase().includes(sw));
+  const atsLine=jdKw.slice(0,8).join(", ")||"communication, coordination, analysis";
+  const cvCtx=S.cvText?`\nStudent CV reference: ${S.cvText.substring(0,300)}`:"";
+  const prompt=`Write an ATS-optimised cover letter. TARGET ROLE: ${job.role} at ${job.company||"the organisation"} (${job.location||"India"}). JOB DESCRIPTION: ${job.jd}. STUDENT: Name: ${profile.name||"The Applicant"}, Degree: ${profile.degree||"Graduate"} ${profile.year||""}, CGPA: ${profile.cgpa||""}, Skills: ${profile.skills||"Not specified"}, Experience: ${profile.experience||"Academic projects"}.${cvCtx} CRITICAL ATS KEYWORDS — include all naturally: ${atsLine}. Write exactly 3 paragraphs (250-300 words). Start with "Dear Hiring Manager,". Plain text only.`;
+  let letter="";
+  try{letter=key?await callAI(prompt):tmplCover(job,profile,atsLine);if(!key)setSt(D.searchStatus,"No API key — template used.","warn");}
+  catch(err){setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");letter=tmplCover(job,profile,atsLine);}
+  finally{D.regenCover.disabled=false;D.regenCover.textContent="↺ Regenerate cover letter";}
+  sessionStorage.setItem(SK.cover,letter);setOut(D.coverOut,letter,false);
+  enableDoc("cover");D.genGuide.disabled=false;track("gen_cover",{role:job.role});
+}
+
+async function genResume(){
+  const job=S.selJob;if(!job)return;
+  const key=cfg().apiKey,profile=savedProfile();
+  D.genResume.disabled=true;D.genResume.innerHTML=`<span class="sp dk"></span>Generating…`;
+  setOut(D.resumeOut,"Generating tailored resume…",true);
+  D.copyResume.disabled=D.dlResume.disabled=D.dlResumeTxt.disabled=true;
+  const jdKw=SKILL_WORDS.filter(sw=>(job.jd||"").toLowerCase().includes(sw));
+  const atsKw=jdKw.slice(0,10).join(", ")||"communication, coordination, analysis";
+  const cvCtx=S.cvText?`\nFull CV reference: ${S.cvText.substring(0,400)}`:"";
+  const prompt=`Write a complete ATS-optimised resume for an Indian fresher. TARGET ROLE: ${job.role} at ${job.company||"the organisation"}. JD: ${job.jd}. STUDENT: Name: ${profile.name||"YOUR NAME"}, Degree: ${profile.degree||"Graduate"}, CGPA: ${profile.cgpa||""}, Skills: ${profile.skills||""}, Experience: ${profile.experience||""}.${cvCtx} ATS KEYWORDS: ${atsKw}. SECTION HEADINGS IN CAPS. Sections: Career Objective, Key Skills, Education, Projects & Experience, Certifications. Bullet points, action verbs. No markdown symbols. Plain text only.`;
+  let resume="";
+  try{resume=key?await callAI(prompt):tmplResume(job,profile,atsKw);if(!key)setSt(D.searchStatus,"No API key — template used.","warn");}
+  catch(err){setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");resume=tmplResume(job,profile,atsKw);}
+  finally{D.genResume.disabled=false;D.genResume.textContent="Generate resume";}
+  sessionStorage.setItem(SK.resume,resume);setOut(D.resumeOut,resume,false);
+  enableDoc("resume");track("gen_resume",{role:job.role});
+}
+
+async function genGuide(){
+  const job=S.selJob;if(!job)return;
+  const key=cfg().apiKey,profile=savedProfile();
+  D.genGuide.disabled=true;D.genGuide.innerHTML=`<span class="sp"></span>Generating…`;
+  setOut(D.guideOut,"Generating interview guide…",true);D.copyGuide.disabled=D.dlGuide.disabled=D.dlGuideTxt.disabled=true;
+  const prompt=`Create a complete Interview Preparation Guide. Role: ${job.role} at ${job.company||"the organisation"}. JD: ${job.jd}. Student: ${profile.degree||"Graduate"}, Skills: ${profile.skills||"general"}. Include: 1) Interview Process (typical rounds for India), 2) 10 Technical/Role Questions with answer hints, 3) 5 Behavioral Questions STAR format, 4) Mock Test (5 questions with answers), 5) Preparation Checklist (5 specific tips). Plain text only.`;
+  let guide="";
+  try{guide=key?await callAI(prompt):tmplGuide(job,profile);if(!key)setSt(D.searchStatus,"No API key — template used.","warn");}
+  catch(err){setSt(D.searchStatus,`API error: ${err.message}. Template used.`,"warn");guide=tmplGuide(job,profile);}
+  finally{D.genGuide.disabled=false;D.genGuide.textContent="Generate interview guide";}
+  sessionStorage.setItem(SK.guide,guide);setOut(D.guideOut,guide,false);
+  enableDoc("guide");track("gen_guide",{role:job.role});
+}
+
+/* ═══════════════ DOWNLOADS ═════════════════════════════════ */
+function dlWord(text,filename){
+  if(!text||text.length<20){alert("Generate the document first.");return;}
+  const lines=text.split("\n").map(line=>{
+    const l=line.trim();
+    if(!l)return "<p style='margin:3pt 0'>&nbsp;</p>";
+    if(l.startsWith("##"))return`<h2 style="font-size:13pt;color:#1f6f50;border-bottom:1pt solid #ccc;margin:10pt 0 4pt;">${esc(l.replace(/^#+\s*/,""))}</h2>`;
+    if(l.startsWith("#"))return`<h1 style="font-size:15pt;color:#1f6f50;margin:12pt 0 6pt">${esc(l.replace(/^#+\s*/,""))}</h1>`;
+    if(/^[\d]+\./.test(l)||l.startsWith("-")||l.startsWith("•")||l.startsWith("*"))
+      return`<p style="margin:3pt 0 3pt 18pt">• ${esc(l.replace(/^[\d]+\.\s*|^[-•*]\s*/,""))}</p>`;
+    return`<p style="margin:5pt 0">${esc(l)}</p>`;
+  }).join("\n");
+  const wh=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='UTF-8'><title>${filename}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;margin:1in;color:#1f2933;}</style></head><body>${lines}</body></html>`;
+  const blob=new Blob(["\ufeff",wh],{type:"application/msword"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`${filename}-${new Date().toISOString().slice(0,10)}.doc`;a.click();URL.revokeObjectURL(a.href);
+  track("dl_word",{filename});
+}
+function dlTxt(text,filename){
+  if(!text||text.length<20){alert("Generate the document first.");return;}
+  const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`${filename}-${new Date().toISOString().slice(0,10)}.txt`;a.click();URL.revokeObjectURL(a.href);
+}
+function copyText(text,label){
+  if(!text||text.includes("will appear here"))return;
+  if(!navigator.clipboard){
+    const el=document.createElement("textarea");el.value=text;document.body.appendChild(el);el.select();
+    try{document.execCommand("copy");setSt(D.searchStatus,`${label} copied.`,"ok");}catch{setSt(D.searchStatus,"Copy failed.","warn");}
+    document.body.removeChild(el);return;
+  }
+  navigator.clipboard.writeText(text).then(()=>setSt(D.searchStatus,`${label} copied.`,"ok")).catch(()=>setSt(D.searchStatus,"Clipboard blocked.","warn"));
+}
+
+/* ═══════════════ TEMPLATES ═════════════════════════════════ */
+function tmplCover(job,profile,atsKw){
+  const name=profile.name||"The Applicant",deg=profile.degree?`${profile.degree} graduate`:"graduate";
+  const kws=atsKw?atsKw.split(",").slice(0,3).map(s=>s.trim()).join(", "):(profile.skills||"communication").split(",").slice(0,2).join(" and ");
+  return`Dear Hiring Manager,\n\nI am writing to express my sincere interest in the ${job.role} position at ${job.company||"your organisation"}. As a motivated ${deg} from Surana College Peenya (Bangalore University, NAAC A), I am eager to contribute to your team and grow professionally.\n\nMy academic training has equipped me with practical skills in ${kws} — areas that align directly with your job requirements. Through projects and coursework, I have developed strong analytical capabilities and the discipline to deliver results collaboratively. I am a fast learner who adapts readily to new challenges.\n\nI am confident my profile is a strong match for the ${job.role} role and would welcome the chance to discuss how I can contribute to your team's goals. Thank you for considering my application.\n\nSincerely,\n${name}\nSurana College Peenya, Bengaluru`;
+}
+function tmplResume(job,profile,atsKw){
+  const n=profile.name||"YOUR NAME";
+  const stuSk=(profile.skills||"Communication, MS Office, Teamwork, Research").split(",").map(s=>s.trim());
+  const jdSk=atsKw?atsKw.split(",").map(s=>s.trim()):[];
+  const allSk=[...new Set([...stuSk,...jdSk])].slice(0,12);
+  const expLines=profile.experience?profile.experience.split(".").filter(s=>s.trim().length>10).map(s=>`• ${s.trim()}`).join("\n"):`• Developed academic projects applying ${stuSk.slice(0,2).join(" and ")} skills\n• Collaborated on research reports and presentations`;
+  return`${n}\n${profile.degree||"Graduate"} | Surana College Peenya, Bangalore University (NAAC A) | CGPA: ${profile.cgpa||"X.X"}\nEmail: youremail@gmail.com | Phone: +91 XXXXX XXXXX | Location: Bengaluru\n\nCAREER OBJECTIVE\n${profile.objective||`Results-driven ${profile.degree||"graduate"} seeking a ${job.role} role.`}\n\nKEY SKILLS\n${allSk.slice(0,6).join(" | ")}\n${allSk.slice(6,12).join(" | ")}\n\nEDUCATION\n${profile.degree||"Bachelor's Degree"} | Surana College Peenya, Bangalore University\n${profile.year==="graduate"?"2026 Passout":profile.year||"2026"} | CGPA: ${profile.cgpa||"X.X"}\n\nPROJECTS & EXPERIENCE\n${expLines}\n\nCERTIFICATIONS\n• ${profile.degree||"Graduate"} — Surana College Peenya (NAAC A)\n• Coursework: ${jdSk.slice(0,4).join(", ")||"core subjects"}`;
+}
+function tmplGuide(job,profile){
+  return`INTERVIEW GUIDE — ${job.role} at ${job.company||"the Organisation"}\n\nINTERVIEW PROCESS\n- Round 1: HR phone screening\n- Round 2: Technical / Functional interview\n- Round 3: Behavioral / Culture-fit\n\nTECHNICAL QUESTIONS\n1. Walk me through your understanding of the ${job.role} role.\n2. What tools have you used relevant to this position?\n3. Describe a project where you applied your skills.\n4. How would you handle an unfamiliar task?\n5. What do you know about ${job.company||"this organisation"}?\n\nBEHAVIORAL QUESTIONS (STAR)\n1. Tell me about solving a problem with limited guidance. (Tests: initiative)\n2. How do you handle multiple deadlines? (Tests: prioritisation)\n3. How do you respond to critical feedback? (Tests: growth mindset)\n4. Describe a difficult team coordination. (Tests: collaboration)\n5. Why this role specifically? (Tests: motivation)\n\nMOCK TEST\n1. Primary responsibility of a ${job.role}?\n2. Name one tool to organise your work.\n3. How handle an error affecting the team?\n4. Top 3 priorities in first 30 days?\n5. Write a 2-sentence professional email declining a meeting.\n\nPREPARATION CHECKLIST\n- Re-read JD morning of interview — identify 3 matching points\n- Prepare 2-3 STAR examples from academics/projects/internships\n- Research ${job.company||"the organisation"} — products, values, news\n- Have one thoughtful question ready for the interviewer\n- Review every item on your resume — explain each confidently`;
+}
+
+/* ═══════════════ UTILS ══════════════════════════════════════ */
+function normJob(raw){
+  if(!raw||typeof raw!=="object")return null;
+  const title=pv(raw.title,raw.Title,raw.role);
+  const desc=pv(raw.job_description,raw.jobDescription,raw.description,raw.jd);
+  if(!title&&!desc)return null;
+  const today=new Date().toISOString().split("T")[0];
+  return{
+    id:String(pv(raw.id)||`scp-${Date.now()}-${Math.random().toString(36).slice(2,7)}`),
+    category:pv(raw.category)||"Job Offer",title:title||"Untitled",company:pv(raw.company)||"",
+    job_description:desc||"",criteria:pv(raw.criteria,raw.eligibility,raw.preferred_candidates)||"",
+    preferred_candidates:pv(raw.preferred_candidates,raw.criteria,raw.eligibility)||"",
+    programs:pv(raw.programs)||"",vacancies:pv(raw.vacancies)||"",location:pv(raw.location)||"",
+    package_ctc:pv(raw.package_ctc,raw.ctc,raw.CTC,raw.Package)||"",
+    required_skills:normSk(pv(raw.required_skills,raw.skills,raw.Skills,[])),
+    application_link:pv(raw.application_link,raw.link)||"#",contact_number:pv(raw.contact_number,raw.contact)||"",
+    end_date:normDate(pv(raw.end_date,raw.endDate))||"",posted_date:pv(raw.posted_date)||today
+  };
+}
+function pv(...vals){for(const v of vals){if(v===undefined||v===null)continue;if(Array.isArray(v))return v;const s=String(v).trim();if(s)return s;}return "";}
+function normDate(val){
+  if(!val)return "";const s=String(val).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  if(/^\d{4}-\d{2}$/.test(s)){const[y,m]=s.split("-");return new Date(+y,+m,0).toISOString().split("T")[0];}
+  const d=new Date(s);return isNaN(d.getTime())?"":d.toISOString().split("T")[0];
+}
+function normSk(sk){if(Array.isArray(sk))return sk.map(s=>String(s).trim()).filter(Boolean);if(typeof sk==="string")return sk.split(",").map(s=>s.trim()).filter(Boolean);return [];}
+function sortJobs(jobs){return[...jobs].sort((a,b)=>{const ae=isExp(a.end_date),be=isExp(b.end_date);if(ae!==be)return ae-be;const at=a.end_date?new Date(a.end_date+"T23:59:59").getTime():(ae?0:Infinity);const bt=b.end_date?new Date(b.end_date+"T23:59:59").getTime():(be?0:Infinity);return ae?bt-at:at-bt;});}
+function isExp(d){if(!d)return false;const e=new Date(d+"T23:59:59");return !isNaN(e.getTime())&&Date.now()>e.getTime();}
+function daysLeft(d){if(!d)return null;return Math.ceil((new Date(d+"T23:59:59").getTime()-Date.now())/86400000);}
+function fmtDate(val){if(!val)return "Not specified";const d=new Date(val+"T00:00:00");return isNaN(d.getTime())?val:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});}
+function mi(label,val){return`<div class="imi"><strong>${esc(label)}</strong><span>${esc(val||"—")}</span></div>`;}
+function dc(label,val){return`<div class="dcard"><strong>${esc(label)}</strong>${esc(val||"—")}</div>`;}
+function mkEmpty(msg){const tmpl=document.getElementById("etmpl");if(!tmpl){const d=document.createElement("div");d.className="empty-card";d.style.cssText="padding:28px;text-align:center;";d.textContent=msg;return d;}const f=tmpl.content.cloneNode(true);f.querySelector("p").textContent=msg;return f;}
+function setOut(el,text,empty=false){el.textContent=text;el.classList.toggle("empty-out",empty);}
+function setSt(el,msg,tone="n"){el.className=`sb ${tone}`;el.innerHTML=msg;}
+function trunc(text,max){if(!text||text.length<=max)return text||"";return text.slice(0,max).trim()+"…";}
+function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
+function escA(v){return esc(v).replaceAll("`","&#96;");}
+
+</script>
+</body>
+</html>
