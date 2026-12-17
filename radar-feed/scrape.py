@@ -34,6 +34,7 @@ COLUMNS = ["first_seen", "title", "company", "location", "job_url", "date_posted
 SENIOR = re.compile(r"\b(senior|sr\.?|lead|principal|head|director|architect|vp|avp|"
                     r"manager(?!\s*trainee)|supervisor|expert)\b", re.I)
 EXP = re.compile(r"(\d{1,2})\s*(?:\+|-|to|–)?\s*(?:\d{1,2})?\s*\+?\s*(?:years?|yrs?)", re.I)
+NAUKRI_EXP = re.compile(r"-(\d+)-to-\d+-years")
 LOCAL = re.compile(r"bengaluru|bangalore|karnataka|remote|work from home|wfh|^india$|anywhere", re.I)
 
 
@@ -68,8 +69,11 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
-def too_senior(title, desc):
+def too_senior(title, desc, url=""):
     if SENIOR.search(title or ""):
+        return True
+    m = NAUKRI_EXP.search(url or "")          # Naukri links carry the experience band
+    if m and int(m.group(1)) >= 2:
         return True
     m = EXP.search(desc or "")
     return bool(m and int(m.group(1)) >= 3)
@@ -90,14 +94,17 @@ def salary_of(r):
     return " ".join(x for x in (cur, band, per) if x)
 
 
+DETAIL_SITES = {"naukri", "linkedin"}   # fetch full posting text (needed for the degree check)
+
+
 def search(site, q):
     remote = bool(q.get("remote"))
     term = q["q"]
     args = dict(site_name=[site], search_term=term, results_wanted=PER_SITE,
                 description_format="markdown", verbose=0)
     if site == "google":
-        args["google_search_term"] = term + (" remote jobs India since 3 days ago" if remote
-                                             else " jobs in Bengaluru, Karnataka since 3 days ago")
+        args["google_search_term"] = term + (" remote jobs in India since yesterday" if remote
+                                             else " jobs near Bengaluru, Karnataka since yesterday")
     if site == "indeed":
         args["country_indeed"] = "India"
     args["location"] = "India" if remote else "Bengaluru, Karnataka"
@@ -107,6 +114,14 @@ def search(site, q):
             args["hours_old"] = HOURS_OLD
     else:
         args["hours_old"] = HOURS_OLD
+    if site in DETAIL_SITES:
+        try:
+            df = scrape_jobs(fetch_description=True, **args)
+            return [] if df is None else df.to_dict("records")
+        except Exception as e:  # detail pages refused: stop asking for them today
+            log(f"[{site}] full text refused ({clean(e, 120)}); continuing without it")
+            DETAIL_SITES.discard(site)
+            time.sleep(10)
     df = scrape_jobs(**args)
     return [] if df is None else df.to_dict("records")
 
@@ -150,7 +165,7 @@ def main():
                     loc = "Remote"
                 if loc and not LOCAL.search(loc) and not q.get("remote"):
                     continue
-                if too_senior(title, desc):
+                if too_senior(title, desc, url):
                     continue
                 key = norm(title) + "|" + norm(company)
                 if url in seen or key in seen or key in keys_recent:
@@ -172,7 +187,8 @@ def main():
         log(f"done {qi + 1}/{len(queries)}: {q['q']}  (new so far {new_rows})")
 
     cutoff = (TODAY - timedelta(days=KEEP_DAYS)).isoformat()
-    recent = [r for r in recent if r["first_seen"] >= cutoff]
+    recent = [r for r in recent if r["first_seen"] >= cutoff
+              and not too_senior(r["title"], r.get("description", ""), r["job_url"])]
     recent.sort(key=lambda r: (r["first_seen"], r["date_posted"]), reverse=True)
     seen_cut = (TODAY - timedelta(days=SEEN_DAYS)).isoformat()
     seen = {k: v for k, v in seen.items() if v >= seen_cut}
