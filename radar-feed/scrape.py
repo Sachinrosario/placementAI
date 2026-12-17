@@ -26,10 +26,12 @@ SEEN_DAYS = 45         # remember links this long so reposts are not counted as 
 PER_SITE = int(os.environ.get("PER_SITE", "25"))
 HOURS_OLD = int(os.environ.get("HOURS_OLD", "72"))
 SITES = [s for s in os.environ.get("SITES", "indeed,linkedin,naukri").split(",") if s]
-DESC_MAX = 700
+DESC_MAX = 2000
 
 COLUMNS = ["first_seen", "title", "company", "location", "job_url", "date_posted", "job_type",
-           "salary", "site", "stream", "query", "description"]
+           "salary", "site", "stream", "query", "description",
+           "emails", "company_url", "company_description", "job_level", "experience_range", "skills",
+           "company_industry", "job_function", "vacancy_count"]
 
 SENIOR = re.compile(r"\b(senior|sr\.?|lead|principal|head|director|architect|vp|avp|"
                     r"manager(?!\s*trainee)|supervisor|expert)\b", re.I)
@@ -181,6 +183,11 @@ def main():
                     "location": loc, "job_url": url, "date_posted": clean(r.get("date_posted"))[:10],
                     "job_type": jt, "salary": salary_of(r), "site": clean(r.get("site")) or site,
                     "stream": q.get("s", ""), "query": q["q"], "description": desc[:DESC_MAX],
+                    "emails": clean(r.get("emails"), 200), "company_url": clean(r.get("company_url_direct")) or clean(r.get("company_url")),
+                    "company_description": clean(r.get("company_description"), 400),
+                    "job_level": clean(r.get("job_level"), 60), "experience_range": clean(r.get("experience_range"), 60),
+                    "skills": clean(r.get("skills"), 250), "company_industry": clean(r.get("company_industry"), 100),
+                    "job_function": clean(r.get("job_function"), 100), "vacancy_count": clean(r.get("vacancy_count"), 20),
                 })
                 new_rows += 1
             time.sleep(random.uniform(4, 8))   # be gentle so sites do not block us
