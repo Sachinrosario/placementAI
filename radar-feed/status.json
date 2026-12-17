@@ -1,33 +1,27 @@
 {
- "run_at": "2026-12-17T13:25+05:30",
+ "run_at": "2026-12-17T16:41+05:30",
  "sites": {
   "indeed": {
-   "calls": 20,
-   "found": 140,
+   "calls": 60,
+   "found": 271,
    "errors": 0,
    "last_error": ""
   },
   "linkedin": {
-   "calls": 20,
-   "found": 254,
+   "calls": 60,
+   "found": 579,
    "errors": 0,
    "last_error": ""
   },
   "naukri": {
-   "calls": 20,
-   "found": 321,
-   "errors": 0,
-   "last_error": ""
-  },
-  "google": {
-   "calls": 20,
-   "found": 0,
+   "calls": 60,
+   "found": 1101,
    "errors": 0,
    "last_error": ""
   }
  },
- "queries": 20,
- "new_today": 312,
- "in_feed": 312,
+ "queries": 60,
+ "new_today": 371,
+ "in_feed": 683,
  "ok": true
 }
