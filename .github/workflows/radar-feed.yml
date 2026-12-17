@@ -7,7 +7,7 @@ on:
     inputs:
       sites:
         description: "Sites to search (comma separated)"
-        default: "indeed,linkedin,naukri,google"
+        default: "indeed,linkedin,naukri"
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
       - run: pip install -r radar-feed/requirements.txt
       - name: Search job sites
         env:
-          SITES: ${{ github.event.inputs.sites || 'indeed,linkedin,naukri,google' }}
+          SITES: ${{ github.event.inputs.sites || 'indeed,linkedin,naukri' }}
         run: python radar-feed/scrape.py
       - name: Save results
         run: |

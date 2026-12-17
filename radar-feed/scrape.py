@@ -1,7 +1,7 @@
 """Daily fresher job search for the Freshers Placement Radar (Surana College, Peenya).
 
 Runs on GitHub Actions every morning. Uses JobSpy (free, open source) to search
-Indeed, LinkedIn, Naukri and Google Jobs for Bengaluru fresher jobs and internships,
+Indeed, LinkedIn and Naukri for Bengaluru fresher jobs and internships,
 then writes radar-feed/jobs.csv, which the radar reads through a Google Sheet.
 
 Only postings first seen in the last 7 days are kept in jobs.csv, so the radar
@@ -25,7 +25,7 @@ KEEP_DAYS = 7          # jobs.csv holds postings first seen in the last 7 days
 SEEN_DAYS = 45         # remember links this long so reposts are not counted as new
 PER_SITE = int(os.environ.get("PER_SITE", "25"))
 HOURS_OLD = int(os.environ.get("HOURS_OLD", "72"))
-SITES = [s for s in os.environ.get("SITES", "indeed,linkedin,naukri,google").split(",") if s]
+SITES = [s for s in os.environ.get("SITES", "indeed,linkedin,naukri").split(",") if s]
 DESC_MAX = 700
 
 COLUMNS = ["first_seen", "title", "company", "location", "job_url", "date_posted", "job_type",

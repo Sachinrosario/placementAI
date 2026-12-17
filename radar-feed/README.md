@@ -3,7 +3,7 @@
 Daily fresher job search for the Freshers Placement Radar (Surana College, Peenya, Bengaluru).
 
 - `scrape.py` runs every morning at 05:45 India time on GitHub Actions (free).
-- It uses [JobSpy](https://github.com/speedyapply/JobSpy) to search Indeed, LinkedIn, Naukri and Google Jobs.
+- It uses [JobSpy](https://github.com/speedyapply/JobSpy) to search Indeed, LinkedIn and Naukri.
 - The search list is `queries.json` (one line per search; `s` is the degree).
 - Results: `jobs.csv` (postings first seen in the last 7 days), `status.json` (how each site did).
 - The radar reads `jobs.csv` through the Google Sheet "Radar inbox (auto)".
