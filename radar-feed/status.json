@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-17T13:12+05:30",
+ "run_at": "2026-12-17T13:25+05:30",
  "sites": {
   "indeed": {
    "calls": 20,
@@ -9,7 +9,7 @@
   },
   "linkedin": {
    "calls": 20,
-   "found": 145,
+   "found": 254,
    "errors": 0,
    "last_error": ""
   },
@@ -27,7 +27,7 @@
   }
  },
  "queries": 20,
- "new_today": 304,
- "in_feed": 304,
+ "new_today": 312,
+ "in_feed": 312,
  "ok": true
 }
