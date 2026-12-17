@@ -1,0 +1,42 @@
+name: Radar daily job search
+
+on:
+  schedule:
+    - cron: "15 0 * * *"   # 05:45 India time, every day
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "Sites to search (comma separated)"
+        default: "indeed,linkedin,naukri,google"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-feed
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: radar-feed/requirements.txt
+      - run: pip install -r radar-feed/requirements.txt
+      - name: Search job sites
+        env:
+          SITES: ${{ github.event.inputs.sites || 'indeed,linkedin,naukri,google' }}
+        run: python radar-feed/scrape.py
+      - name: Save results
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radar-feed/jobs.csv radar-feed/recent.json radar-feed/seen.json radar-feed/status.json
+          git diff --cached --quiet || git commit -m "Radar feed $(TZ=Asia/Kolkata date +%F)"
+          git pull --rebase --quiet || true
+          git push

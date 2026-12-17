@@ -1,0 +1,22 @@
+[
+  {"q": "chemist fresher", "s": "BSc"},
+  {"q": "QC chemist trainee", "s": "BSc"},
+  {"q": "physics graduate fresher", "s": "BSc"},
+  {"q": "botany fresher", "s": "BSc"},
+  {"q": "environmental science fresher", "s": "BSc"},
+  {"q": "EHS trainee", "s": "BSc"},
+  {"q": "statistics fresher", "s": "BSc"},
+  {"q": "software developer fresher", "s": "BCA"},
+  {"q": "AI ML fresher", "s": "BCA"},
+  {"q": "IT support fresher", "s": "BCA"},
+  {"q": "journalism fresher", "s": "BA"},
+  {"q": "content writer fresher", "s": "BA"},
+  {"q": "economics graduate fresher", "s": "BA"},
+  {"q": "history graduate fresher", "s": "BA"},
+  {"q": "management trainee", "s": "BBA"},
+  {"q": "business development fresher", "s": "BBA"},
+  {"q": "HR fresher", "s": "BBA"},
+  {"q": "accounts fresher", "s": "BCom"},
+  {"q": "internship"},
+  {"q": "fresher", "remote": true}
+]
