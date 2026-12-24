@@ -1,27 +1,27 @@
 {
- "run_at": "2026-12-23T11:25+05:30",
+ "run_at": "2026-12-24T11:28+05:30",
  "sites": {
   "indeed": {
    "calls": 60,
-   "found": 229,
+   "found": 255,
    "errors": 0,
    "last_error": ""
   },
   "linkedin": {
    "calls": 60,
-   "found": 809,
+   "found": 1022,
    "errors": 0,
    "last_error": ""
   },
   "naukri": {
    "calls": 60,
-   "found": 1052,
+   "found": 736,
    "errors": 0,
    "last_error": ""
   }
  },
  "queries": 60,
- "new_today": 311,
- "in_feed": 2336,
+ "new_today": 282,
+ "in_feed": 2618,
  "ok": true
 }
