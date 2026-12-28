@@ -1,27 +1,55 @@
 {
- "run_at": "2026-12-28T11:47+05:30",
- "sites": {
-  "indeed": {
-   "calls": 60,
-   "found": 117,
-   "errors": 0,
-   "last_error": ""
-  },
-  "linkedin": {
-   "calls": 60,
-   "found": 812,
-   "errors": 0,
-   "last_error": ""
-  },
-  "naukri": {
-   "calls": 60,
-   "found": 856,
-   "errors": 0,
-   "last_error": ""
-  }
- },
- "queries": 60,
- "new_today": 231,
- "in_feed": 1993,
- "ok": true
+"run_at": "2026-12-28T11:47+05:30",
+"sites": {
+"indeed": {
+"calls": 60,
+"found": 117,
+"errors": 0,
+"last_error": ""
+},
+"linkedin": {
+"calls": 60,
+"found": 812,
+"errors": 0,
+"last_error": ""
+},
+"naukri": {
+"calls": 60,
+"found": 856,
+"errors": 0,
+"last_error": ""
+}
+},
+"queries": 60,
+"new_today": 231,
+"in_feed": 1993,
+"ok": true,
+"alive_check": {
+"run_at": "2026-12-29T05:12+05:30",
+"checked": {
+"linkedin": {
+"open": 11,
+"blocked": 7,
+"closed": 1
+},
+"naukri": {
+"unknown": 124
+},
+"indeed": {
+"unknown": 10
+},
+"other": {
+"unknown": 12
+}
+},
+"reasons": {
+"naukri unknown: ReadTimeout": 124,
+"other unknown: page ok": 12,
+"linkedin open: page ok": 11,
+"indeed unknown: 401": 10,
+"linkedin closed: 404": 1
+},
+"tracked": 4290,
+"closed_total": 1
+}
 }
