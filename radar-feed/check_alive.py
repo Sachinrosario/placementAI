@@ -23,6 +23,7 @@ TODAY = datetime.now(IST).date()
 WINDOW = 21            # check postings first seen in the last 21 days
 RECHECK = 2            # re-check an open posting every 2 days
 CAP = int(os.environ.get("CHECK_CAP", "600"))
+BUDGET = int(os.environ.get("CHECK_MINUTES", "30")) * 60   # stop and save before the step time limit
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 CLOSED_TEXT = re.compile(r"no longer accepting applications|this job has expired|job (?:is )?no longer available|"
@@ -55,7 +56,7 @@ def check_linkedin(url):
     m = re.search(r"(\d{8,})", url)
     if not m:
         return "unknown", "no id"
-    r = S.get(f"https://www.linkedin.com/jobs/view/{m.group(1)}", timeout=25, allow_redirects=True)
+    r = S.get(f"https://www.linkedin.com/jobs/view/{m.group(1)}", timeout=12, allow_redirects=True)
     path = requests.utils.urlparse(r.url).path
     if r.status_code in (404, 410):
         return "closed", str(r.status_code)
@@ -81,7 +82,7 @@ def check_naukri(url):
     from jobspy.naukri.constant import job_page_headers
     from jobspy.naukri.util import generate_nkparam
     jid = m.group(1)
-    r = S.get(f"https://www.naukri.com/jobapi/v4/job/{jid}", timeout=25,
+    r = S.get(f"https://www.naukri.com/jobapi/v4/job/{jid}", timeout=12,
               headers=job_page_headers | {"nkparam": generate_nkparam(jid), "Accept": "application/json"})
     if r.status_code in (404, 410):
         return "closed", str(r.status_code)
@@ -105,7 +106,7 @@ def check_naukri(url):
 
 
 def check_other(url):
-    r = S.get(url, timeout=25, allow_redirects=True)
+    r = S.get(url, timeout=12, allow_redirects=True)
     if r.status_code in (404, 410):
         return "closed", str(r.status_code)
     if r.status_code in (403, 429, 503):
@@ -131,10 +132,15 @@ def main():
     recheck = (TODAY - timedelta(days=RECHECK)).isoformat()
     todo = [u for u, t in track.items() if t["first"] >= start and t.get("status") != "closed"
             and (not t.get("checked") or t["checked"] <= recheck)]
-    todo.sort(key=lambda u: track[u].get("checked", ""))
+    todo.sort(key=lambda u: track[u]["first"], reverse=True)   # newest postings first
+    todo.sort(key=lambda u: track[u].get("checked", ""))       # never-checked before re-checks
     todo = todo[:CAP]
-    stats, blocked = {}, {}
+    stats, blocked, whys = {}, {}, {}
+    t0 = time.time()
     for i, u in enumerate(todo):
+        if time.time() - t0 > BUDGET:
+            print("time budget reached; saving", flush=True)
+            break
         t = track[u]
         site = t["site"]
         if blocked.get(site, 0) >= 5:
@@ -149,10 +155,17 @@ def main():
             blocked[site] = blocked.get(site, 0) + 1
             continue
         blocked[site] = 0
+        wk = site + " " + st + ": " + str(why)[:40]
+        whys[wk] = whys.get(wk, 0) + 1
         t.update(status=st, why=why, checked=TODAY.isoformat())
         time.sleep(random.uniform(1.0, 2.5))
         if i % 50 == 0:
             print(f"{i}/{len(todo)} {stats}", flush=True)
+            write_out(track, stats, whys)
+    write_out(track, stats, whys)
+
+
+def write_out(track, stats, whys):
     with open(os.path.join(HERE, "alive.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["alive_url", "alive_status", "alive_checked"])
@@ -161,7 +174,7 @@ def main():
                 w.writerow([u, t.get("status", ""), t["checked"]])
     save("track.json", track)
     st = load("status.json", {})
-    st["alive_check"] = {"run_at": datetime.now(IST).isoformat(timespec="minutes"), "checked": stats,
+    st["alive_check"] = {"run_at": datetime.now(IST).isoformat(timespec="minutes"), "checked": stats, "reasons": dict(sorted(whys.items(), key=lambda x: -x[1])[:25]),
                          "tracked": len(track), "closed_total": sum(1 for t in track.values() if t.get("status") == "closed")}
     save("status.json", st)
     print(json.dumps(st["alive_check"], indent=1))
