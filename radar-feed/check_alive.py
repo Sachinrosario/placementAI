@@ -22,6 +22,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 TODAY = datetime.now(IST).date()
 WINDOW = 21            # check postings first seen in the last 21 days
 RECHECK = 2            # re-check an open posting every 2 days
+SITES = set(os.environ.get("CHECK_SITES", "linkedin,other").split(","))   # Naukri times out and Indeed refuses (401) from GitHub
 CAP = int(os.environ.get("CHECK_CAP", "600"))
 BUDGET = int(os.environ.get("CHECK_MINUTES", "30")) * 60   # stop and save before the step time limit
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -130,7 +131,7 @@ def main():
     start = (TODAY - timedelta(days=WINDOW)).isoformat()
     track = {u: t for u, t in track.items() if t.get("first", "") >= (TODAY - timedelta(days=45)).isoformat()}
     recheck = (TODAY - timedelta(days=RECHECK)).isoformat()
-    todo = [u for u, t in track.items() if t["first"] >= start and t.get("status") != "closed"
+    todo = [u for u, t in track.items() if t["site"] in SITES and t["first"] >= start and t.get("status") != "closed"
             and (not t.get("checked") or t["checked"] <= recheck)]
     todo.sort(key=lambda u: track[u]["first"], reverse=True)   # newest postings first
     todo.sort(key=lambda u: track[u].get("checked", ""))       # never-checked before re-checks
@@ -143,16 +144,17 @@ def main():
             break
         t = track[u]
         site = t["site"]
-        if blocked.get(site, 0) >= 5:
+        if blocked.get(site, 0) >= 10:
             continue
         try:
             st, why = CHECK[site](u)
-        except Exception as e:   # network trouble: leave it for tomorrow
-            st, why = "unknown", type(e).__name__
+        except Exception as e:   # network trouble: count as refused, leave it for tomorrow
+            st, why = "blocked", type(e).__name__
         s = stats.setdefault(site, {})
         s[st] = s.get(st, 0) + 1
         if st == "blocked":
             blocked[site] = blocked.get(site, 0) + 1
+            time.sleep(30)          # site asked us to slow down
             continue
         blocked[site] = 0
         wk = site + " " + st + ": " + str(why)[:40]
