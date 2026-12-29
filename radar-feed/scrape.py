@@ -17,6 +17,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from jobspy import scrape_jobs
+from boards import board_rows
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -25,7 +26,8 @@ KEEP_DAYS = 7          # jobs.csv holds postings first seen in the last 7 days
 SEEN_DAYS = 45         # remember links this long so reposts are not counted as new
 PER_SITE = int(os.environ.get("PER_SITE", "25"))
 HOURS_OLD = int(os.environ.get("HOURS_OLD", "72"))
-SITES = [s for s in os.environ.get("SITES", "indeed,linkedin,naukri").split(",") if s]
+SITES = [s for s in os.environ.get("SITES", "indeed,linkedin,naukri").split(",")
+         if s in ("indeed", "linkedin", "naukri", "google", "glassdoor")]   # "none" = company boards only
 DESC_MAX = 2000
 
 COLUMNS = ["first_seen", "title", "company", "location", "job_url", "date_posted", "job_type",
@@ -156,6 +158,26 @@ def main():
                 time.sleep(10)
                 continue
             st["found"] += len(rows)
+            new_rows += take(rows, q, site, seen, keys_recent, recent)
+            time.sleep(random.uniform(4, 8))   # be gentle so sites do not block us
+        log(f"done {qi + 1}/{len(queries)}: {q['q']}  (new so far {new_rows})")
+
+    # companies' own job boards (Greenhouse, Lever, Ashby, SmartRecruiters)
+    if os.environ.get("BOARDS", "yes") == "yes":
+        try:
+            brows = board_rows(TODAY, log)
+            nb = take(brows, {"q": "company board"}, "company board", seen, keys_recent, recent)
+            new_rows += nb
+            status["boards"] = {"found": len(brows), "new": nb}
+        except Exception as e:
+            log(f"boards failed: {clean(e, 200)}")
+            status["boards"] = {"error": clean(e, 200)}
+    finish(recent, seen, status, new_rows)
+
+
+def take(rows, q, site, seen, keys_recent, recent):
+    new_rows = 0
+    if True:
             for r in rows:
                 title, company = clean(r.get("title")), clean(r.get("company"))
                 url = clean(r.get("job_url_direct")) or clean(r.get("job_url"))
@@ -190,9 +212,10 @@ def main():
                     "job_function": clean(r.get("job_function"), 100), "vacancy_count": clean(r.get("vacancy_count"), 20),
                 })
                 new_rows += 1
-            time.sleep(random.uniform(4, 8))   # be gentle so sites do not block us
-        log(f"done {qi + 1}/{len(queries)}: {q['q']}  (new so far {new_rows})")
+    return new_rows
 
+
+def finish(recent, seen, status, new_rows):
     cutoff = (TODAY - timedelta(days=KEEP_DAYS)).isoformat()
     recent = [r for r in recent if r["first_seen"] >= cutoff
               and not too_senior(r["title"], r.get("description", ""), r["job_url"])]
