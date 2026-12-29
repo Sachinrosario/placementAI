@@ -136,7 +136,7 @@ def jobs_of(b):
             off += 100
             if off >= (d.get("totalFound") or 0):
                 break
-    rows = [r for r in rows if not re.search(r"\b(II|III|IV|staff|senior|sr|lead|principal|manager|director|head)\b", r.get("title") or "", re.I)]
+    rows = [r for r in rows if not re.search(r"\b(II|III|IV|staff|senior|sr|lead|principal|manager|director|head|architect|consultant|specialist 2|engineer 2|expert)\b|\d+\s*\+?\s*(?:to|-|–)?\s*\d*\s*\+?\s*(?:yrs?|years?|y)\b", r.get("title") or "", re.I)]
     for r in rows:
         r["site"] = "company board (" + ats + ")"
     return [r for r in rows if r.get("title") and r.get("job_url")]
