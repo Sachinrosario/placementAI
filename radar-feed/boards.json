@@ -1,0 +1,239 @@
+{
+ "built": "2026-12-29",
+ "boards": {
+  "Groww": {
+   "ats": "greenhouse",
+   "token": "groww",
+   "name": "Groww",
+   "jobs": 8
+  },
+  "Meesho": {
+   "ats": "lever",
+   "token": "meesho",
+   "name": "Meesho",
+   "jobs": 63
+  },
+  "Swiggy": {
+   "ats": "smartrecruiters",
+   "token": "swiggy",
+   "name": "Swiggy",
+   "jobs": 124
+  },
+  "CRED": {
+   "ats": "lever",
+   "token": "cred",
+   "name": "CRED",
+   "jobs": 15
+  },
+  "Freshworks": {
+   "ats": "smartrecruiters",
+   "token": "freshworks",
+   "name": "Freshworks",
+   "jobs": 116
+  },
+  "Unacademy": {
+   "ats": "smartrecruiters",
+   "token": "unacademy",
+   "name": "Unacademy",
+   "jobs": 3
+  },
+  "Zeta": {
+   "ats": "lever",
+   "token": "zeta",
+   "name": "Zeta",
+   "jobs": 31
+  },
+  "Slice": {
+   "ats": "greenhouse",
+   "token": "slice",
+   "name": "Slice",
+   "jobs": 5
+  },
+  "Cars24": {
+   "ats": "smartrecruiters",
+   "token": "cars24",
+   "name": "Cars24",
+   "jobs": 1
+  },
+  "Paytm": {
+   "ats": "lever",
+   "token": "paytm",
+   "name": "Paytm",
+   "jobs": 187
+  },
+  "InMobi": {
+   "ats": "greenhouse",
+   "token": "inmobi",
+   "name": "InMobi",
+   "jobs": 55
+  },
+  "Druva": {
+   "ats": "greenhouse",
+   "token": "druva",
+   "name": "Druva",
+   "jobs": 19
+  },
+  "Atlan": {
+   "ats": "ashby",
+   "token": "atlan",
+   "name": "Atlan",
+   "jobs": 6
+  },
+  "Mindtickle": {
+   "ats": "lever",
+   "token": "mindtickle",
+   "name": "Mindtickle",
+   "jobs": 16
+  },
+  "Whatfix": {
+   "ats": "smartrecruiters",
+   "token": "whatfix",
+   "name": "Whatfix",
+   "jobs": 1
+  },
+  "HackerRank": {
+   "ats": "greenhouse",
+   "token": "hackerrank",
+   "name": "HackerRank",
+   "jobs": 31
+  },
+  "Bosch Group": {
+   "ats": "smartrecruiters",
+   "token": "boschgroup",
+   "name": "Bosch Group",
+   "jobs": 3867
+  },
+  "BoschGroup": {
+   "ats": "smartrecruiters",
+   "token": "boschgroup",
+   "name": "BoschGroup",
+   "jobs": 3867
+  },
+  "Sodexo": {
+   "ats": "smartrecruiters",
+   "token": "sodexo",
+   "name": "Sodexo",
+   "jobs": 153
+  },
+  "TCS": {
+   "ats": "greenhouse",
+   "token": "tcs",
+   "name": "TCS",
+   "jobs": 95
+  },
+  "ServiceNow": {
+   "ats": "smartrecruiters",
+   "token": "servicenow",
+   "name": "ServiceNow",
+   "jobs": 1
+  },
+  "Databricks": {
+   "ats": "greenhouse",
+   "token": "databricks",
+   "name": "Databricks",
+   "jobs": 700
+  },
+  "Snowflake": {
+   "ats": "ashby",
+   "token": "snowflake",
+   "name": "Snowflake",
+   "jobs": 391
+  },
+  "Rubrik": {
+   "ats": "greenhouse",
+   "token": "rubrik",
+   "name": "Rubrik",
+   "jobs": 233
+  },
+  "Zscaler": {
+   "ats": "greenhouse",
+   "token": "zscaler",
+   "name": "Zscaler",
+   "jobs": 310
+  },
+  "Okta": {
+   "ats": "greenhouse",
+   "token": "okta",
+   "name": "Okta",
+   "jobs": 308
+  },
+  "Twilio": {
+   "ats": "greenhouse",
+   "token": "twilio",
+   "name": "Twilio",
+   "jobs": 111
+  },
+  "Stripe": {
+   "ats": "greenhouse",
+   "token": "stripe",
+   "name": "Stripe",
+   "jobs": 720
+  },
+  "Grab": {
+   "ats": "smartrecruiters",
+   "token": "grab",
+   "name": "Grab",
+   "jobs": 410
+  },
+  "Airbnb": {
+   "ats": "greenhouse",
+   "token": "airbnb",
+   "name": "Airbnb",
+   "jobs": 198
+  },
+  "Bounce": {
+   "ats": "ashby",
+   "token": "bounce",
+   "name": "Bounce",
+   "jobs": 8
+  },
+  "Navi": {
+   "ats": "ashby",
+   "token": "navi",
+   "name": "Navi",
+   "jobs": 5
+  },
+  "Upstox": {
+   "ats": "smartrecruiters",
+   "token": "upstox",
+   "name": "Upstox",
+   "jobs": 1
+  },
+  "Scaler": {
+   "ats": "ashby",
+   "token": "scaler",
+   "name": "Scaler",
+   "jobs": 3
+  },
+  "NoBroker": {
+   "ats": "smartrecruiters",
+   "token": "nobroker",
+   "name": "NoBroker",
+   "jobs": 1
+  },
+  "Eurofins": {
+   "ats": "smartrecruiters",
+   "token": "eurofins",
+   "name": "Eurofins",
+   "jobs": 2665
+  },
+  "SGS": {
+   "ats": "smartrecruiters",
+   "token": "sgs",
+   "name": "SGS",
+   "jobs": 3154
+  },
+  "Continental": {
+   "ats": "smartrecruiters",
+   "token": "continental",
+   "name": "Continental",
+   "jobs": 534
+  },
+  "Pocket FM": {
+   "ats": "lever",
+   "token": "pocketfm",
+   "name": "Pocket FM",
+   "jobs": 9
+  }
+ }
+}
