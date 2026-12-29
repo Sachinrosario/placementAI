@@ -236,7 +236,8 @@ function cloudLogic(inp){
   fs.writeFileSync(W('writes.json'), JSON.stringify(writes, null, 1));
   fs.writeFileSync(W('email_body.txt'), r.outbox.body);
   const sha = crypto.createHash('sha256').update(r.outbox.body).digest('hex');
-  const meta = { send: !!(r.outbox.count && r.outbox.body && /@/.test(r.outbox.to)), to: r.outbox.to, subject: r.outbox.subject, count: r.outbox.count,
+  const MIN_SEND = +(process.env.MIN_SEND || 20);   // fewer new jobs than this: wait, they add up for the next day
+  const meta = { min_send: MIN_SEND, send: !!(r.outbox.count >= MIN_SEND && r.outbox.body && /@/.test(r.outbox.to)), to: r.outbox.to, subject: r.outbox.subject, count: r.outbox.count,
     bytes: Buffer.byteLength(r.outbox.body), sha256: sha, body_file: path.resolve(W('email_body.txt')), ids_count: r.outbox.ids.length };
   fs.writeFileSync(W('email_meta.json'), JSON.stringify(meta, null, 1));
   console.log(JSON.stringify({ step: 'finish', ...r.n, writes: writes.length, newJobs: Object.keys(state.newDocs).length, email: meta }, null, 1));

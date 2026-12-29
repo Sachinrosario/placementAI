@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add radar-feed/jobs.csv radar-feed/recent.json radar-feed/seen.json radar-feed/status.json radar-feed/alive.csv radar-feed/track.json radar-feed/boards.json
+          git add radar-feed/jobs.csv radar-feed/recent.json radar-feed/seen.json radar-feed/status.json radar-feed/alive.csv radar-feed/track.json radar-feed/boards.json radar-feed/queries.json radar-feed/query_stats.json
           git diff --cached --quiet || git commit -m "Radar feed $(TZ=Asia/Kolkata date +%F)"
           git pull --rebase --quiet || true
           git push

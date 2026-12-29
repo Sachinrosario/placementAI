@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 from jobspy import scrape_jobs
 from boards import board_rows
+from learn import Learner, degree_of
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -139,6 +140,11 @@ def main():
         status["sites"][s] = {"calls": 0, "found": 0, "errors": 0, "last_error": ""}
 
     keys_recent = {r["_key"] for r in recent}
+    learner = Learner(TODAY)
+    queries, resting = learner.plan(queries)
+    all_queries = load_json("queries.json", [])
+    status["resting"] = resting
+    start_len = len(recent)
     new_rows = 0
     blocked = {s: 0 for s in SITES}
     for qi, q in enumerate(queries):
@@ -158,7 +164,10 @@ def main():
                 time.sleep(10)
                 continue
             st["found"] += len(rows)
-            new_rows += take(rows, q, site, seen, keys_recent, recent)
+            before = len(recent)
+            got = take(rows, q, site, seen, keys_recent, recent)
+            new_rows += got
+            learner.note(q, len(rows), sum(1 for r in recent[before:] if degree_of(r["title"])))
             time.sleep(random.uniform(4, 8))   # be gentle so sites do not block us
         log(f"done {qi + 1}/{len(queries)}: {q['q']}  (new so far {new_rows})")
 
@@ -172,6 +181,10 @@ def main():
         except Exception as e:
             log(f"boards failed: {clean(e, 200)}")
             status["boards"] = {"error": clean(e, 200)}
+    try:
+        status["learning"] = learner.close(all_queries, recent[start_len:])
+    except Exception as e:
+        log(f"learning failed: {clean(e, 200)}")
     finish(recent, seen, status, new_rows)
 
 

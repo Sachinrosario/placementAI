@@ -1,0 +1,66 @@
+{
+ "exclude": "dentist|dental|doctor|physician|surgeon|\\bnurs(e|es|ing)\\b|\\bgnm\\b|\\banm\\b|midwife|\\bot\\b|operation\\s+theat|ot\\s+(technician|assistant|helper)|ward\\s*boy|patient\\s+care|physiotherap|occupational\\s+therap|pharmacist|radiolog|x-?ray|sonograph|anaesth|anesth|dialysis|optometr|phlebotom|caretaker|nanny|\\bcook\\b|\\bchef\\b|kitchen|housekeep|steward|waiter|\\bdriver\\b|delivery\\s+(boy|executive|partner|associate)|\\brider\\b|security\\s+guard|bouncer|electrician|plumber|welder|fitter|machinist|mechanic\\b|\\biti\\b|\\bcnc\\b|\\bvmc\\b|carpenter|\\bmason\\b|painter|tailor|beautician|salon|\\bspa\\b|gym\\s+trainer|fitness\\s+trainer|yoga\\s+instructor|site\\s+engineer|civil\\s+engineer|mechanical\\s+engineer|electrical\\s+engineer|\\barchitect\\b|autocad|draughts|draftsman|lineman|\\bhelper\\b|\\bpeon\\b|office\\s+boy|\\bpacker\\b|\\bloader\\b|picker|graduate\\s+engineer\\s+trainee|\\bget\\b|\\bb\\.?\\s?tech\\b|\\bb\\.?\\s?e\\b(?!\\w)|\\bmbbs\\b|\\bbds\\b|\\bbams\\b|\\bbhms\\b|assistant\\s+professor|lecturer|head\\s+of\\s+the\\s+department|medical\\s+lab|\\blab\\s+technician|veterinar|therapist|dietitian|dietician|nutritionist|\\bb\\.?\\s?ed\\b|teaching|teacher|article\\s+(trainee|assistant)|interpreter|assembly|design\\s+engineer|engineer\\s+trainee|trainee\\s+engineer|clinical\\s+research|\\bmep\\b|sales\\s+engineer|italian|german\\s+language|japanese\\s+language|french\\s+language",
+ "subjects": [
+  {
+   "label": "B.Sc. Physics",
+   "deg": "BSc",
+   "re": "physic|instrumentation|calibration|optic(al|s)|metrolog|electronics\\s+(lab|test|technician|trainee)|radiation\\s+safety|\\bndt\\b"
+  },
+  {
+   "label": "B.Sc. Chemistry",
+   "deg": "BSc",
+   "re": "chemist|chemistry|\\bqc\\b|quality\\s+control|qa\\s+(chemist|officer|executive|associate)|quality\\s+assurance\\s+(officer|executive|associate|chemist)|analytical|hplc|\\br\\s?&\\s?d\\b|formulation|production\\s+(chemist|officer|trainee)|lab(oratory)?\\s+(assistant|analyst|chemist|trainee|executive)|pharmacovigilance|regulatory\\s+affairs|drug\\s+safety|petrochem|polymer|paint|quality\\s+assurance\\s+and\\s+control"
+  },
+  {
+   "label": "B.Sc. Botany",
+   "deg": "BSc",
+   "re": "botan|\\bplant\\b|tissue\\s+culture|horticult|\\bagri|agro|\\bseed|nursery\\s+(assistant|supervisor)|herbarium|biotech|microbio|\\bfarm|\\bcrop|forestry|life\\s+science"
+  },
+  {
+   "label": "B.Sc. Environmental Science",
+   "deg": "BSc",
+   "re": "environment|\\behs\\b|\\bhse\\b|safety\\s+officer|sustainab|\\besg\\b|\\bgis\\b|remote\\s+sensing|waste|pollution|water\\s+(testing|quality|treatment)|\\bstp\\b|\\betp\\b|ecolog|wildlife|conservation|climate|carbon|energy\\s+audit|\\bcsr\\b|social\\s+impact|\\bimpact\\s+(intern|fellow|associate|analyst)|community\\s+(intern|development|engagement|outreach|mobili[sz]er)|\\bngo\\b|rural\\s+development|livelihood"
+  },
+  {
+   "label": "B.Sc. Mathematics",
+   "deg": "BSc",
+   "re": "\\bmath|statistic|actuar|data\\s+analy|quantitative"
+  },
+  {
+   "label": "BCA",
+   "deg": "BCA",
+   "re": "software|developer|programmer|coder|\\btester\\b|testing|qa\\s+(engineer|tester|analyst)|\\bit\\s+(support|executive|admin|associate|trainee|intern)|systems?\\s+admin|desktop\\s+admin|\\bweb\\b|front\\s?-?end|back\\s?-?end|full\\s?-?stack|app\\s+develop|android|\\bios\\b|java|python|php|\\.net|\\bsql\\b|database|cloud|devops|network\\s+(admin|support|engineer)|cyber|\\bsoc\\b|\\bui\\b|\\bux\\b|technical\\s+support|desktop\\s+support|help\\s?desk|\\berp\\b|\\bsap\\b|\\bcrm\\b|\\bsde\\b|implementation\\s+(associate|engineer|executive)|automation"
+  },
+  {
+   "label": "BCA AI & ML",
+   "deg": "BCA",
+   "re": "\\bai\\b|artificial\\s+intelligence|machine\\s+learning|\\bml\\b|data\\s+scien|deep\\s+learning|\\bnlp\\b|computer\\s+vision|prompt|generative|data\\s+annotat|ai\\s+trainer|\\bllm\\b|mach[a-z]*\\s+learning"
+  },
+  {
+   "label": "B.A. Journalism",
+   "deg": "BA",
+   "re": "journalis|reporter|\\bnews|editor|copy\\s?-?writ|content\\s+(writ|creat|moderat)|\\bmedia\\b|anchor|public\\s+relations|\\bpr\\s+(executive|associate|intern)|social\\s+media|video\\s+edit|scriptwrit|script\\s+writ|proofread|translat|\\bblog|article\\s+writ|technical\\s+writ|proof\\s?-?read|subtitl"
+  },
+  {
+   "label": "B.A. History",
+   "deg": "BA",
+   "re": "histor|museum|archiv|heritage|archaeolog|tour\\s+guide|tourism|cultural|librar"
+  },
+  {
+   "label": "B.A. Economics",
+   "deg": "BA",
+   "re": "econom|policy|research\\s+associate|market\\s+research|financial\\s+analyst|investment|equity|credit\\s+analyst|\\bkyc\\b|\\baml\\b"
+  },
+  {
+   "label": "BBA",
+   "deg": "BBA",
+   "re": "management\\s+trainee|business\\s+development|\\bbd[ae]?\\b|\\bsales\\b|marketing|\\bbrand|\\bhr\\b|human\\s+resource|recruit|talent\\s+acquisition|operations\\s+(executive|associate|trainee|analyst|manager|intern)|office\\s+(executive|administrator|coordinator)|admin\\s+(executive|associate|assistant)|client\\s+servic\\w*\\s+(executive|associate)|onboarding\\s+(executive|associate)|customer\\s+success|relationship\\s+(manager|officer|executive)|account\\s+(manager|executive)|\\bretail|store\\s+(manager|executive|trainee)|supply\\s+chain|logistics|procurement|purchase|e-?commerce|category\\s+(executive|associate)|event|hospitality|hotel|front\\s+office|project\\s+coordinator|founder'?s\\s+office|lead\\s*gen|leads?\\s+(executive|associate)|admission|field\\s+(executive|sales|officer)|\\bsale\\b|bussiness|developement|travel\\s+consultant|corporate\\s+relations|merchandis|key\\s+account|\\bseo\\b|stores?\\s+executive|fundrais"
+  },
+  {
+   "label": "B.Com.",
+   "deg": "BCom",
+   "re": "account|tally|\\bgst\\b|\\btax\\b|audit|billing|invoic|payroll|financ|\\bbank|treasury|\\bfund\\b|payable|receivable|reconcil|ledger|\\br2r\\b|\\bp2p\\b|\\bo2c\\b|order\\s+to\\s+cash|procure\\s+to\\s+pay|insurance|stock\\s+brok|broking|cost\\s+account|cashier|collection|credit\\s+(associate|executive|officer)|company\\s+secretary|article\\s+assistant|branch\\s+officer|\\bca\\b|loan|compliance|finops"
+  }
+ ],
+ "general": "customer\\s+(support|service|care|relation)|tele\\s?-?call|tele\\s?-?sales|voice\\s+process|non-?voice|chat\\s+support|email\\s+support|\\bbpo\\b|back\\s?-?office|data\\s+entry|process\\s+(associate|executive|trainee)|front\\s+desk|receptionist|coordinator|executive\\s+assistant|voice\\s+support|support\\s+(associate|executive|specialist)|leads?\\s+caller|\\bcaller\\b|query\\s+management|quality\\s+analyst|\\bcsa\\b|international\\s+voice|seller\\s+support|client\\s+service|non\\s+voice|talecaller|verification\\s+executive|office\\s+assistant"
+}
