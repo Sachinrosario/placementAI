@@ -1,62 +1,323 @@
 [
-  {"q": "chemist fresher", "s": "BSc"},
-  {"q": "QC chemist trainee", "s": "BSc"},
-  {"q": "physics graduate fresher", "s": "BSc"},
-  {"q": "botany fresher", "s": "BSc"},
-  {"q": "environmental science fresher", "s": "BSc"},
-  {"q": "EHS trainee", "s": "BSc"},
-  {"q": "statistics fresher", "s": "BSc"},
-  {"q": "software developer fresher", "s": "BCA"},
-  {"q": "AI ML fresher", "s": "BCA"},
-  {"q": "IT support fresher", "s": "BCA"},
-  {"q": "journalism fresher", "s": "BA"},
-  {"q": "content writer fresher", "s": "BA"},
-  {"q": "economics graduate fresher", "s": "BA"},
-  {"q": "history graduate fresher", "s": "BA"},
-  {"q": "management trainee", "s": "BBA"},
-  {"q": "business development fresher", "s": "BBA"},
-  {"q": "HR fresher", "s": "BBA"},
-  {"q": "accounts fresher", "s": "BCom"},
-  {"q": "internship"},
-  {"q": "fresher", "remote": true},
-  {"q": "TCS fresher"},
-  {"q": "Infosys fresher"},
-  {"q": "Wipro fresher"},
-  {"q": "Cognizant fresher"},
-  {"q": "Accenture fresher"},
-  {"q": "Capgemini fresher"},
-  {"q": "Tech Mahindra fresher"},
-  {"q": "HCLTech fresher"},
-  {"q": "IBM fresher"},
-  {"q": "Genpact fresher"},
-  {"q": "Concentrix fresher"},
-  {"q": "Teleperformance fresher"},
-  {"q": "Amazon fresher"},
-  {"q": "Flipkart fresher"},
-  {"q": "ICICI Bank fresher"},
-  {"q": "HDFC Bank fresher"},
-  {"q": "Axis Bank fresher"},
-  {"q": "Deloitte fresher"},
-  {"q": "EY fresher"},
-  {"q": "KPMG fresher"},
-  {"q": "Deutsche Bank fresher"},
-  {"q": "Wells Fargo fresher"},
-  {"q": "Goldman Sachs fresher"},
-  {"q": "JP Morgan fresher"},
-  {"q": "Mphasis fresher"},
-  {"q": "LTIMindtree fresher"},
-  {"q": "customer support fresher", "s": "BA"},
-  {"q": "telecaller fresher", "s": "BA"},
-  {"q": "sales executive fresher", "s": "BBA"},
-  {"q": "digital marketing fresher", "s": "BBA"},
-  {"q": "operations executive fresher", "s": "BBA"},
-  {"q": "graduate trainee", "s": "BBA"},
-  {"q": "GST accounts executive fresher", "s": "BCom"},
-  {"q": "banking fresher", "s": "BCom"},
-  {"q": "data analyst fresher", "s": "BSc"},
-  {"q": "lab assistant", "s": "BSc"},
-  {"q": "pharmacovigilance fresher", "s": "BSc"},
-  {"q": "GIS analyst fresher", "s": "BSc"},
-  {"q": "technical support engineer fresher", "s": "BCA"},
-  {"q": "software tester fresher", "s": "BCA"}
+ {
+  "q": "chemist fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "QC chemist trainee",
+  "s": "BSc"
+ },
+ {
+  "q": "physics graduate fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "botany fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "environmental science fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "EHS trainee",
+  "s": "BSc"
+ },
+ {
+  "q": "statistics fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "software developer fresher",
+  "s": "BCA"
+ },
+ {
+  "q": "AI ML fresher",
+  "s": "BCA"
+ },
+ {
+  "q": "IT support fresher",
+  "s": "BCA"
+ },
+ {
+  "q": "journalism fresher",
+  "s": "BA"
+ },
+ {
+  "q": "content writer fresher",
+  "s": "BA"
+ },
+ {
+  "q": "economics graduate fresher",
+  "s": "BA"
+ },
+ {
+  "q": "history graduate fresher",
+  "s": "BA"
+ },
+ {
+  "q": "management trainee",
+  "s": "BBA"
+ },
+ {
+  "q": "business development fresher",
+  "s": "BBA"
+ },
+ {
+  "q": "HR fresher",
+  "s": "BBA"
+ },
+ {
+  "q": "accounts fresher",
+  "s": "BCom"
+ },
+ {
+  "q": "internship"
+ },
+ {
+  "q": "fresher",
+  "remote": true
+ },
+ {
+  "q": "TCS fresher"
+ },
+ {
+  "q": "Infosys fresher"
+ },
+ {
+  "q": "Wipro fresher"
+ },
+ {
+  "q": "Cognizant fresher"
+ },
+ {
+  "q": "Accenture fresher"
+ },
+ {
+  "q": "Capgemini fresher"
+ },
+ {
+  "q": "Tech Mahindra fresher"
+ },
+ {
+  "q": "HCLTech fresher"
+ },
+ {
+  "q": "IBM fresher"
+ },
+ {
+  "q": "Genpact fresher"
+ },
+ {
+  "q": "Concentrix fresher"
+ },
+ {
+  "q": "Teleperformance fresher"
+ },
+ {
+  "q": "Amazon fresher"
+ },
+ {
+  "q": "Flipkart fresher"
+ },
+ {
+  "q": "ICICI Bank fresher"
+ },
+ {
+  "q": "HDFC Bank fresher"
+ },
+ {
+  "q": "Axis Bank fresher"
+ },
+ {
+  "q": "Deloitte fresher"
+ },
+ {
+  "q": "EY fresher"
+ },
+ {
+  "q": "KPMG fresher"
+ },
+ {
+  "q": "Deutsche Bank fresher"
+ },
+ {
+  "q": "Wells Fargo fresher"
+ },
+ {
+  "q": "Goldman Sachs fresher"
+ },
+ {
+  "q": "JP Morgan fresher"
+ },
+ {
+  "q": "Mphasis fresher"
+ },
+ {
+  "q": "LTIMindtree fresher"
+ },
+ {
+  "q": "customer support fresher",
+  "s": "BA"
+ },
+ {
+  "q": "telecaller fresher",
+  "s": "BA"
+ },
+ {
+  "q": "sales executive fresher",
+  "s": "BBA"
+ },
+ {
+  "q": "digital marketing fresher",
+  "s": "BBA"
+ },
+ {
+  "q": "operations executive fresher",
+  "s": "BBA"
+ },
+ {
+  "q": "graduate trainee",
+  "s": "BBA"
+ },
+ {
+  "q": "GST accounts executive fresher",
+  "s": "BCom"
+ },
+ {
+  "q": "banking fresher",
+  "s": "BCom"
+ },
+ {
+  "q": "data analyst fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "lab assistant",
+  "s": "BSc"
+ },
+ {
+  "q": "pharmacovigilance fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "GIS analyst fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "technical support engineer fresher",
+  "s": "BCA"
+ },
+ {
+  "q": "software tester fresher",
+  "s": "BCA"
+ },
+ {
+  "q": "sustainability intern",
+  "s": "BSc"
+ },
+ {
+  "q": "ESG intern",
+  "s": "BSc"
+ },
+ {
+  "q": "environmental intern",
+  "s": "BSc"
+ },
+ {
+  "q": "GIS intern",
+  "s": "BSc"
+ },
+ {
+  "q": "climate intern",
+  "s": "BSc"
+ },
+ {
+  "q": "CSR intern",
+  "s": "BSc"
+ },
+ {
+  "q": "social impact intern",
+  "s": "BSc"
+ },
+ {
+  "q": "chemistry intern",
+  "s": "BSc"
+ },
+ {
+  "q": "biotech intern",
+  "s": "BSc"
+ },
+ {
+  "q": "botany intern",
+  "s": "BSc"
+ },
+ {
+  "q": "physics intern",
+  "s": "BSc"
+ },
+ {
+  "q": "mathematics intern",
+  "s": "BSc"
+ },
+ {
+  "q": "statistics intern",
+  "s": "BSc"
+ },
+ {
+  "q": "lab intern",
+  "s": "BSc"
+ },
+ {
+  "q": "software developer intern",
+  "s": "BCA"
+ },
+ {
+  "q": "AI ML intern",
+  "s": "BCA"
+ },
+ {
+  "q": "web developer intern",
+  "s": "BCA"
+ },
+ {
+  "q": "python intern",
+  "s": "BCA"
+ },
+ {
+  "q": "journalism intern",
+  "s": "BA"
+ },
+ {
+  "q": "content writing intern",
+  "s": "BA"
+ },
+ {
+  "q": "economics research intern",
+  "s": "BA"
+ },
+ {
+  "q": "museum intern",
+  "s": "BA"
+ },
+ {
+  "q": "marketing intern",
+  "s": "BBA"
+ },
+ {
+  "q": "HR intern",
+  "s": "BBA"
+ },
+ {
+  "q": "business development intern",
+  "s": "BBA"
+ },
+ {
+  "q": "finance intern",
+  "s": "BCom"
+ },
+ {
+  "q": "accounts intern",
+  "s": "BCom"
+ }
 ]
