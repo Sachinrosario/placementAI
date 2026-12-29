@@ -107,7 +107,7 @@ def search(site, q):
     if site == "google":
         args["google_search_term"] = term + (" remote jobs in India since yesterday" if remote
                                              else " jobs near Bengaluru, Karnataka since yesterday")
-    if site == "indeed":
+    if site in ("indeed", "glassdoor"):
         args["country_indeed"] = "India"
     args["location"] = "India" if remote else "Bengaluru, Karnataka"
     if remote:
