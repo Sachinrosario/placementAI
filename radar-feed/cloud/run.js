@@ -7,6 +7,13 @@
    refcounter.txt (db exports, one JSON object per line), and the repo's ../jobs.csv and ../alive.csv. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const [mode, work] = process.argv.slice(2);
+if (mode === 'alertseen'){   // prints the Gmail thread ids already read, so they are not read again
+  const W0 = p => require('path').join(work, p);
+  const line = require('fs').readFileSync(W0('autosearch.txt'), 'utf8').split('\n').find(l => l.includes('{'));
+  const d = line ? JSON.parse(line.slice(line.indexOf('{'))).data || {} : {};
+  console.log(JSON.stringify(d.alertSeen || []));
+  process.exit(0);
+}
 if (!['prepare', 'finish'].includes(mode) || !work) { console.error('usage: node run.js prepare|finish <workdir>'); process.exit(2); }
 const W = p => path.join(work, p);
 const FEED_DIR = path.join(__dirname, '..');
@@ -98,6 +105,20 @@ function cloudLogic(inp){
       if (!batch.has(k)) batch.set(k, raw);
     });
     batch.forEach(raw => { const j = normalise(raw, detectStreams((raw.title || '') + ' ' + (raw.description || ''))); S.newDocs[j.id] = j; added++; });
+    /* job-alert emails (Internshala, Unstop, LinkedIn, Naukri, Foundit...) read by Claude into alert_rows.json */
+    let aAdded = 0, aSkip = 0;
+    const known2 = new Map(live().map(j => [keyOf(j), j]));
+    (inp.alertRows || []).forEach(r => {
+      const raw = { title: r.title, company: r.company, location: r.location || '', job_url: r.url || r.job_url || '', date_posted: r.date_posted || '',
+        job_type: r.job_type || '', site: r.site || 'Job-alert email', description: r.description || '' };
+      if (!raw.title || !raw.company || isBlockedCompany(raw.company) || scopeOf(raw).out || (AUTO.hideSenior !== false && seniorReason(raw))){ aSkip++; return; }
+      if (raw.location && !/bengaluru|bangalore|karnataka|remote|work from home|anywhere|^\s*india\s*$/i.test(raw.location)){ aSkip++; return; }
+      const k = keyOf(raw);
+      if (known2.has(k) || blocked.has(k)) { aSkip++; return; }
+      const j = normalise(raw, detectStreams(raw.title)); S.newDocs[j.id] = j; known2.set(k, j); aAdded++;
+    });
+    if (inp.alertSeen && inp.alertSeen.length) AUTO.alertSeen = Array.from(new Set((AUTO.alertSeen || []).concat(inp.alertSeen))).slice(-300);
+    n.alertEmails = { emailsRead: (inp.alertSeen || []).length, jobsInThem: (inp.alertRows || []).length, added: aAdded, skipped: aSkip };
     if (newest) { AUTO.feedSince = newest; AUTO.feedNewest = newest; }
     AUTO.feedLastRead = new Date().toISOString();
     n.feed = { inList: rows.length, notReadBefore: list.length, added, hiddenSenior: senior, outOfScope: scope, outsideBengaluru: away, listUpdated: newest };
@@ -212,6 +233,8 @@ function cloudLogic(inp){
     fillCap: process.env.FILL_CAP || 15 };
   if (mode === 'prepare'){
     inp.feedVals = csvArrays(fs.readFileSync(path.join(FEED_DIR, 'jobs.csv'), 'utf8'));
+    const rj = f => fs.existsSync(W(f)) ? JSON.parse(fs.readFileSync(W(f), 'utf8')) : [];
+    inp.alertRows = rj('alert_rows.json'); inp.alertSeen = rj('alert_seen.json');
     inp.aliveVals = fs.existsSync(path.join(FEED_DIR, 'alive.csv')) ? csvArrays(fs.readFileSync(path.join(FEED_DIR, 'alive.csv'), 'utf8')) : [];
   } else inp.fills = fs.existsSync(W('fills.json')) ? JSON.parse(fs.readFileSync(W('fills.json'), 'utf8')) : [];
   const r = await ctx.__cloud(inp);
