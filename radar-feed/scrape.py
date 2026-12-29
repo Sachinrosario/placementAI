@@ -187,7 +187,7 @@ def take(rows, q, site, seen, keys_recent, recent):
                 loc = clean(r.get("location"))
                 if q.get("remote") and not loc:
                     loc = "Remote"
-                if loc and not LOCAL.search(loc) and not q.get("remote"):
+                if loc and not LOCAL.search(loc):   # remote searches too: a Gurugram office job is not remote
                     continue
                 if too_senior(title, desc, url):
                     continue

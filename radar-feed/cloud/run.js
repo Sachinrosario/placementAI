@@ -1,0 +1,243 @@
+/* Freshers Placement Radar — cloud daily run.
+   Runs the radar page's OWN script (read fresh from the artifact each morning) with a stand-in page,
+   so the programme filter, degree rules, archive rules and email layout are exactly the page's.
+   node run.js prepare <workdir>   reads exports, adds feed jobs, applies open check, writes fill_todo.json
+   node run.js finish  <workdir>   merges Claude's fills.json, builds the email, writes writes.json + out/*.json
+   Files expected in <workdir>: radar.html, jobs.txt, autosearch.txt, blocked.txt, emailed.txt, outbox.txt,
+   refcounter.txt (db exports, one JSON object per line), and the repo's ../jobs.csv and ../alive.csv. */
+const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
+const [mode, work] = process.argv.slice(2);
+if (!['prepare', 'finish'].includes(mode) || !work) { console.error('usage: node run.js prepare|finish <workdir>'); process.exit(2); }
+const W = p => path.join(work, p);
+const FEED_DIR = path.join(__dirname, '..');
+
+function readExport(file){
+  if (!fs.existsSync(W(file))) return [];
+  return fs.readFileSync(W(file), 'utf8').split('\n').map(l => { const i = l.indexOf('{'); if (i < 0) return null; try { return JSON.parse(l.slice(i)); } catch(e){ return null; } })
+    .filter(x => x && (x.id || x.data));
+}
+function one(file){ const r = readExport(file); return r[0] || null; }
+function csvArrays(text){
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === ','){ row.push(cell); cell = ''; }
+    else if (c === '\n'){ row.push(cell); rows.push(row); row = []; cell = ''; } else if (c !== '\r') cell += c;
+  }
+  if (cell.length || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+
+/* ---- stand-in page ---- */
+function fakeEl(){
+  const store = {};
+  return new Proxy(function(){}, {
+    get(t, k){
+      if (k in store) return store[k];
+      if (k === 'classList') return { add(){}, remove(){}, toggle(){}, contains(){ return false; } };
+      if (k === 'style' || k === 'dataset') return (store[k] = {});
+      if (k === 'value' || k === 'textContent' || k === 'innerHTML') return '';
+      if (k === 'files') return [];
+      if (k === 'querySelectorAll') return () => [];
+      if (k === 'querySelector' || k === 'closest') return () => fakeEl();
+      if (k === Symbol.toPrimitive) return () => '';
+      return () => fakeEl();
+    },
+    set(t, k, v){ store[k] = v; return true; },
+    apply(){ return fakeEl(); }
+  });
+}
+const doc = { getElementById: () => fakeEl(), querySelector: () => fakeEl(), querySelectorAll: () => [], createElement: () => fakeEl(), addEventListener(){}, body: fakeEl() };
+const LOG = [];
+const ctx = { console, document: doc, setTimeout: (f) => 0, setInterval: () => 0, clearTimeout(){}, Date, Math, JSON, URL, Promise, Map, Set, Array, Object, String, Number, RegExp, Boolean, Error, isNaN, encodeURIComponent, decodeURIComponent, navigator: {}, location: { href: '' }, localStorage: { getItem(){ return null; }, setItem(){} }, confirm: () => false, alert(){}, FileReader: function(){}, Blob: function(){} };
+ctx.Buffer = Buffer; ctx.window = ctx; ctx.globalThis = ctx; ctx.addEventListener = () => {};
+
+const html = fs.readFileSync(W('radar.html'), 'utf8');
+const a = html.indexOf('<script>'), b = html.lastIndexOf('</script>');
+let code = html.slice(a + 8, b).replace(/\nboot\(\);\s*$/, '\n');
+code += '\n;globalThis.__cloud = async (inp) => { return await (' + cloudLogic.toString() + ')(inp); };\n';
+vm.createContext(ctx);
+vm.runInContext(code, ctx, { filename: 'radar.js' });
+
+/* ---- logic that runs inside the page's scope (names below are the page's own) ---- */
+function cloudLogic(inp){
+  return (async () => {
+  toast = () => {}; logLine = (k, v) => inp.log.push(k + ': ' + v); renderRecruiterChips = () => {}; render = () => {};
+  const today = inp.today;
+  AUTO = Object.assign(AUTO, inp.auto || {});
+  AUTO.terms = normaliseTermsShape(AUTO.terms);
+  if (!AUTO.archive21){ AUTO.archive21 = 1; if (!AUTO.archiveDays || +AUTO.archiveDays === 30) AUTO.archiveDays = 21; }
+  if (!AUTO.enrich40){ AUTO.enrich40 = 1; if (AUTO.enrichDaily == null || +AUTO.enrichDaily === 15) AUTO.enrichDaily = 40; }
+  BLOCKED = inp.blocked || [];
+  const S = inp.state;                       // patches[id], newDocs{id:doc}
+  const base = inp.jobs.map(x => Object.assign({ id: x.id }, x.data));
+  const live = () => base.concat(Object.values(S.newDocs)).map(j => Object.assign({}, j, S.patches[j.id] || {}));
+  const patch = (id, p) => { if (S.newDocs[id]) Object.assign(S.newDocs[id], p); else S.patches[id] = Object.assign(S.patches[id] || {}, p); };
+  const views = () => { const v = live(); v.forEach(j => applyScope(j)); return v; };
+  const n = {};
+
+  if (inp.mode === 'prepare'){
+    /* 1. daily feed -> new jobs (same rules as ingestRows) */
+    const rows = feedRows(inp.feedVals);
+    const newest = rows.reduce((m, r) => r._first > m ? r._first : m, '');
+    const since = AUTO.feedSince || '';
+    const list = rows.filter(r => !since || r._first >= since);
+    const knownMap = new Map(live().map(j => [keyOf(j), j])), blocked = new Set(BLOCKED), batch = new Map();
+    let added = 0, merged = 0, senior = 0, scope = 0, away = 0;
+    list.forEach(r0 => {
+      const raw = Object.assign({}, r0); delete raw._first; delete raw._hint;
+      if (!raw.title || !raw.company || isBlockedCompany(raw.company)) return;
+      if (raw.location && !/bengaluru|bangalore|karnataka|remote|work from home|anywhere|^\s*india\s*$/i.test(raw.location)){ away++; return; }
+      if (scopeOf(raw).out){ scope++; return; }
+      if (AUTO.hideSenior !== false && seniorReason(raw)){ senior++; return; }
+      const k = keyOf(raw);
+      if (blocked.has(k) || blocked.has(keyOfRaw(raw))) return;
+      const ex = knownMap.get(k);
+      if (ex) return;
+      if (!batch.has(k)) batch.set(k, raw);
+    });
+    batch.forEach(raw => { const j = normalise(raw, detectStreams((raw.title || '') + ' ' + (raw.description || ''))); S.newDocs[j.id] = j; added++; });
+    if (newest) { AUTO.feedSince = newest; AUTO.feedNewest = newest; }
+    AUTO.feedLastRead = new Date().toISOString();
+    n.feed = { inList: rows.length, notReadBefore: list.length, added, hiddenSenior: senior, outOfScope: scope, outsideBengaluru: away, listUpdated: newest };
+
+    /* 2. free open check results (alive.csv) */
+    const st = new Map(); (inp.aliveVals || []).slice(1).forEach(r => { if (r && r[0]) st.set(normUrl(r[0]), { s: r[1], d: r[2] }); });
+    let closed = 0, open = 0;
+    views().filter(j => !isArchived(j) && j.url).forEach(j => {
+      const x = st.get(normUrl(j.url)); if (!x) return;
+      if (x.s === 'closed'){ closed++; patch(j.id, { archived: true, closedReason: 'The job site shows this posting closed (checked ' + x.d + ')', lastChecked: x.d }); }
+      else if (x.s === 'open' && j.lastChecked !== x.d){ open++; patch(j.id, { lastChecked: x.d, lastOpen: x.d }); }
+    });
+    n.openCheck = { stillOpen: open, closedArchived: closed };
+
+    /* 3. degree check from the posting text, rules only (no Claude) */
+    let elig = 0;
+    views().filter(j => !isArchived(j) && !(j.elig && j.elig.basis) && j.description).forEach(j => {
+      const e = ruleElig((j.title || '') + '\n' + j.description);
+      const p = eligPatch(j, e, 'rules', false); if (p){ patch(j.id, p); elig++; }
+    });
+    n.degreeChecked = elig;
+
+    /* 4. free pattern reading of details where the posting states them */
+    let free = 0;
+    views().filter(j => !isArchived(j) && !j.enriched && j.description).forEach(j => {
+      const rd = ruleDetails(j.description, j), p = {};
+      ['contact','pkg','deadline','targetBatch','selectionProcess'].forEach(k => { if (rd[k] && (!j[k] || j[k] === NS)) p[k] = rd[k]; });
+      if (Object.keys(p).length){ patch(j.id, p); free++; }
+    });
+    n.freeDetails = free;
+
+    /* 5. priority recruiters */
+    const before = JSON.stringify(AUTO.recruiters);
+    JOBS = views(); try { updateRecruiters(today); } catch(e){}
+    n.recruitersChanged = before !== JSON.stringify(AUTO.recruiters);
+
+    /* 6. jobs for Claude to read and fill (best first) */
+    const cap = Math.min(+inp.fillCap || 15, AUTO.enrichDaily != null ? +AUTO.enrichDaily : 15);
+    const todo = views().filter(j => !isArchived(j) && !j.enriched && (j.description || '').length > 80)
+      .sort((x, y) => (jobScore(y) - jobScore(x)) || ((y.addedAt || 0) - (x.addedAt || 0))).slice(0, cap);
+    inp.fillTodo = todo.map(j => ({ id: j.id, role: j.title, company: j.company, location: j.location || '', job_type: j.jobType || '', pay_shown: j.salary || '', link: j.url || '', posting_text: String(j.description).slice(0, 5000) }));
+    AUTO.lastRun = new Date().toISOString(); AUTO.lastFound = list.length; AUTO.lastAdded = added; AUTO.lastMerged = merged;
+    return { n, auto: AUTO };
+  }
+
+  /* ---- finish ---- */
+  (inp.fills || []).forEach(o => {
+    const j = live().find(x => x.id === o.id); if (!j) return;
+    const pick = k => (o[k] == null || String(o[k]).trim() === '') ? NS : String(o[k]).trim();
+    const p = { regType: ['Full-time','Internship','Both'].includes(o.type) ? o.type : regType(j),
+      pkg: pick('package'), pkgRaw: pick('package_as_written'), eligibility: pick('eligibility'), targetBatch: pick('target_batch'),
+      deadline: pick('deadline'), contactPerson: pick('contact_person'), contact: pick('contact'), aboutCompany: pick('about_company'),
+      jobPurpose: pick('job_purpose'), selectionProcess: pick('selection_process'), regNotes: pick('notes'),
+      enriched: 'full', enrichedAt: new Date().toISOString() };
+    const rd = ruleDetails(j.description || '', j);
+    ['pkg','contact','deadline','targetBatch','selectionProcess'].forEach(k => { if (p[k] === NS && (rd[k] || (j[k] && j[k] !== NS))) p[k] = rd[k] || j[k]; });
+    patch(j.id, p);
+  });
+  n.filledByClaude = (inp.fills || []).length;
+
+  /* last email sent -> mark Shared, remember keys (same as the page's processSent) */
+  const ob = inp.outbox || {};
+  let emailed = (inp.emailed && inp.emailed.keys) || [];
+  if (ob.sentAt && ob.processedAt !== ob.sentAt){
+    const ids = new Set(ob.sentIds || ob.ids || []), day = String(ob.sentAt).slice(0, 10);
+    const keep = emailed.filter(x => x && x.d >= toISO(new Date(Date.now() - 90*864e5))), have = new Set(keep.map(x => x.k));
+    views().filter(j => ids.has(j.id)).forEach(j => {
+      const p = { emailedAt: ob.sentAt, lastShared: day, lastChannel: 'daily email', shares: (j.shares || []).concat([{ at: ob.sentAt, channel: 'daily email' }]) };
+      if (!j.status || j.status === 'new') p.status = 'shared';
+      patch(j.id, p);
+      [keyOf(j), looseKey(j) && ('L:' + looseKey(j)), normUrl(j.url) && ('U:' + normUrl(j.url))].filter(Boolean).forEach(k => { if (!have.has(k)){ have.add(k); keep.push({ k, d: day }); } });
+    });
+    emailed = keep.slice(-9000); ob.processedAt = ob.sentAt; S.emailedChanged = true;
+  }
+  const sent = new Set(emailed.map(x => x.k));
+  const wasSent = j => sent.has(keyOf(j)) || (looseKey(j) && sent.has('L:' + looseKey(j))) || (normUrl(j.url) && sent.has('U:' + normUrl(j.url)));
+  const all = views();
+  const rows = all.filter(j => !isArchived(j) && !j._out && !j.emailedAt && j.status !== 'shared' && !wasSent(j))
+    .sort((x, y) => (jobScore(y) - jobScore(x)) || ((y.addedAt || 0) - (x.addedAt || 0)));
+  let pick = collapseReposts(rows).slice(0, 400);
+  /* Ref Nos continue the register series */
+  let last = +(inp.refcounter && inp.refcounter.last) || 0;
+  pick.forEach(j => { if (!j.ref){ last++; j.ref = 'SCP/TPC/2026-27/' + String(last).padStart(3, '0'); patch(j.id, { ref: j.ref }); } });
+  S.refLast = last;
+  const firstDeg = j => STREAMS.find(s => (j.streams || []).includes(s)) || 'zz';
+  const day = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+  const build = list => {
+    const groups = [['Multi-degree (3 or more degrees)', list.filter(j => j._multi)]]
+      .concat(STREAMS.map(s => [STREAM_NAMES[s] || s, list.filter(j => !j._multi && firstDeg(j) === s)])).filter(g => g[1].length);
+    let k = 0;
+    return 'Freshers Placement Radar \u2014 Surana College, Peenya\n' + list.length + ' new fresher jobs and internships, best first, grouped by degree. Built ' + day + '.\n\n'
+      + groups.map(([name, l]) => '==== ' + name + ' (' + l.length + ') ====\n\n' + l.map(j => (++k) + '. ' + messageFor(j)).join('\n\n\u2014\u2014\u2014\n\n')).join('\n\n\n');
+  };
+  let body = pick.length ? build(pick) : '';
+  while (pick.length && Buffer.byteLength(body) > 200000){ pick = pick.slice(0, Math.floor(pick.length * 0.85)); body = build(pick); }   // database document limit
+  n.email = { jobs: pick.length, bytes: Buffer.byteLength(body) };
+  return { n, auto: AUTO, emailed, outbox: { built: new Date().toISOString(), to: (AUTO.myEmail || '').trim(), count: pick.length,
+    subject: 'Radar: ' + pick.length + ' new fresher jobs \u2014 ' + day, body, ids: pick.map(j => j.id),
+    sentAt: ob.sentAt || '', sentIds: ob.sentIds || [], processedAt: ob.processedAt || '' } };
+  })();
+}
+
+(async () => {
+  const jobs = readExport('jobs.txt');
+  const autoDoc = one('autosearch.txt'), blockedDoc = one('blocked.txt'), emailedDoc = one('emailed.txt'), outboxDoc = one('outbox.txt'), refDoc = one('refcounter.txt');
+  const today = new Date(Date.now() + 5.5*3600e3).toISOString().slice(0, 10);
+  const statePath = W('state.json');
+  const state = mode === 'prepare' ? { patches: {}, newDocs: {} } : JSON.parse(fs.readFileSync(statePath, 'utf8'));
+  if (mode === 'finish' && state.auto) autoDoc.data = state.auto;
+  const inp = { mode, today, log: [], state, jobs, auto: autoDoc && autoDoc.data, blocked: blockedDoc && blockedDoc.data && blockedDoc.data.keys,
+    emailed: emailedDoc && emailedDoc.data, outbox: outboxDoc && outboxDoc.data, refcounter: refDoc && refDoc.data,
+    fillCap: process.env.FILL_CAP || 15 };
+  if (mode === 'prepare'){
+    inp.feedVals = csvArrays(fs.readFileSync(path.join(FEED_DIR, 'jobs.csv'), 'utf8'));
+    inp.aliveVals = fs.existsSync(path.join(FEED_DIR, 'alive.csv')) ? csvArrays(fs.readFileSync(path.join(FEED_DIR, 'alive.csv'), 'utf8')) : [];
+  } else inp.fills = fs.existsSync(W('fills.json')) ? JSON.parse(fs.readFileSync(W('fills.json'), 'utf8')) : [];
+  const r = await ctx.__cloud(inp);
+  state.auto = JSON.parse(JSON.stringify(r.auto));
+  if (mode === 'prepare'){
+    fs.writeFileSync(W('fill_todo.json'), JSON.stringify(inp.fillTodo, null, 1));
+    fs.writeFileSync(statePath, JSON.stringify(state));
+    console.log(JSON.stringify({ step: 'prepare', ...r.n, toFillByClaude: inp.fillTodo.length, log: inp.log }, null, 1));
+    return;
+  }
+  /* writes for db_write_files: new jobs (set), changed jobs (update + ifVersion), store docs */
+  const out = W('out'); fs.mkdirSync(out, { recursive: true });
+  const ver = new Map(jobs.map(x => [x.id, x.version]));
+  const writes = [];
+  const put = (name, obj, op, p, v) => { const f = path.join(out, name + '.json'); fs.writeFileSync(f, JSON.stringify(obj)); writes.push(Object.assign({ op, path: p, file_path: path.resolve(f) }, v ? { ifVersion: v } : {})); };
+  Object.values(state.newDocs).forEach(d => put('new_' + d.id, Object.assign({}, d, state.patches[d.id] || {}), 'set', 'jobs/' + d.id));
+  Object.entries(state.patches).forEach(([id, p]) => { if (!state.newDocs[id] && ver.has(id)) put('upd_' + id, p, 'update', 'jobs/' + id, ver.get(id)); });
+  put('store_autosearch', r.auto, 'set', 'store/autosearch', autoDoc && autoDoc.version);
+  if (state.refLast) put('store_refcounter', { last: state.refLast, updated: new Date().toISOString() }, 'set', 'store/refcounter', refDoc && refDoc.version);
+  if (state.emailedChanged) put('store_emailed', { keys: r.emailed, updated: new Date().toISOString() }, 'set', 'store/emailed', emailedDoc && emailedDoc.version);
+  put('store_outbox', r.outbox, 'set', 'store/outbox', outboxDoc && outboxDoc.version);
+  fs.writeFileSync(W('writes.json'), JSON.stringify(writes, null, 1));
+  fs.writeFileSync(W('email_body.txt'), r.outbox.body);
+  const sha = crypto.createHash('sha256').update(r.outbox.body).digest('hex');
+  const meta = { send: !!(r.outbox.count && r.outbox.body && /@/.test(r.outbox.to)), to: r.outbox.to, subject: r.outbox.subject, count: r.outbox.count,
+    bytes: Buffer.byteLength(r.outbox.body), sha256: sha, body_file: path.resolve(W('email_body.txt')), ids_count: r.outbox.ids.length };
+  fs.writeFileSync(W('email_meta.json'), JSON.stringify(meta, null, 1));
+  console.log(JSON.stringify({ step: 'finish', ...r.n, writes: writes.length, newJobs: Object.keys(state.newDocs).length, email: meta }, null, 1));
+})().catch(e => { console.error('FAILED:', e && e.stack || e); process.exit(1); });
