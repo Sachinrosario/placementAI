@@ -185,7 +185,7 @@ function cloudLogic(inp){
   if (ob.sentAt && ob.processedAt !== ob.sentAt){
     const ids = new Set(ob.sentIds || ob.ids || []), day = String(ob.sentAt).slice(0, 10);
     const keep = emailed.filter(x => x && x.d >= toISO(new Date(Date.now() - 90*864e5))), have = new Set(keep.map(x => x.k));
-    views().filter(j => ids.has(j.id)).forEach(j => {
+    views().filter(j => ids.has(j.id) && !j.emailedAt).forEach(j => {
       const p = { emailedAt: ob.sentAt, lastShared: day, lastChannel: 'daily email', shares: (j.shares || []).concat([{ at: ob.sentAt, channel: 'daily email' }]) };
       if (!j.status || j.status === 'new') p.status = 'shared';
       patch(j.id, p);
