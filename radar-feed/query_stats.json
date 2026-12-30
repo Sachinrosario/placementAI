@@ -1,1 +1,837 @@
-{}
+{
+ "chemist fresher": {
+  "runs": 1,
+  "found": 52,
+  "new": 18,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "qc chemist trainee": {
+  "runs": 1,
+  "found": 1,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "physics graduate fresher": {
+  "runs": 1,
+  "found": 45,
+  "new": 9,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "botany fresher": {
+  "runs": 1,
+  "found": 10,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "environmental science fresher": {
+  "runs": 1,
+  "found": 1,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "ehs trainee": {
+  "runs": 1,
+  "found": 24,
+  "new": 4,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "statistics fresher": {
+  "runs": 1,
+  "found": 13,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "software developer fresher": {
+  "runs": 1,
+  "found": 35,
+  "new": 3,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "ai ml fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 9,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "it support fresher": {
+  "runs": 1,
+  "found": 16,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "journalism fresher": {
+  "runs": 1,
+  "found": 3,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "content writer fresher": {
+  "runs": 1,
+  "found": 21,
+  "new": 3,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "economics graduate fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "history graduate fresher": {
+  "runs": 1,
+  "found": 50,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "management trainee": {
+  "runs": 1,
+  "found": 36,
+  "new": 5,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "business development fresher": {
+  "runs": 1,
+  "found": 60,
+  "new": 14,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "hr fresher": {
+  "runs": 1,
+  "found": 50,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "accounts fresher": {
+  "runs": 1,
+  "found": 26,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "internship": {
+  "runs": 1,
+  "found": 70,
+  "new": 9,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "fresher": {
+  "runs": 1,
+  "found": 60,
+  "new": 15,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "tcs fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "infosys fresher": {
+  "runs": 1,
+  "found": 51,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "wipro fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "cognizant fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "accenture fresher": {
+  "runs": 1,
+  "found": 35,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "capgemini fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "tech mahindra fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "hcltech fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "ibm fresher": {
+  "runs": 1,
+  "found": 5,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "genpact fresher": {
+  "runs": 1,
+  "found": 31,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "concentrix fresher": {
+  "runs": 1,
+  "found": 15,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "teleperformance fresher": {
+  "runs": 1,
+  "found": 1,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "amazon fresher": {
+  "runs": 1,
+  "found": 29,
+  "new": 4,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "flipkart fresher": {
+  "runs": 1,
+  "found": 3,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "icici bank fresher": {
+  "runs": 1,
+  "found": 50,
+  "new": 3,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "hdfc bank fresher": {
+  "runs": 1,
+  "found": 50,
+  "new": 3,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "axis bank fresher": {
+  "runs": 1,
+  "found": 50,
+  "new": 3,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "deloitte fresher": {
+  "runs": 1,
+  "found": 5,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "ey fresher": {
+  "runs": 1,
+  "found": 50,
+  "new": 6,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "kpmg fresher": {
+  "runs": 1,
+  "found": 1,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "deutsche bank fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "wells fargo fresher": {
+  "runs": 1,
+  "found": 10,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "goldman sachs fresher": {
+  "runs": 1,
+  "found": 18,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "jp morgan fresher": {
+  "runs": 1,
+  "found": 44,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "mphasis fresher": {
+  "runs": 1,
+  "found": 14,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "ltimindtree fresher": {
+  "runs": 1,
+  "found": 11,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "customer support fresher": {
+  "runs": 1,
+  "found": 37,
+  "new": 7,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "telecaller fresher": {
+  "runs": 1,
+  "found": 28,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "sales executive fresher": {
+  "runs": 1,
+  "found": 60,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "digital marketing fresher": {
+  "runs": 1,
+  "found": 58,
+  "new": 3,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "operations executive fresher": {
+  "runs": 1,
+  "found": 57,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "graduate trainee": {
+  "runs": 1,
+  "found": 55,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "gst accounts executive fresher": {
+  "runs": 1,
+  "found": 50,
+  "new": 14,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "banking fresher": {
+  "runs": 1,
+  "found": 53,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "data analyst fresher": {
+  "runs": 1,
+  "found": 38,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "lab assistant": {
+  "runs": 1,
+  "found": 19,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "pharmacovigilance fresher": {
+  "runs": 1,
+  "found": 11,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "gis analyst fresher": {
+  "runs": 1,
+  "found": 22,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "technical support engineer fresher": {
+  "runs": 1,
+  "found": 25,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "software tester fresher": {
+  "runs": 1,
+  "found": 50,
+  "new": 9,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "sustainability intern": {
+  "runs": 1,
+  "found": 18,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "esg intern": {
+  "runs": 1,
+  "found": 10,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "environmental intern": {
+  "runs": 1,
+  "found": 8,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "gis intern": {
+  "runs": 1,
+  "found": 4,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "climate intern": {
+  "runs": 1,
+  "found": 1,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "csr intern": {
+  "runs": 1,
+  "found": 2,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "social impact intern": {
+  "runs": 1,
+  "found": 31,
+  "new": 3,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "chemistry intern": {
+  "runs": 1,
+  "found": 0,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "biotech intern": {
+  "runs": 1,
+  "found": 17,
+  "new": 2,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "botany intern": {
+  "runs": 1,
+  "found": 0,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "physics intern": {
+  "runs": 1,
+  "found": 5,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "mathematics intern": {
+  "runs": 1,
+  "found": 11,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "statistics intern": {
+  "runs": 1,
+  "found": 11,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "lab intern": {
+  "runs": 1,
+  "found": 7,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "software developer intern": {
+  "runs": 1,
+  "found": 15,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "ai ml intern": {
+  "runs": 1,
+  "found": 7,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "web developer intern": {
+  "runs": 1,
+  "found": 8,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "python intern": {
+  "runs": 1,
+  "found": 19,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "journalism intern": {
+  "runs": 1,
+  "found": 1,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "content writing intern": {
+  "runs": 1,
+  "found": 12,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "economics research intern": {
+  "runs": 1,
+  "found": 14,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "museum intern": {
+  "runs": 1,
+  "found": 3,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "marketing intern": {
+  "runs": 1,
+  "found": 33,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ },
+ "hr intern": {
+  "runs": 1,
+  "found": 25,
+  "new": 4,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "business development intern": {
+  "runs": 1,
+  "found": 52,
+  "new": 10,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "finance intern": {
+  "runs": 1,
+  "found": 14,
+  "new": 1,
+  "gap": 1,
+  "zero": 0,
+  "last": "2026-12-30",
+  "last_new": "2026-12-30",
+  "next": "2026-12-30"
+ },
+ "accounts intern": {
+  "runs": 1,
+  "found": 29,
+  "new": 0,
+  "gap": 2,
+  "zero": 1,
+  "last": "2026-12-30",
+  "next": "2027-01-01"
+ }
+}

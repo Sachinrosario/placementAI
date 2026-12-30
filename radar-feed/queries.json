@@ -319,5 +319,17 @@
  {
   "q": "accounts intern",
   "s": "BCom"
+ },
+ {
+  "q": "account executive fresher",
+  "s": "BBA",
+  "auto": true,
+  "added": "2026-12-30"
+ },
+ {
+  "q": "tele caller fresher",
+  "s": "BA",
+  "auto": true,
+  "added": "2026-12-30"
  }
 ]

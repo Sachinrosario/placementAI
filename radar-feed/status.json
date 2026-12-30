@@ -1,50 +1,57 @@
 {
-"run_at": "2026-12-29T12:29+05:30",
+"run_at": "2026-12-30T11:43+05:30",
 "sites": {
 "indeed": {
 "calls": 87,
-"found": 222,
+"found": 286,
 "errors": 0,
 "last_error": ""
 },
 "linkedin": {
 "calls": 87,
-"found": 1160,
+"found": 799,
 "errors": 0,
 "last_error": ""
 },
 "naukri": {
 "calls": 87,
-"found": 1026,
+"found": 1106,
 "errors": 0,
 "last_error": ""
 }
 },
 "queries": 87,
+"resting": 0,
 "boards": {
-"found": 703,
+"found": 698,
 "new": 0
 },
-"new_today": 325,
-"in_feed": 2442,
+"learning": {
+"added": [
+"account executive fresher (4 postings)",
+"tele caller fresher (3 postings)"
+],
+"dropped": []
+},
+"new_today": 302,
+"in_feed": 2463,
 "ok": true,
 "alive_check": {
-"run_at": "2026-12-29T13:53+05:30",
+"run_at": "2026-12-30T13:02+05:30",
 "checked": {
-"other": {
-"unknown": 17,
-"blocked": 9
-},
 "linkedin": {
-"blocked": 40,
-"open": 118
+"open": 47,
+"blocked": 56
+},
+"other": {
+"unknown": 3
 }
 },
 "reasons": {
-"linkedin open: page ok": 118,
-"other unknown: page ok": 17
+"linkedin open: page ok": 47,
+"other unknown: page ok": 3
 },
-"tracked": 5146,
+"tracked": 5533,
 "closed_total": 59
 }
 }
