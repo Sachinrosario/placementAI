@@ -213,7 +213,11 @@ function cloudLogic(inp){
       + groups.map(([name, l]) => '==== ' + name + ' (' + l.length + ') ====\n\n' + l.map(j => (++k) + '. ' + messageFor(j)).join('\n\n\u2014\u2014\u2014\n\n')).join('\n\n\n');
   };
   let body = pick.length ? build(pick) : '';
-  while (pick.length && Buffer.byteLength(body) > 200000){ pick = pick.slice(0, Math.floor(pick.length * 0.85)); body = build(pick); }   // database document limit
+  /* The email is sent by file reference, which takes at most 64 KB; a larger body cannot be sent reliably.
+     Keep the best jobs that fit; the rest are not marked emailed and go out in the next day's email. */
+  const MAX_EMAIL_BYTES = +inp.maxEmailBytes || 60000;
+  while (pick.length && Buffer.byteLength(body) > MAX_EMAIL_BYTES){ pick = pick.slice(0, Math.max(1, Math.floor(pick.length * 0.9))); if (pick.length === 1 && Buffer.byteLength(build(pick)) > MAX_EMAIL_BYTES) break; body = build(pick); }
+  if (pick.length && Buffer.byteLength(body) > MAX_EMAIL_BYTES){ pick = []; body = ''; }
   n.email = { jobs: pick.length, bytes: Buffer.byteLength(body) };
   return { n, auto: AUTO, emailed, outbox: { built: new Date().toISOString(), to: (AUTO.myEmail || '').trim(), count: pick.length,
     subject: 'Radar: ' + pick.length + ' new fresher jobs \u2014 ' + day, body, ids: pick.map(j => j.id),
@@ -230,7 +234,7 @@ function cloudLogic(inp){
   if (mode === 'finish' && state.auto) autoDoc.data = state.auto;
   const inp = { mode, today, log: [], state, jobs, auto: autoDoc && autoDoc.data, blocked: blockedDoc && blockedDoc.data && blockedDoc.data.keys,
     emailed: emailedDoc && emailedDoc.data, outbox: outboxDoc && outboxDoc.data, refcounter: refDoc && refDoc.data,
-    fillCap: process.env.FILL_CAP || 15 };
+    fillCap: process.env.FILL_CAP || 15, maxEmailBytes: process.env.MAX_EMAIL_BYTES || 60000 };
   if (mode === 'prepare'){
     inp.feedVals = csvArrays(fs.readFileSync(path.join(FEED_DIR, 'jobs.csv'), 'utf8'));
     const rj = f => fs.existsSync(W(f)) ? JSON.parse(fs.readFileSync(W(f), 'utf8')) : [];
