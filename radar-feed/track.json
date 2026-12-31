@@ -12581,7 +12581,10 @@
 },
 "https://www.hosachiguru.com/career/": {
 "first": "2026-12-25",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4497633369": {
 "first": "2026-12-25",
@@ -12617,7 +12620,10 @@
 },
 "https://careers.yash.com/job/Bangalore-Trainee-AI-Job-KA/1372004066/": {
 "first": "2026-12-25",
-"site": "other"
+"site": "other",
+"status": "closed",
+"why": "closed text",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4504241673": {
 "first": "2026-12-25",
@@ -14617,7 +14623,10 @@
 },
 "https://careers.ibm.com/en_US/careers/JobDetail?jobId=146047&source=JB_Naukri": {
 "first": "2026-12-26",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "202",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4504237253": {
 "first": "2026-12-26",
@@ -14717,27 +14726,45 @@
 },
 "https://job-boards.greenhouse.io/openfx/jobs/5426854008": {
 "first": "2026-12-26",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://higher.gs.com/roles/191817": {
 "first": "2026-12-26",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://higher.gs.com/roles/191281": {
 "first": "2026-12-26",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://job-boards.greenhouse.io/openfx/jobs/5425059008": {
 "first": "2026-12-26",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://job-boards.greenhouse.io/openfx/jobs/5170941008": {
 "first": "2026-12-26",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/Software-Engineer-III_R-2744072?locationCountry=c4f78be1a8f14da0ab49ce1162348a5e": {
 "first": "2026-12-26",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4504290490": {
 "first": "2026-12-26",
@@ -14837,7 +14864,10 @@
 },
 "https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01680390_en&title=Delivery+Operations+Analyst&SRC=RECNau": {
 "first": "2026-12-26",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.naukri.com/job-listings-community-executive-gospaze-realty-bengaluru-0-to-1-years-231226027549": {
 "first": "2026-12-26",
@@ -23723,7 +23753,10 @@
 },
 "https://moveinsync.com/join-us/": {
 "first": "2026-12-29",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4505017131": {
 "first": "2026-12-29",
@@ -23987,7 +24020,10 @@
 },
 "https://ayatidevices.zohorecruit.in/jobs/Careers/52208000002753015": {
 "first": "2026-12-29",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4490107981": {
 "first": "2026-12-29",
@@ -24135,7 +24171,10 @@
 },
 "https://www.wysa.com/careers": {
 "first": "2026-12-29",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4505050499": {
 "first": "2026-12-29",
@@ -25309,7 +25348,10 @@
 },
 "https://higher.gs.com/roles/185331": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4505340404": {
 "first": "2026-12-30",
@@ -25317,15 +25359,24 @@
 },
 "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/210817788": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/210819966": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/210817801": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4505865814": {
 "first": "2026-12-30",
@@ -25729,7 +25780,10 @@
 },
 "https://orbtrix.zohorecruit.in/jobs/Careers/236589000000390002": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4505347254": {
 "first": "2026-12-30",
@@ -25757,7 +25811,10 @@
 },
 "https://nucot.co.in/data-science-trainee-program-python-sql-machine-learning-with-placement-assistance/": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4507346130": {
 "first": "2026-12-30",
@@ -25777,7 +25834,10 @@
 },
 "https://job-boards.greenhouse.io/canonical/jobs/5253092": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://www.linkedin.com/jobs/view/4505353078": {
 "first": "2026-12-30",
@@ -25857,22 +25917,1229 @@
 },
 "https://jobs.smartrecruiters.com/eurofins/744000169270939": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://jobs.smartrecruiters.com/eurofins/744000169270889": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://jobs.smartrecruiters.com/eurofins/744000169270839": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://jobs.smartrecruiters.com/eurofins/744000169228150": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
 },
 "https://jobs.smartrecruiters.com/eurofins/744000169227784": {
 "first": "2026-12-30",
-"site": "other"
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.linkedin.com/jobs/view/4490417792": {
+"first": "2026-12-31",
+"site": "linkedin",
+"status": "open",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.linkedin.com/jobs/view/4491119162": {
+"first": "2026-12-31",
+"site": "linkedin",
+"status": "open",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.linkedin.com/jobs/view/4491543804": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4491112678": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506545787": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-field-marketing-executive-oolympus-group-of-hospitals-bengaluru-0-to-2-years-311226009469": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-hiring-fresher-for-ar-caller-trainee-bangalore-vee-healthtek-bengaluru-0-to-1-years-021126016270": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-medical-coding-analyst-as-medical-coding-tech-chennai-mettur-bengaluru-0-to-0-years-311226008735": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-support-executive-international-voice-process-firstsource-bengaluru-0-to-5-years-311226008720": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-business-development-executive-unext-learning-bengaluru-1-to-2-years-311226008547": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-trainee-dana-tm4-india-pvt-ltd-american-mnc-company-talentcorp-solutions-pune-bengaluru-jharkhand-odisha-0-to-1-years-241026005944": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-walk-in-drive-for-mba-finance-freshers-on-4th-january-at-bangalore-infosys-bpm-bengaluru-0-to-0-years-301226027417": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-java-python-net-fresher-infosys-hyderabad-chennai-bengaluru-0-to-2-years-301226012663": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-business-development-executive-simplilearn-bengaluru-0-to-4-years-311226008170": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-business-development-associate-ciel-hr-bengaluru-0-to-1-years-311226007533": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-walk-in-drive-k12-techno-services-bengaluru-0-to-5-years-311226007516": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-openings-for-uk-banking-voice-ctc-upto-6-6lpa-rivera-manpower-services-bengaluru-1-to-6-years-121224019115": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-call-center-bpo-us-inbound-voice-process-night-shift-wfh-31west-global-services-bengaluru-1-to-3-years-311226006945": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-technical-trainee-graduate-engineer-trainee-m-k-agro-tech-mysuru-bengaluru-0-to-1-years-311226000045": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://in.indeed.com/viewjob?jk=311ec6eaaabf6c1e": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=a50038d777adb67b": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=63ef61fdb210246d": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=c1571be1935a4b77": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=a3d506b529e7e4e5": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=3f757e6867bc1dd8": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=3e469ea1bfcb1167": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=619b8ad0fffb893f": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=ee826b5518caf1bd": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://in.indeed.com/viewjob?jk=2c49806a6c718103": {
+"first": "2026-12-31",
+"site": "indeed"
+},
+"https://www.naukri.com/job-listings-customer-support-executive-fulcrum-worldwide-software-coimbatore-0-to-3-years-311226010339": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-strategy-intern-oxygent-consulting-services-noida-0-to-1-years-311226009407": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-bsc-global-bde-inside-sales-bsc-global-ahmedabad-0-to-1-years-311226009345": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-clinical-research-coordinator-crc-freshers-clinogenesis-research-institute-hyderabad-0-to-1-years-311226008420": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-hr-recruiter-astrex-hire-ranchi-0-to-1-years-051226013769": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-bsc-global-bde-inside-sales-international-no-btech-background-bsc-global-pune-0-to-3-years-311226007180": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-clinical-research-associate-cra-freshers-clinogenesis-research-institute-bengaluru-0-to-1-years-301226028464": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-italian-interpreter-work-from-home-hiring-campus-bengaluru-0-to-5-years-301226028201": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-french-interpreter-b2-certified-only-work-from-home-hiring-campus-bengaluru-0-to-5-years-301226028195": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-compliance-analyst-customer-support-executive-undisclosed-recruiter-mohali-0-to-3-years-301226027076": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-service-executive-shining-stars-institution-travels-kolkata-0-to-4-years-301226026497": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-pharmacology-data-extraction-remote-innodata-india-noida-0-to-3-years-301226021912": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-support-executive-shining-stars-institution-travels-mohali-0-to-4-years-301226021030": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-service-engineer-gandhi-automations-ahmedabad-0-to-7-years-301226019666": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-civil-site-engineer-maloo-constructions-india-bengaluru-0-to-5-years-301226019000": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-field-sales-executive-orion-water-treatment-chandigarh-0-to-1-years-301226016657": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-sales-executive-shree-jashraj-enterprises-mumbai-0-to-5-years-160726028543": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-pharmacology-data-extraction-remote-innodata-india-noida-0-to-3-years-301226014257": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-sales-executive-shree-jashraj-enterprises-ahmedabad-0-to-5-years-080726030075": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-business-development-executive-night-shift-gist-management-solutions-bengaluru-1-to-2-years-301226027807": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-sales-executive-by-chandan-wo-nobroker-bengaluru-0-to-3-years-301226026894": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-tele-caller-elegance-enterprises-bengaluru-0-to-1-years-301226026771": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-placement-coordinator-cloudshine-bengaluru-0-to-3-years-301226021494": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-business-development-executive-prepladder-com-bengaluru-1-to-2-years-301226020687": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-business-development-executive-zolostays-bengaluru-0-to-2-years-301226019047": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-management-intern-it-corporate-sales-swajyot-technologies-bengaluru-0-to-1-years-090926032107": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-sales-executive-ceasefire-chennai-bengaluru-mumbai-all-areas-1-to-6-years-301226016780": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-business-development-executive-unilateral-technology-bengaluru-0-to-3-years-301226015926": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-business-development-executive-manurix-labs-bengaluru-0-to-3-years-301226015399": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-sales-executive-hyundai-aluminum-india-hyderabad-bengaluru-mumbai-all-areas-1-to-3-years-301226914855": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-sales-executive-by-nazmin-nobroker-bengaluru-0-to-2-years-301226014689": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-sales-executive-uxl-consultants-bengaluru-0-to-1-years-301226013858": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-market-research-intern-epicminds-information-technology-bengaluru-0-to-1-years-301226013031": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-ca-fresher-infosys-limited-bengaluru-0-to-5-years-301226923446": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-accounts-process-executive-greet-technologies-bengaluru-0-to-1-years-301226017046": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://scimplify.keka.com/careers/jobdetails/102110": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://prodoc.ai/careers/founders-office-intern": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.naukri.com/job-listings-admission-counsellor-manipal-academy-of-higher-education-mahe-bengaluru-0-to-2-years-311226010642": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-domestic-it-recruiter-moxieit-digital-private-limited-bengaluru-1-to-4-years-311226909947": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-healthcare-recruiter-us-it-non-it-recruiter-moxieit-digital-private-limited-bengaluru-1-to-3-years-311226909914": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-marketing-executive-moxieit-digital-private-limited-bengaluru-0-to-2-years-311226909771": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-product-testing-teamlease-digital-bengaluru-0-to-2-years-311226009548": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-administrator-eresolution-consultancy-services-bengaluru-0-to-3-years-311226009500": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-human-resource-intern-kotak-life-insurance-bengaluru-0-to-1-years-311226008326": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4507520090": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4499817592": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506500640": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4500256894": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4497965387": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507380089": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507366543": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506521045": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506516273": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506521067": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-technical-support-associate-talent-acquaintance-hyderabad-bangalore-rural-jaipur-0-to-5-years-301226028575": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-chat-support-executive-talent-acquaintance-hyderabad-ahmedabad-bengaluru-0-to-5-years-301226028550": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-service-voice-chat-process-salary-up-to-4-lpa-g-hireme-sbs-noida-kolkata-indore-hyderabad-lucknow-gurugram-chennai-jaipur-bengaluru-0-to-5-years-301226028205": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-care-executive-nobroker-bengaluru-0-to-3-years-301226027349": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-csa-international-voice-night-shift-blr-jobshop-bengaluru-0-to-5-years-301226027213": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-us-health-care-banking-process-voice-uk-shift-us-shift-rivera-manpower-services-bengaluru-1-to-5-years-301226026887": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-hiring-for-call-center-freshers-can-apply-training-provided-blr-jobshop-bengaluru-0-to-5-years-301226026840": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-support-executive-shining-stars-institution-travels-bengaluru-0-to-3-years-301226026659": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-new-begginning-for-new-year-customer-support-voice-process-rivera-manpower-services-bengaluru-0-to-5-years-301226026278": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-airline-customer-support-ienergizer-bengaluru-0-to-3-years-301226026220": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-service-executive-shining-stars-institution-travels-bengaluru-0-to-3-years-301226025368": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-chat-support-associate-non-voice-talent-acquaintance-visakhapatnam-bangalore-rural-chennai-0-to-5-years-301226021569": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-chat-process-executive-talent-acquaintance-kolkata-hyderabad-bengaluru-0-to-5-years-301226021542": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-support-representative-talent-acquaintance-kochi-chennai-bengaluru-0-to-5-years-301226021382": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-product-support-client-coordination-executive-non-technical-m2h-infotech-bengaluru-0-to-1-years-301226021224": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-bpo-customer-support-urgent-openings-apply-today-ctc-4-5lpa-jobshop-bengaluru-0-to-5-years-301226018160": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-international-voice-process-us-voice-process-bpo-apply-now-jobshop-bengaluru-0-to-5-years-301226017804": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-system-analyst-intern-workfall-india-bengaluru-0-to-1-years-311226010714": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-java-full-stack-pan-india-0-2-years-infosys-hyderabad-chennai-bengaluru-0-to-2-years-301226008402": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-dot-net-full-stack-pan-india-0-2-years-infosys-hyderabad-chennai-bengaluru-0-to-2-years-301226008439": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-python-full-stack-pan-india-0-2-years-infosys-hyderabad-chennai-bengaluru-0-to-2-years-301226008501": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4506296899": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507366443": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506523349": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-sales-officer-for-sli-department-hdfc-bank-bengaluru-0-to-4-years-311226000073": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-sales-officer-hdfc-bank-bangalore-rural-bengaluru-0-to-5-years-311226000033": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-fresher-junior-proposal-writer-moxieit-digital-bengaluru-0-to-1-years-301226923643": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-mail-chat-voice-call-center-fresher-s-experience-can-apply-best-placement-services-hyderabad-chennai-bengaluru-0-to-2-years-171224914669": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-hotel-management-trainee-oyo-kochi-chennai-bengaluru-0-to-1-years-301226021394": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-spot-offers-for-freshers-in-hebbal-bangalore-bpo-up-to-20k-rankskills-knowledge-international-bengaluru-0-to-0-years-301226017710": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-freshers-experienced-hiring-international-voice-process-ctc-4-5lpa-jobshop-bengaluru-0-to-5-years-301226017341": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-call-center-bpo-customer-care-executive-fresher-telecaller-trove-consulting-bengaluru-0-to-5-years-060221001660": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-associate-project-management-us-shift-freshers-welcome-borderless-access-pvt-ltd-bengaluru-0-to-2-years-230126030742": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4507396394": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507370188": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4499833791": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507371135": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507541404": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506518117": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506521653": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506528275": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505714680": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505704381": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505388587": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505373017": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4431727610": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://marutee.keka.com/careers/jobdetails/151343": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://increff.zohorecruit.com/jobs/Careers/603317000016144083": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.naukri.com/job-listings-guest-relations-executive-sarjapur-kundalahalli-hearing-solutions-bengaluru-0-to-3-years-311226007863": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-hiring-for-customer-support-international-voice-banking-6lpa-rivera-manpower-services-bengaluru-1-to-5-years-311226007172": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-international-business-development-executive-smcl-marine-consulting-bengaluru-0-to-7-years-311226007120": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-immediate-openings-for-ar-calling-axis-services-hyderabad-chennai-bengaluru-1-to-3-years-031226016237": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-digital-marketing-intern-multi-recruit-bengaluru-0-to-1-years-311226009290": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-tutor-part-time-work-from-home-planetspark-noida-hyderabad-bengaluru-1-to-3-years-101226039199": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-online-teacher-part-time-work-from-home-planetspark-mumbai-hyderabad-bengaluru-0-to-5-years-101226039139": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-online-tutor-part-time-work-from-home-planetspark-kolkata-bengaluru-delhi-1-to-5-years-081226013833": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://apd-india.zohorecruit.in/jobs/Careers/129264000006466048": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.naukri.com/job-listings-sales-and-service-engineer-ksb-bengaluru-1-to-6-years-311226010768": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-domestic-it-recruiter-moxieit-digital-private-limited-bengaluru-1-to-4-years-311226910280": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-domestic-it-recruiter-moxieit-digital-private-limited-hyderabad-chennai-bengaluru-1-to-4-years-311226910124": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4505706979": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4491785525": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4491591422": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4467957662": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507367308": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4496196278": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505060340": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-dot-net-fullstack-developer-infosys-hyderabad-chennai-bengaluru-0-to-2-years-291226024641": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-python-fullstack-developer-pan-india-0-2-years-infosys-hyderabad-chennai-bengaluru-0-to-2-years-291226023900": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5439612-S1980077_en&title=Custom+Software+Engineer&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5765752-S2068474_en&title=LLM+Model+Developer&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01681404_en&title=Trust+%26+Safety+New+Associate&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5791251-S2074316_en&title=AI+%2F+ML+Engineer&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01681425_en&title=HR+Service+Delivery+Associate&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01681388_en&title=Trust+%26+Safety+Associate&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01682131_en&title=Measurement+and+Reporting+Associate&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5803018-S2081910_en&title=Custom+Software+Engineer&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5877134-S2081834_en&title=Custom+Software+Engineer&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01680980_en&title=HR+Service+Delivery+Associate&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01681218_en&title=Clinical+Data+Svs+Associate&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5935593-S2081543_en&title=Data+Engineer&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.linkedin.com/jobs/view/4505362094": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506522689": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505374067": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505360257": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4497464742": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4399994828": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505354433": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-digital-media-specialist-social-media-work-from-home-remote-talent-acquaintance-new-delhi-bangalore-rural-ahmedabad-0-to-5-years-301226028448": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-mis-specialist-data-analyst-work-from-home-remote-talent-acquaintance-bengaluru-delhi-ncr-mumbai-all-areas-0-to-5-years-301226028392": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-tele-sales-executive-nobroker-bengaluru-0-to-3-years-301226027307": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-acquisition-executive-intern-bengaluru-muthoot-finance-bengaluru-0-to-1-years-311226010587": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-clinical-research-associate-proxima-skills-training-consulting-services-opc-hyderabad-pune-bengaluru-0-to-0-years-301226027673": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-operations-executive-bogmalo-bengaluru-0-to-2-years-301226025117": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01681279_en&title=Health+Operations+Associate&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01671348_en&title=Health+Operations+Associate+-+Voice&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.accenture.com/in-en/careers/jobdetails?id=AIOC-S01681309_en&title=Order+to+Cash+Operations+New+Associate&SRC=RECNau": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.naukri.com/job-listings-staff-nurse-tenet-diagnostics-bengaluru-0-to-5-years-301226018607": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://jobs.smartrecruiters.com/LouisDreyfusCompany/744000169195054": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.naukri.com/job-listings-devops-support-aws-gcp-azure-kubernetes-professional-infosys-limited-bengaluru-1-to-3-years-311226909231": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-modular-kitchen-designer-msi-services-bengaluru-1-to-4-years-301226027866": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4506524216": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4497721109": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505366653": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4497707726": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506547312": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-intern-iqvia-biotech-bengaluru-0-to-5-years-291226502867": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-video-editor-intern-newton-school-bengaluru-0-to-5-years-291226502806": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-graphic-designer-intern-newton-school-bengaluru-0-to-5-years-291226502721": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-ca-industrial-trainee-glean-bengaluru-0-to-3-years-281226502558": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-product-management-intern-rubrik-bengaluru-0-to-1-years-281226501980": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4507570131": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4409274729": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4491143808": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4491700969": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4491125918": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506532309": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4490640333": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507355911": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505860283": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4497452549": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4389959507": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505586033": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-sonography-technician-oolympus-hospitals-opc-bengaluru-0-to-3-years-311226010933": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-customer-archishtech-solutions-opc-bengaluru-0-to-1-years-311226010747": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-engineer-tendering-bidding-ventures-hrd-centre-bengaluru-0-to-5-years-311226010743": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-vacancy-for-bsc-chemistry-msc-chemistry-organic-inorganic-chemistry-as-medical-coding-tech-madurai-chennai-bengaluru-0-to-1-years-311226008504": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-relationship-officer-kotak-mahindra-bank-bengaluru-0-to-2-years-301226025453": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://job-boards.greenhouse.io/openfx/jobs/5521039008": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://careers.mcfadyen.com/jobs/d0f58823-4d2e-4219-a7b5-393865db039e": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://higher.gs.com/roles/192019": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://higher.gs.com/roles/191963": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://morganstanley.eightfold.ai/careers?source=mscom&start=20&location=india&pid=549802022497&sort_by=distance&filter_include_remote=1&filter_include_relocation=0&filter_country=India": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--SOFTWARE-ENGINEER_R-2740501?locationCountry=c4f78be1a8f14da0ab49ce1162348a5e": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--SOFTWARE-ENGINEER_R-2740503?locationCountry=c4f78be1a8f14da0ab49ce1162348a5e": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/210819748": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/210819348": {
+"first": "2026-12-31",
+"site": "other",
+"status": "unknown",
+"why": "page ok",
+"checked": "2026-12-31"
+},
+"https://www.linkedin.com/jobs/view/4505737055": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506590580": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506504881": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-sales-and-marketing-executive-atindriya-systems-bengaluru-0-to-3-years-311226010994": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4506700260": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506599295": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506707063": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506594343": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506703173": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506702233": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506700264": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506587800": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4497412802": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4490445172": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4491150240": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4491146409": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507552113": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506518294": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-ai-ml-intern-thoucentric-bengaluru-0-to-2-years-301226503750": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-ai-ml-campus-intern-thoucentric-bengaluru-0-to-2-years-301226503749": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-assistant-therapist-ot-the-association-of-people-with-disability-bengaluru-0-to-1-years-301226502178": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-ai-generative-ai-trainee-program-nucot-bengaluru-0-to-1-years-291226503044": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-data-science-trainee-program-nucot-bengaluru-0-to-1-years-291226502979": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-product-intern-insights-wysa-bengaluru-0-to-5-years-281226501516": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-intern-harman-india-bengaluru-0-to-3-years-281226502739": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4505710802": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505725579": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505722397": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505370120": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505366971": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505380248": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4507362636": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505732241": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4473665442": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505383076": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506533201": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.naukri.com/job-listings-founders-office-intern-orbtrix-space-private-limited-bengaluru-0-to-1-years-291226502749": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-baker-tilly-one-intern-internal-audit-baker-tilly-dhc-gurugram-bengaluru-1-to-2-years-291226502544": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-intern-engineering-va-ai-accountant-bengaluru-0-to-1-years-281226502938": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.naukri.com/job-listings-accounts-associate-first-american-bengaluru-0-to-0-years-180426013864": {
+"first": "2026-12-31",
+"site": "naukri"
+},
+"https://www.linkedin.com/jobs/view/4505729370": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506517033": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505350045": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506555009": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506516399": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505338969": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505359126": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4459868759": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506543408": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4506548035": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505355668": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505079824": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505085603": {
+"first": "2026-12-31",
+"site": "linkedin"
+},
+"https://www.linkedin.com/jobs/view/4505079025": {
+"first": "2026-12-31",
+"site": "linkedin"
 }
 }
