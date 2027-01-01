@@ -216,7 +216,7 @@ function cloudLogic(inp){
     .sort((x, y) => (jobScore(y) - jobScore(x)) || ((y.addedAt || 0) - (x.addedAt || 0)));
   /* QUALITY SCORE (0-100) and BALANCE: only jobs scoring 60+ are emailed; at most 3 per company,
      15 per degree and 60 per email, best first. The rest stay on the radar page. */
-  const MIN_SCORE = +(inp.minScore || 60), PER_CO = 3, PER_DEG = 15, MAX_EMAIL = 60;
+  const cp = inp.caps || {}, MIN_SCORE = +(cp.min || 60), PER_CO = +(cp.co || 3), PER_DEG = +(cp.deg || 15), MAX_EMAIL = +(cp.max || 60);
   const AGENCY = /manpower|consult(ing|ancy|ants?)?\b|placement|staffing|recruit|hr\s*(services|solutions)?\b|jobshop|job\s*factory|hire|talent|outsourc|human\s*capital|services\s*(pvt|private)?|enterprises/i;
   const BIG = /tcs|infosys|wipro|cognizant|accenture|capgemini|tech\s*mahindra|hcl|ibm|genpact|concentrix|teleperformance|amazon|flipkart|icici|hdfc|axis|deloitte|\bey\b|kpmg|pwc|deutsche|wells\s*fargo|goldman|jp\s*morgan|mphasis|ltimindtree|bosch|siemens|eurofins|sgs|biocon|syngene|swiggy|zomato|freshworks|paytm|phonepe|razorpay|meesho|cred|groww|stripe|byju|upgrad|unacademy/i;
   const nowMs = Date.now();
@@ -299,7 +299,7 @@ function cloudLogic(inp){
   if (mode === 'finish' && state.auto) autoDoc.data = state.auto;
   const inp = { mode, today, log: [], state, jobs, auto: autoDoc && autoDoc.data, blocked: blockedDoc && blockedDoc.data && blockedDoc.data.keys,
     emailed: emailedDoc && emailedDoc.data, outbox: outboxDoc && outboxDoc.data, refcounter: refDoc && refDoc.data,
-    fillCap: process.env.FILL_CAP || 15 };
+    fillCap: process.env.FILL_CAP || 15, caps: { min: process.env.MIN_SCORE, co: process.env.PER_CO, deg: process.env.PER_DEG, max: process.env.MAX_EMAIL } };
   if (mode === 'prepare'){
     inp.feedVals = csvArrays(fs.readFileSync(path.join(FEED_DIR, 'jobs.csv'), 'utf8'));
     const rj = f => fs.existsSync(W(f)) ? JSON.parse(fs.readFileSync(W(f), 'utf8')) : [];
