@@ -7,6 +7,22 @@
    refcounter.txt (db exports, one JSON object per line), and the repo's ../jobs.csv and ../alive.csv. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const [mode, work] = process.argv.slice(2);
+if (mode === 'audit'){   // reads audit.json (Claude's verdicts) and the last days from quality.txt; writes quality_write.json
+  const fs2 = require('fs'), P = p => require('path').join(work, p);
+  const v = JSON.parse(fs2.readFileSync(P('audit.json'), 'utf8'));
+  const ok = v.filter(x => x.fresher && x.degree_fit).length, total = v.length;
+  let prev = {}, ver;
+  if (fs2.existsSync(P('quality.txt'))){ const l = fs2.readFileSync(P('quality.txt'), 'utf8').split('\n').find(x => x.includes('{')); if (l){ const o = JSON.parse(l.slice(l.indexOf('{'))); prev = (o.data || {}).days || {}; ver = o.version; } }
+  const today = new Date(Date.now() + 5.5*3600e3).toISOString().slice(0, 10);
+  const days = Object.assign({}, prev, { [today]: { ok, total, failed: v.filter(x => !(x.fresher && x.degree_fit)).map(x => ({ role: x.role, company: x.company, why: x.note })) } });
+  const keys = Object.keys(days).sort().slice(-30), kept = Object.fromEntries(keys.map(k => [k, days[k]]));
+  const last2 = keys.slice(-2).map(k => kept[k]);
+  const alert = last2.length === 2 && last2.every(d => d.total && d.ok / d.total < 0.8);
+  fs2.writeFileSync(P('quality_doc.json'), JSON.stringify({ days: kept, updated: new Date().toISOString() }));
+  fs2.writeFileSync(P('quality_write.json'), JSON.stringify([Object.assign({ op: 'set', path: 'store/quality', file_path: require('path').resolve(P('quality_doc.json')) }, ver ? { ifVersion: ver } : {})]));
+  console.log(JSON.stringify({ quality: ok + '/' + total, alert_two_days_below_8: alert, failed: kept[today].failed }, null, 1));
+  process.exit(0);
+}
 if (mode === 'alertseen'){   // prints the Gmail thread ids already read, so they are not read again
   const W0 = p => require('path').join(work, p);
   const line = require('fs').readFileSync(W0('autosearch.txt'), 'utf8').split('\n').find(l => l.includes('{'));
@@ -198,7 +214,60 @@ function cloudLogic(inp){
   const all = views();
   const rows = all.filter(j => !isArchived(j) && !j._out && !j.emailedAt && j.status !== 'shared' && !wasSent(j))
     .sort((x, y) => (jobScore(y) - jobScore(x)) || ((y.addedAt || 0) - (x.addedAt || 0)));
-  let pick = collapseReposts(rows).slice(0, 400);
+  /* QUALITY SCORE (0-100) and BALANCE: only jobs scoring 60+ are emailed; at most 3 per company,
+     15 per degree and 60 per email, best first. The rest stay on the radar page. */
+  const MIN_SCORE = +(inp.minScore || 60), PER_CO = 3, PER_DEG = 15, MAX_EMAIL = 60;
+  const AGENCY = /manpower|consult(ing|ancy|ants?)?\b|placement|staffing|recruit|hr\s*(services|solutions)?\b|jobshop|job\s*factory|hire|talent|outsourc|human\s*capital|services\s*(pvt|private)?|enterprises/i;
+  const BIG = /tcs|infosys|wipro|cognizant|accenture|capgemini|tech\s*mahindra|hcl|ibm|genpact|concentrix|teleperformance|amazon|flipkart|icici|hdfc|axis|deloitte|\bey\b|kpmg|pwc|deutsche|wells\s*fargo|goldman|jp\s*morgan|mphasis|ltimindtree|bosch|siemens|eurofins|sgs|biocon|syngene|swiggy|zomato|freshworks|paytm|phonepe|razorpay|meesho|cred|groww|stripe|byju|upgrad|unacademy/i;
+  const nowMs = Date.now();
+  const scoreOf = j => {
+    const parts = {};
+    const t = (j.title || '') + ' ' + (j.expRange || '');
+    parts.fresher = (fresherSignal(j) || (j.elig && j.elig.basis === 'any') || /^\s*0\s*(-|to|–)/.test(j.expRange || '')) ? 30
+      : (/^\s*1\s*(-|to|–)/.test(j.expRange || '') ? 15 : (/\b(associate|executive|intern|assistant|coordinator)\b/i.test(t) ? 10 : 0));
+    const subj = (j._scope && j._scope.subjects) || [];
+    parts.degree = (j.elig && j.elig.basis === 'named') ? 25 : (subj.length && !subj.includes('General graduate role') ? 20 : (subj.length ? 12 : 0));
+    const has = v => v && v !== NS && String(v).trim();
+    parts.details = (has(j.pkg) || has(j.salary) ? 5 : 0) + (has(j.eligibility) ? 5 : 0) + (has(j.deadline) ? 5 : 0);
+    const site = String(j.site || '');
+    parts.source = (/^company board|careers page/i.test(site) || isPriority(j) || BIG.test(j.company || '')) ? 15 : (AGENCY.test(j.company || '') ? 4 : 10);
+    const age = j.postedDate ? (nowMs - Date.parse(j.postedDate)) / 864e5 : ((nowMs - (j.addedAt || nowMs)) / 864e5 + 2);
+    parts.fresh = age <= 7 ? 15 : (age <= 14 ? 8 : 0);
+    const total = parts.fresher + parts.degree + parts.details + parts.source + parts.fresh;
+    return { total, parts };
+  };
+  const firstDeg0 = j => j._multi ? 'Multi' : (STREAMS.find(s => (j.streams || []).includes(s)) || 'none');
+  /* hard gates before scoring: Bengaluru or remote only; not other degrees; not managers */
+  const OTHER_CITY = /\b(mumbai|navi\s+mumbai|thane|pune|delhi|new\s+delhi|gurugram|gurgaon|noida|faridabad|ghaziabad|hyderabad|secunderabad|chennai|kolkata|ahmedabad|gandhinagar|jaipur|junagadh|rajkot|theni|madurai|amritsar|ludhiana|indore|surat|vadodara|lucknow|kanpur|kochi|cochin|trivandrum|thiruvananthapuram|coimbatore|chandigarh|mohali|nagpur|bhopal|patna|bhubaneswar|visakhapatnam|vizag|vijayawada|mangalore|mangaluru|mysore|mysuru|hubli|belgaum|dehradun|goa|guwahati|raipur|ranchi|nashik|aurangabad)\b/i;
+  const HOME = /bengaluru|bangalore|karnataka|remote|work\s+from\s+home|wfh|anywhere/i;
+  const gate = j => {
+    const loc = String(j.location || ''), txt = (j.title || '') + ' ' + (j.company || '');
+    if (loc && !HOME.test(loc) && !/^\s*india\s*$/i.test(loc)) return false;
+    if (!HOME.test(loc) && OTHER_CITY.test(txt)) return false;
+    if (HOME.test(loc) && OTHER_CITY.test(j.title || '') && !/bengaluru|bangalore/i.test(j.title || '')) return false;
+    if (/\b(mba|pgdm|b\.?\s?tech|b\.?\s?e\.?(?=\s|$)|mca|m\.?\s?sc|m\.?\s?com|ca\s+industrial|ca\s+article|articleship)\b/i.test(j.title || '')) return false;
+    if (/co-?\s?founder/i.test(j.title || "")) return false;
+    if (/\bmanagers?\b/i.test(j.title || '') && !/\b(trainee|intern|associate|assistant|relationship)\b/i.test(j.title || '')) return false;
+    return true;
+  };
+  const gated = collapseReposts(rows).filter(gate);
+  n.gatedOut = rows.length - gated.length;
+  const cands = gated.map(j => { const sc = scoreOf(j); j._score = sc.total; j._parts = sc.parts; return j; })
+    .sort((x, y) => (y._score - x._score) || ((y.addedAt || 0) - (x.addedAt || 0)));
+  const passed = cands.filter(j => j._score >= MIN_SCORE);
+  const perCo = new Map(), perDeg = new Map();
+  let pick = [];
+  for (const j of passed){
+    if (pick.length >= MAX_EMAIL) break;
+    const co = normCo(j.company) || j.company, dg = firstDeg0(j);
+    if ((perCo.get(co) || 0) >= PER_CO || (perDeg.get(dg) || 0) >= PER_DEG) continue;
+    perCo.set(co, (perCo.get(co) || 0) + 1); perDeg.set(dg, (perDeg.get(dg) || 0) + 1); pick.push(j);
+  }
+  n.quality = { candidates: cands.length, scored60plus: passed.length, emailed: pick.length,
+    perDegree: Object.fromEntries(perDeg), capsHit: { company: passed.filter(j => (perCo.get(normCo(j.company) || j.company) || 0) >= PER_CO && !pick.includes(j)).length } };
+  /* 10 random emailed jobs for Claude's daily spot check */
+  inp.audit = pick.slice().sort(() => Math.random() - 0.5).slice(0, 10).map(j => ({ id: j.id, role: j.title, company: j.company, location: j.location || '',
+    experience: j.expRange || '', degrees: (j.streams || []).join(', '), score: j._score, link: j.url || '', posting_text: String(j.description || '').slice(0, 2500) }));
   /* Ref Nos continue the register series */
   let last = +(inp.refcounter && inp.refcounter.last) || 0;
   pick.forEach(j => { if (!j.ref){ last++; j.ref = 'SCP/TPC/2026-27/' + String(last).padStart(3, '0'); patch(j.id, { ref: j.ref }); } });
@@ -209,14 +278,14 @@ function cloudLogic(inp){
     const groups = [['Multi-degree (3 or more degrees)', list.filter(j => j._multi)]]
       .concat(STREAMS.map(s => [STREAM_NAMES[s] || s, list.filter(j => !j._multi && firstDeg(j) === s)])).filter(g => g[1].length);
     let k = 0;
-    return 'Freshers Placement Radar \u2014 Surana College, Peenya\n' + list.length + ' new fresher jobs and internships, best first, grouped by degree. Built ' + day + '.\n\n'
-      + groups.map(([name, l]) => '==== ' + name + ' (' + l.length + ') ====\n\n' + l.map(j => (++k) + '. ' + messageFor(j)).join('\n\n\u2014\u2014\u2014\n\n')).join('\n\n\n');
+    return 'Freshers Placement Radar \u2014 Surana College, Peenya\n' + list.length + ' fresher jobs and internships, quality-checked (score 60+ out of 100), at most 3 per company and 15 per degree, best first. Built ' + day + '.\n\n'
+      + groups.map(([name, l]) => '==== ' + name + ' (' + l.length + ') ====\n\n' + l.map(j => (++k) + '. ' + messageFor(j) + '\nQuality score: ' + j._score + '/100').join('\n\n\u2014\u2014\u2014\n\n')).join('\n\n\n');
   };
   let body = pick.length ? build(pick) : '';
-  while (pick.length && Buffer.byteLength(body) > 200000){ pick = pick.slice(0, Math.floor(pick.length * 0.85)); body = build(pick); }   // database document limit
+  while (pick.length && Buffer.byteLength(body) > 60000){ pick = pick.slice(0, Math.floor(pick.length * 0.85)); body = build(pick); }   // database document limit
   n.email = { jobs: pick.length, bytes: Buffer.byteLength(body) };
   return { n, auto: AUTO, emailed, outbox: { built: new Date().toISOString(), to: (AUTO.myEmail || '').trim(), count: pick.length,
-    subject: 'Radar: ' + pick.length + ' new fresher jobs \u2014 ' + day, body, ids: pick.map(j => j.id),
+    subject: 'Radar: ' + pick.length + ' quality-checked fresher jobs \u2014 ' + day, body, ids: pick.map(j => j.id),
     sentAt: ob.sentAt || '', sentIds: ob.sentIds || [], processedAt: ob.processedAt || '' } };
   })();
 }
@@ -256,6 +325,7 @@ function cloudLogic(inp){
   if (state.refLast) put('store_refcounter', { last: state.refLast, updated: new Date().toISOString() }, 'set', 'store/refcounter', refDoc && refDoc.version);
   if (state.emailedChanged) put('store_emailed', { keys: r.emailed, updated: new Date().toISOString() }, 'set', 'store/emailed', emailedDoc && emailedDoc.version);
   put('store_outbox', r.outbox, 'set', 'store/outbox', outboxDoc && outboxDoc.version);
+  fs.writeFileSync(W('audit_todo.json'), JSON.stringify(inp.audit || [], null, 1));
   fs.writeFileSync(W('writes.json'), JSON.stringify(writes, null, 1));
   fs.writeFileSync(W('email_body.txt'), r.outbox.body);
   const sha = crypto.createHash('sha256').update(r.outbox.body).digest('hex');
