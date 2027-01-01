@@ -284,7 +284,8 @@ function cloudLogic(inp){
   let body = pick.length ? build(pick) : '';
   while (pick.length && Buffer.byteLength(body) > 60000){ pick = pick.slice(0, Math.floor(pick.length * 0.85)); body = build(pick); }   // database document limit
   n.email = { jobs: pick.length, bytes: Buffer.byteLength(body) };
-  return { n, auto: AUTO, emailed, outbox: { built: new Date().toISOString(), to: (AUTO.myEmail || '').trim(), count: pick.length,
+  const candList = cands.map(j => ({ id: j.id, title: j.title, company: j.company, streams: j.streams, multi: !!j._multi, score: j._score, picked: pick.includes(j) }));
+  return { n, candList, auto: AUTO, emailed, outbox: { built: new Date().toISOString(), to: (AUTO.myEmail || '').trim(), count: pick.length,
     subject: 'Radar: ' + pick.length + ' quality-checked fresher jobs \u2014 ' + day, body, ids: pick.map(j => j.id),
     sentAt: ob.sentAt || '', sentIds: ob.sentIds || [], processedAt: ob.processedAt || '' } };
   })();
@@ -325,6 +326,7 @@ function cloudLogic(inp){
   if (state.refLast) put('store_refcounter', { last: state.refLast, updated: new Date().toISOString() }, 'set', 'store/refcounter', refDoc && refDoc.version);
   if (state.emailedChanged) put('store_emailed', { keys: r.emailed, updated: new Date().toISOString() }, 'set', 'store/emailed', emailedDoc && emailedDoc.version);
   put('store_outbox', r.outbox, 'set', 'store/outbox', outboxDoc && outboxDoc.version);
+  fs.writeFileSync(W('candidates.json'), JSON.stringify(r.candList || []));
   fs.writeFileSync(W('audit_todo.json'), JSON.stringify(inp.audit || [], null, 1));
   fs.writeFileSync(W('writes.json'), JSON.stringify(writes, null, 1));
   fs.writeFileSync(W('email_body.txt'), r.outbox.body);
