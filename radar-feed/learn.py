@@ -35,6 +35,10 @@ def _save(name, data):
 
 
 RULES = _load("scope_rules.json", {})
+# roles students rarely take up: never auto-added as new searches
+AVOID = re.compile(r"sale|tele\s?-?call|telecall|tele\s?caller|business development|\bbd[ea]?\b|field executive|pre-?sales|inside sales|"
+                   r"lead gen|marketing|brand|advertis|customer|voice|bpo|call cent|\bcsa\b|\bcse\b|\bcce\b|chat support|non-?voice|support executive|"
+                   r"support associate|relationship officer|loan|advisor", re.I)
 EXCL = re.compile(RULES.get("exclude", r"$^"), re.I)
 SUBJ = [(s["deg"], re.compile(s["re"], re.I)) for s in RULES.get("subjects", [])]
 GEN = re.compile(RULES.get("general", r"$^"), re.I)
@@ -111,7 +115,7 @@ class Learner:
             if len(c.split()) < 2:
                 continue
             d = degree_of(r.get("title", ""))
-            if not d:
+            if not d or AVOID.search(r.get("title", "")):
                 continue
             counts[c] += 1
             degs[c] = d

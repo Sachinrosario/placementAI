@@ -60,10 +60,6 @@
   "s": "BBA"
  },
  {
-  "q": "business development fresher",
-  "s": "BBA"
- },
- {
   "q": "HR fresher",
   "s": "BBA"
  },
@@ -109,12 +105,6 @@
   "q": "Genpact fresher"
  },
  {
-  "q": "Concentrix fresher"
- },
- {
-  "q": "Teleperformance fresher"
- },
- {
   "q": "Amazon fresher"
  },
  {
@@ -155,22 +145,6 @@
  },
  {
   "q": "LTIMindtree fresher"
- },
- {
-  "q": "customer support fresher",
-  "s": "BA"
- },
- {
-  "q": "telecaller fresher",
-  "s": "BA"
- },
- {
-  "q": "sales executive fresher",
-  "s": "BBA"
- },
- {
-  "q": "digital marketing fresher",
-  "s": "BBA"
  },
  {
   "q": "operations executive fresher",
@@ -301,15 +275,7 @@
   "s": "BA"
  },
  {
-  "q": "marketing intern",
-  "s": "BBA"
- },
- {
   "q": "HR intern",
-  "s": "BBA"
- },
- {
-  "q": "business development intern",
   "s": "BBA"
  },
  {
@@ -327,9 +293,99 @@
   "added": "2026-12-30"
  },
  {
-  "q": "tele caller fresher",
-  "s": "BA",
-  "auto": true,
-  "added": "2026-12-30"
+  "q": "quality control trainee",
+  "s": "BSc"
+ },
+ {
+  "q": "microbiology fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "research assistant fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "environmental analyst fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "water treatment chemist fresher",
+  "s": "BSc"
+ },
+ {
+  "q": "chemical analyst trainee",
+  "s": "BSc"
+ },
+ {
+  "q": "research associate fresher",
+  "s": "BA"
+ },
+ {
+  "q": "copywriter fresher",
+  "s": "BA"
+ },
+ {
+  "q": "journalism trainee",
+  "s": "BA"
+ },
+ {
+  "q": "policy research intern",
+  "s": "BA"
+ },
+ {
+  "q": "translator fresher",
+  "s": "BA"
+ },
+ {
+  "q": "java developer fresher",
+  "s": "BCA"
+ },
+ {
+  "q": "web developer fresher",
+  "s": "BCA"
+ },
+ {
+  "q": "software tester intern",
+  "s": "BCA"
+ },
+ {
+  "q": "cyber security intern",
+  "s": "BCA"
+ },
+ {
+  "q": "data analyst intern",
+  "s": "BCA"
+ },
+ {
+  "q": "cloud support associate fresher",
+  "s": "BCA"
+ },
+ {
+  "q": "accounts payable fresher",
+  "s": "BCom"
+ },
+ {
+  "q": "audit assistant fresher",
+  "s": "BCom"
+ },
+ {
+  "q": "payroll executive fresher",
+  "s": "BCom"
+ },
+ {
+  "q": "tax assistant fresher",
+  "s": "BCom"
+ },
+ {
+  "q": "HR recruiter fresher",
+  "s": "BBA"
+ },
+ {
+  "q": "operations intern",
+  "s": "BBA"
+ },
+ {
+  "q": "supply chain trainee",
+  "s": "BBA"
  }
 ]

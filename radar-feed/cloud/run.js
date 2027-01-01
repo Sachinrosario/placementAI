@@ -216,7 +216,7 @@ function cloudLogic(inp){
     .sort((x, y) => (jobScore(y) - jobScore(x)) || ((y.addedAt || 0) - (x.addedAt || 0)));
   /* QUALITY SCORE (0-100) and BALANCE: only jobs scoring 60+ are emailed; at most 3 per company,
      15 per degree and 60 per email, best first. The rest stay on the radar page. */
-  const cp = inp.caps || {}, MIN_SCORE = +(cp.min || 60), PER_CO = +(cp.co || 3), PER_DEG = +(cp.deg || 15), MAX_EMAIL = +(cp.max || 60);
+  const cp = inp.caps || {}, MIN_SCORE = +(cp.min || 60), PER_CO = +(cp.co || 3), PER_DEG = +(cp.deg || 10), MAX_EMAIL = +(cp.max || 40);
   const AGENCY = /manpower|consult(ing|ancy|ants?)?\b|placement|staffing|recruit|hr\s*(services|solutions)?\b|jobshop|job\s*factory|hire|talent|outsourc|human\s*capital|services\s*(pvt|private)?|enterprises/i;
   const BIG = /tcs|infosys|wipro|cognizant|accenture|capgemini|tech\s*mahindra|hcl|ibm|genpact|concentrix|teleperformance|amazon|flipkart|icici|hdfc|axis|deloitte|\bey\b|kpmg|pwc|deutsche|wells\s*fargo|goldman|jp\s*morgan|mphasis|ltimindtree|bosch|siemens|eurofins|sgs|biocon|syngene|swiggy|zomato|freshworks|paytm|phonepe|razorpay|meesho|cred|groww|stripe|byju|upgrad|unacademy/i;
   const nowMs = Date.now();
@@ -240,6 +240,16 @@ function cloudLogic(inp){
   /* hard gates before scoring: Bengaluru or remote only; not other degrees; not managers */
   const OTHER_CITY = /\b(mumbai|navi\s+mumbai|thane|pune|delhi|new\s+delhi|gurugram|gurgaon|noida|faridabad|ghaziabad|hyderabad|secunderabad|chennai|kolkata|ahmedabad|gandhinagar|jaipur|junagadh|rajkot|theni|madurai|amritsar|ludhiana|indore|surat|vadodara|lucknow|kanpur|kochi|cochin|trivandrum|thiruvananthapuram|coimbatore|chandigarh|mohali|nagpur|bhopal|patna|bhubaneswar|visakhapatnam|vizag|vijayawada|mangalore|mangaluru|mysore|mysuru|hubli|belgaum|dehradun|goa|guwahati|raipur|ranchi|nashik|aurangabad)\b/i;
   const HOME = /bengaluru|bangalore|karnataka|remote|work\s+from\s+home|wfh|anywhere/i;
+  const AVOID_ROLE = /sale|tele\s?-?call|telecall|tele\s?caller|business development|\bbd[ea]?\b|field executive|pre-?sales|inside sales|lead gen|marketing|brand|advertis|customer|voice|bpo|call cent|\bcsa\b|\bcse\b|\bcce\b|chat support|chat process|international technical support|non-?voice|support executive|support associate|relationship officer|loan|insurance advisor|investment advisor/i;
+  /* starting pay in lakhs a year, from the pay the posting states; "up to" figures do not count */
+  const startLpa = j => {
+    const t = [j.pkg, j.salary, j.title].filter(Boolean).join(' ').toLowerCase().slice(0, 800);
+    let m = t.match(/(\d+(?:\.\d+)?)\s*(?:-|to|–)\s*\d+(?:\.\d+)?\s*(?:lpa|lakhs?|lacs?)/); if (m) return +m[1];
+    m = t.match(/inr\s*(\d{5,7})\s*-\s*\d{5,7}\s*(?:yearly|per\s+annum|a\s+year)/); if (m) return +m[1] / 1e5;
+    if (!/up\s?to/.test(t)){ m = t.match(/(\d+(?:\.\d+)?)\s*(?:lpa|lakhs?|lacs?)/); if (m) return +m[1]; }
+    m = t.match(/(?:₹|rs\.?|inr)\s*(\d{2}),?(\d{3})\s*(?:-|to)/); if (m) return +(m[1] + m[2]) * 12 / 1e5;
+    return 0;
+  };
   const gate = j => {
     const loc = String(j.location || ''), txt = (j.title || '') + ' ' + (j.company || '');
     if (loc && !HOME.test(loc) && !/^\s*india\s*$/i.test(loc)) return false;
@@ -247,6 +257,9 @@ function cloudLogic(inp){
     if (HOME.test(loc) && OTHER_CITY.test(j.title || '') && !/bengaluru|bangalore/i.test(j.title || '')) return false;
     if (/\b(mba|pgdm|b\.?\s?tech|b\.?\s?e\.?(?=\s|$)|mca|m\.?\s?sc|m\.?\s?com|ca\s+industrial|ca\s+article|articleship)\b/i.test(j.title || '')) return false;
     if (/co-?\s?founder/i.test(j.title || "")) return false;
+    if (/\b(iit|nit|iim)s?\b/i.test(j.title || "")) return false;
+    /* sales, marketing, telecalling, customer support: only when the pay is high AND the employer is reputed */
+    if (AVOID_ROLE.test(j.title || '') && !(BIG.test(j.company || '') && startLpa(j) >= 4)) return false;
     if (/\bmanagers?\b/i.test(j.title || '') && !/\b(trainee|intern|associate|assistant|relationship)\b/i.test(j.title || '')) return false;
     return true;
   };
