@@ -350,7 +350,7 @@ function cloudLogic(inp){
   fs.writeFileSync(W('writes.json'), JSON.stringify(writes, null, 1));
   fs.writeFileSync(W('email_body.txt'), r.outbox.body);
   const sha = crypto.createHash('sha256').update(r.outbox.body).digest('hex');
-  const MIN_SEND = +(process.env.MIN_SEND || 20);   // fewer new jobs than this: wait, they add up for the next day
+  const MIN_SEND = +(process.env.MIN_SEND || 1);   // every day counts: send whenever at least one job qualifies
   const meta = { min_send: MIN_SEND, send: !!((r.outbox.count >= MIN_SEND || (r.outbox.count > 0 && (state.oldestWait || 0) >= 2)) && r.outbox.body && /@/.test(r.outbox.to)),
     oldest_wait_days: state.oldestWait || 0, to: r.outbox.to, subject: r.outbox.subject, count: r.outbox.count,
     bytes: Buffer.byteLength(r.outbox.body), sha256: sha, body_file: path.resolve(W('email_body.txt')), ids_count: r.outbox.ids.length };
