@@ -267,7 +267,11 @@ function cloudLogic(inp){
   n.gatedOut = rows.length - gated.length;
   const cands = gated.map(j => { const sc = scoreOf(j); j._score = sc.total; j._parts = sc.parts; return j; })
     .sort((x, y) => (y._score - x._score) || ((y.addedAt || 0) - (x.addedAt || 0)));
-  const passed = cands.filter(j => j._score >= MIN_SCORE);
+  /* a job that once scored 60+ keeps its pass for 7 days, even as its freshness points fall */
+  const todayIso = new Date(nowMs + 5.5*3600e3).toISOString().slice(0, 10);
+  const daysSince = d => d ? Math.floor((Date.parse(todayIso) - Date.parse(d)) / 864e5) : 0;
+  cands.forEach(j => { if (j._score >= MIN_SCORE && !j.passedAt){ j.passedAt = todayIso; patch(j.id, { passedAt: todayIso }); } });
+  const passed = cands.filter(j => j._score >= MIN_SCORE || (j.passedAt && daysSince(j.passedAt) <= 7));
   const perCo = new Map(), perDeg = new Map();
   let pick = [];
   for (const j of passed){
@@ -276,7 +280,8 @@ function cloudLogic(inp){
     if ((perCo.get(co) || 0) >= PER_CO || (perDeg.get(dg) || 0) >= PER_DEG) continue;
     perCo.set(co, (perCo.get(co) || 0) + 1); perDeg.set(dg, (perDeg.get(dg) || 0) + 1); pick.push(j);
   }
-  n.quality = { candidates: cands.length, scored60plus: passed.length, emailed: pick.length,
+  const oldestWait = pick.reduce((m, j) => Math.max(m, daysSince(j.passedAt)), 0);
+  n.quality = { candidates: cands.length, scored60plus: passed.length, emailed: pick.length, oldestWaitDays: oldestWait,
     perDegree: Object.fromEntries(perDeg), capsHit: { company: passed.filter(j => (perCo.get(normCo(j.company) || j.company) || 0) >= PER_CO && !pick.includes(j)).length } };
   /* 10 random emailed jobs for Claude's daily spot check */
   inp.audit = pick.slice().sort(() => Math.random() - 0.5).slice(0, 10).map(j => ({ id: j.id, role: j.title, company: j.company, location: j.location || '',
@@ -298,6 +303,7 @@ function cloudLogic(inp){
   while (pick.length && Buffer.byteLength(body) > 60000){ pick = pick.slice(0, Math.floor(pick.length * 0.85)); body = build(pick); }   // database document limit
   n.email = { jobs: pick.length, bytes: Buffer.byteLength(body) };
   const candList = cands.map(j => ({ id: j.id, title: j.title, company: j.company, streams: j.streams, multi: !!j._multi, score: j._score, picked: pick.includes(j) }));
+  S.oldestWait = oldestWait;
   return { n, candList, auto: AUTO, emailed, outbox: { built: new Date().toISOString(), to: (AUTO.myEmail || '').trim(), count: pick.length,
     subject: 'Radar: ' + pick.length + ' quality-checked fresher jobs \u2014 ' + day, body, ids: pick.map(j => j.id),
     sentAt: ob.sentAt || '', sentIds: ob.sentIds || [], processedAt: ob.processedAt || '' } };
@@ -345,7 +351,8 @@ function cloudLogic(inp){
   fs.writeFileSync(W('email_body.txt'), r.outbox.body);
   const sha = crypto.createHash('sha256').update(r.outbox.body).digest('hex');
   const MIN_SEND = +(process.env.MIN_SEND || 20);   // fewer new jobs than this: wait, they add up for the next day
-  const meta = { min_send: MIN_SEND, send: !!(r.outbox.count >= MIN_SEND && r.outbox.body && /@/.test(r.outbox.to)), to: r.outbox.to, subject: r.outbox.subject, count: r.outbox.count,
+  const meta = { min_send: MIN_SEND, send: !!((r.outbox.count >= MIN_SEND || (r.outbox.count > 0 && (state.oldestWait || 0) >= 2)) && r.outbox.body && /@/.test(r.outbox.to)),
+    oldest_wait_days: state.oldestWait || 0, to: r.outbox.to, subject: r.outbox.subject, count: r.outbox.count,
     bytes: Buffer.byteLength(r.outbox.body), sha256: sha, body_file: path.resolve(W('email_body.txt')), ids_count: r.outbox.ids.length };
   fs.writeFileSync(W('email_meta.json'), JSON.stringify(meta, null, 1));
   console.log(JSON.stringify({ step: 'finish', ...r.n, writes: writes.length, newJobs: Object.keys(state.newDocs).length, email: meta }, null, 1));
