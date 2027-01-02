@@ -1,53 +1,54 @@
 {
-"run_at": "2027-01-01T12:16+05:30",
+"run_at": "2027-01-02T11:31+05:30",
 "sites": {
 "indeed": {
-"calls": 68,
-"found": 214,
+"calls": 64,
+"found": 109,
 "errors": 0,
 "last_error": ""
 },
 "linkedin": {
-"calls": 68,
-"found": 331,
+"calls": 64,
+"found": 255,
 "errors": 0,
 "last_error": ""
 },
 "naukri": {
-"calls": 68,
-"found": 20,
+"calls": 64,
+"found": 656,
 "errors": 0,
 "last_error": ""
 }
 },
-"queries": 89,
-"resting": 21,
+"queries": 103,
+"resting": 39,
 "boards": {
 "found": 696,
-"new": 1
+"new": 0
 },
 "learning": {
 "added": [],
 "dropped": []
 },
-"new_today": 96,
-"in_feed": 2161,
+"new_today": 175,
+"in_feed": 2086,
 "ok": true,
 "alive_check": {
-"run_at": "2027-01-01T12:53+05:30",
+"run_at": "2027-01-02T12:14+05:30",
 "checked": {
 "linkedin": {
 "blocked": 10
 },
 "other": {
-"unknown": 2,
-"blocked": 10
+"unknown": 32,
+"blocked": 13
 }
 },
 "reasons": {
-"other unknown: page ok": 2
+"other unknown: page ok": 21,
+"other unknown: 202": 11
 },
-"tracked": 5928,
+"tracked": 6143,
 "closed_total": 60
 }
 }
